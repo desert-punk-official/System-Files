@@ -1,1 +1,1447 @@
-([[This file was protected with MoonSec V3]]):gsub('.+',(function(k)_hc_V_scoOQrO=k;end));return(function(l,...)local d,g,q,k,a,i;do local p,u,l=24915,0,{};while u<6 do u=u+1;p=(p*0x3c1+112)%0xfff1;local p=p%6;if p>=3 then if p>=4 then if p<5 then if not l[0x154c7]then l[0x154c7]=1;g=string;end else if not l[0xd3b5]then l[0xd3b5]=1;a="\4\8\116\111\110\117\109\98\101\114\66\107\99\100\70\113\103\81\0\6\115\116\114\105\110\103\4\99\104\97\114\78\74\69\105\90\81\101\65\0\6\115\116\114\105\110\103\4\98\121\116\101\86\75\76\103\110\71\87\98\0\6\115\116\114\105\110\103\3\115\117\98\68\90\90\107\120\106\114\88\0\5\116\97\98\108\101\6\99\111\110\99\97\116\114\117\100\80\117\76\120\106\0\5\116\97\98\108\101\6\105\110\115\101\114\116\120\117\108\77\101\83\76\107\5";end end else if not l[0xf6a4]then l[0xf6a4]=1;q=tonumber;end end else if p<1 then if not l[0x103d8]then l[0x103d8]=1;d={};end else if p<2 then if not l[0x1548b]then l[0x1548b]=1;i=function(a)local i=1;local function l(k)i=i+k;return a:sub(i-k,i-1);end;while true do local a=l(1);if a=="\5"then break end;local i=l(g.byte(l(1)));if a=="\0"then i=k[i][l(g.byte(l(1)))]elseif a=="\4"then i=k[i]elseif a=="\2"then i=q(i)end;d[l(8)]=i;end;end;end else if not l[0x118b5]then l[0x118b5]=1;k=getfenv and getfenv()or _ENV;end end end end;end;end;i(a);local q={};for k=0x0,0xff do local l=d.NJEiZQeA(k);q[k]=l;q[l]=k;end;local function g(k)return q[k];end;local a=(function(u,a)local c,i=0x01,0x10;local l={{},{},{}};local q=-0x01;local k=0x01;local p=u;while true do l[3][d.DZZkxjrX(a,k,(function()k=k+c;return k-1;end)())]=(function()q=q+1;return q;end)();if q==0x0f then q="";i=0x000;break;end;end;while k<#a+1 do l[2][i]=d.DZZkxjrX(a,k,(function()k=k+c;return k-1;end)());i=i+1;if i%2==0 then i=0;d.xulMeSLk(l[1],g((((l[3][l[2][0]]or 0)*16)+(l[3][l[2][1]]or 0)+p)%0x100));p=p+u;end;end;return d.rudPuLxj(l[1]);end);i(a(27,"uG0_)-PH,Lhcnt=/=Ltu0)u0=Lc/hPL_H0)L))uPuu/hnGh__-G/H_)-0cGh/,H=t0cuLHPt-))Gu-=G/=cch),,Hu)H=Hn=0u/H=_nGh)Lh,u)h),G)/H/LhncG_H0)Hu)H_cGL/P=hcnc),PPn-c_L0PGG=Hnhc=LP,=PG=GnhG,/G=Ln0))LuPt-_)c0,=_=)c_nuL0PHH00LnLh//)=PnchtL-PGPu0hGcuu=hnnL/_)0GPG))_,GP/_=HcLcG,_PL-,_PuH=0=Hh,hLh,,--==0nHGnuP=0cn,nP/H)_c0)GP/n/uP,)tLnH,Hu-G0tG-ntt-huc-,n-H=/"));local c=(-8893+(function()local l,k=0,15922;while l<12 do if k%640<320 then k=(k*180+563)%30761 else k=(k+232)%30761 end;l=l+1;end;return k;end)());local p=d.eWmJ_tVS or d.JAyQUTWI;local e=d.FbLtaQwI or function(k,l)return k*2^l;end;local g=3;local u=1;local q=4;local i=2;local function w(w,...)local t=a(c,"uG0_)-PH,Lhcnt=/Pt/uP,=u-Lt-),nu_,0uLhuL,Pu)uLh0/,Hu=,cc0,n-_PhcGu,tn,L0/tHn=tPG=c--,,G0,,u0H==tPL=G--tG-Gu)0,=nPHtG)nn-)h-Gtu)uc,_uuc,nuHH==tH0tt-PPL=)-,tu),0HLLGt,thG00Luu,,u_/t--nc__tn0_=hLGcL-hL0HL,Gu,,-u=)-G=G)-nh)_)Lnn_,cu0,/),//-Pt==)ct--htP)Gc_0t)Gn,_uh,0u=t,_=tH0nG-=t,--nn0_ht_0h=GL,cu-GLLHu,,u/,c_-Ht0_tLH_thLcL_ch,0uL,-n/HP_tL-nc,)ncL)Lht_0_Lnh0,huG,=u-tn=)_Lt)u,tGuL0/hHL=-P)==-GtL_tnG)_hc_)L-GHLtuGHLnG-_cu0,huP,u-HP=c0-n,G-hP)Gcn0tc_=HhuGt,=u__tuu0t=_--=Gu=nn),cnnG-_cu0,huP,u-HP=c0-n,G-hP)Gcn0tc_=HhuGt,=u__tuu0ttt-=t=u=nn),cnnGPucu0,hu,uu)Hn/uPchhGH,/_tc)0/h-=-PLu=-0/c_=/LHGtt-)n/)-LG_PHh0_PP0HLHG0,_/-Hh/_0Pt))ttPtLH0n,)uc,Lc=--L/=))=c_0tL0HntGGchu,hn/uPc=--=u_)n/G)G=-0htPG/n0uLc)uuHP=,P-tc0GLcGu,,uuhH-GhH=G-ctu),nu-=0)P-hG0uLuu,,uPnt/-ct))hcL_PhHcL_0h,0uL,H//cuGHn/uP,=unn_Lc-0-_Lc_0,huG,c/H-c//LH_=,Put,H/_PH/cL__h,0uL,_/=h_/HL/)P,=u-,GGct_)hucGH_huG,LuHu/)Pn=u-cLhuHH/_hhG0/-=u/,LunH,/tP0=tP_nt-0cc_/cP_)LtG=Lnn=Hc//H-h/)ctL-)n-)Pn)/-,_GLLnGG,0/t,0cH-_/GP_tn)-n-/t,=0Lh)G-Lcn/,-/GHG==0HcG-tt))uH=_)c-GL_G=t0uL,Gu/uH)=nPutcGh,H//hc0)hPt=L0G_Hn/-H)=LP==0GPn=_tn)/HhH0u-//c,Lu)H-/PH)h-__nL)nnG_0ht_0PHu_hGG_,n/-H-ht_=tL-)n-)cLu_-hG0GL=tHPGut,)/u0==)P-nL=G-ntu),nu,-GGLGu=GLtcu,,u/,t,-nt)),n_u0P/=Hh0uLLHnPHH/GH)=uP-nh--nc_-ch0_hHG=Lnu-,Pu)_P=_PHttGHc_)Gcn0th=0n-t=c,Gu)HL=hP-=hG/cc-Lnc))ht0tP-/PLGunHtu__H=t-LtL-P,/0-cG_Gh==PLnGt,GLL--,,uuH,-,tn-)n,)_,0=/PHG_,nu=)P/hHc=)-ttn-GtP)hH=_Ph-0n-/u/,,nHP_/GPntt-=tnutLc_Gc)0LLhG-Lhn/PcuLHc/)-tttG-hP)Gcn0tc_/,LtuL,LuP_/t-PG=G-=LP)nnt_G)Ln__,cu0,==HtuHuLt-/,Hu=,n,)nn)_,c_/0-/tHL0/L,HcPPH=GP)tu--ch)-cc0-hhG_LHu=,n/-HP/)0Pt_-HntuHh__GhnGtL=Gn)ttcHG/)PLth--thu/hc)Lcc_)LtGt--=P,G/nPt/_0H=0)tnP)cH/_uh-GLL)Gc)/u-HG/GP=hH_=nt-H,P_nct0G_L/)0,huG,/,Hn/)P,=_00,/uHc_0nh==PLhGc,)/tHn/GHP=hG=tP)-nn//h/0,PHu_LGunHt/=Hnht_ctG-)nL_hc-_hP/uchLGcL)/tHtc-)P=G-nnt-_L,_thL0LhPt/HPu-,/c=H)/--LHG=nPut,-uuhh-0nLGhLP_L,Gu,,P,=nP)t,-_L0//HH_0LL0H-PuH,Gu)Hu/--h=--cn-)hc__Hh=0nL-GPL)nPH_/HPthH_Hhh0tnH_PcH=/,c0LLcG)Ht/t_-nPPGtn)tt_uHct0LhL0P-/=h,-unHGcPPn=t-GPLGt-,tu),0,hn0)L,G_-0c/_H=_-nt=GPnh)cc)0thn0GhPGh)=uPH-/n0/t/-,LH0HLhGtcH0PhHt/HcGL,cu)Pt=t0-cP-Gnn_tn_u,htGLLLGP)/thH-/nPGhP-ntt)G-Lt-),nu_,u)LGG),)/-uL,P/,Hu=,cu0tL=G_PuGu_Gh/0uL,Gut=P-=hP_tG)/nPtG)tnu_,cuL=t0)hc=_h,Gu_Hu=,PuGLc_0ch-0Ph)=c,/u)H//huGH=/uP,=uLc_/c)0/hh=_0LhHG,Luu,=PPht/--c0G/L0nh)uc,_uh,0uL,Gu,,u0H,/uP,=u-,tuhPuu_hcu0,huG,Lu=,=/_,HG=/Put,-uuhhH/cL/G),/uhG0,,uuH,/uP,=u,nGu)hnu_,cu0,huG,nH),,Gu0Hu=,Pu0Gc=_,c-0nH_GH,nuH,0,huuH,/uP,=u-,u=,,n0_,cu0,huG,Gu)Lnu/LHn=,Put,L)_Gc_GcL/Gh,)tcH//)P/=h/0P,=u-,tu),nu,=/u0hhuG,Luu,,u_,nL0,P0t,-un,)uc,HuGPPuLLG),,uuH,_PtH)=nntG)nnu_,cuPtu=,t/tuL,h/,Hu=,hH)Hn)_uhG0-H0GH,n/nGGL_uuH,/uh=)/nP))Lh0-L/0-L)uG,hLGG),u/,Hu0/n/)nc,0Lhtu-L-un,LutHt,LucH,/uP,0)nG)_hc0/hhG)H)uL,P/cuLLt/,Hu=,n,)nn)_,c_/0-/tH,)uG,_=cP/=h-)LP)Hc///L0_,HtGhPLG)Hn/H-/n)/LH/=,Put,L00Lh_0_LHGh,/utH==n)L=--Gn/)--Lu_),nu_,00,hG,,n/,Ht=t-hhhGH,/)nnL_,h-/-HGGcL_/t,)h=PLtn0thuG_,cuHHh/PPt=--/tu-GnH_LcPG==H0-LHu=,,==h,/-P)tc-0LLG-,,uuH,__t))Lcc_c)hnu_,huG=Lt_G,G)L,G//Hu=,Pu0cn-0ch_Gth_Gc00L,GuP,)PHHuL-L0G-Lt-),nu_,/-LhG0,Hu0uh,u/,/u/)0)_tGuuL)Gc,_uh,0uLLG_,,uuH,)u=u_/-Lt)),nu_,Gt,LG),uLGu=,u/,Hu-hnG)Pc)_Hhtch_uh,0uL,GuGun_c,/0P,=u-,tu_,0L_u/u0Lh,G,Luu,=LPctP-Hnn_nc-_h)Gn)_uh,0u=,,-/PPch-),L-0PnG_nht___Lch0,huG,/tPL=c-ttP-Hnn_nc-_h)Gcn_uh,0uun,L/,P-HLuuP,=u-,0/hH_uhtG=L_//,G/=Hn=--/=0-Gt)-G-Gtu)uc,_uu=L-uPH_/nPL=H-=PL/L-,tu),Gc,,0-LPucHu=t0,=LPP=))tnH)hcL_ncL/0-uuc,,/tH_/__tHL/-P,=u-,)uhc0Gh)Gn0LccG,Luu,tc),=--Pnc_uht=,hL0Ph)ut,HuhHL/nHLc0GunL)nn)_/c/0-Ln=t0Lh)G,Luu,/)-L=_-_PGtt-un,)u0chuuLLHuPG0,,uuH,/uP,=u,PGu)Ln)_,cu0,GHHL/LHn,0/,Hu=,Put,-uh,H/cL_)h,0uL,,H=LH0=P/Ghc=u-,tuh_Gu,t/=H_nuHu=t0,nGPt=)-u,u))cL0hc0GLh00G)u/=HG/GPntt-),,-)nH/uc)0/LLG)P_nu,n/,PthuP_t-PG,u)/cL_Ph)0HhHn,,_/LH=/PP/=nGutc-)cL)0cn==-,cG-GhuG,Lu-c=--tLu-nn,_tHuGuc)0nhu=/,-un_ucH0u=)-/nL))nc))ch0LhPGH),u-,hu0HH/0G,tG)hn/)=c-/P)Gc/_uh,0u//H-/nPHtt-=t==GP_tu),nu,,u-HP=cHH=,PHnG)tn)_uPGth-un,)uGHHHhL))L,Gu,,-cn,P-tP)ccu0tP,0nhHGG,nu-,hnh0,=c-t=Lu,tH)Gc=0nh/0/-uG,,GuhH-/PH)L,0t,,=GP_tu),nuH/G-Ln=P,t/nH)n=-Ltt)tPGtt-un,)u0,LGGGL0ucGGL_uuH,/uh/)-nnG_cu0Lh)G)Lhu-,PLGun,u/,Hu_PnG)-c-nL)-c,_uh,,t/L,)=cP,HL/=P,=u-,0uct0=h_u,,H=t,H/)Pt/0PPn-_GPGt/-un,)u/nL-GcL)uhH/uGuG,u/uP,=uhG_=cc_)LLG=,cu-GLL_u,,u/,t=)ttHtL-Ln,)uc,,_ucL0/tH-/P)H=t-LPL=n-,tu),G0Lt0_,tG)PH/=-c/u-L=H-PPG=P-un,)uG0HLGP,)/t,,nhP-=u-Gt=)LnH)0)LnH_,cu0,/_,G/0H)=LPPtH=LP=t,-un,,LG/L=GHL0/t-H/tPLnG-=tc)-nntG)/nu_,cuPtu=HL/0H)=--nHG/)Put,-uunhL0chuG),GGG-//hP)ttP0Ph=u-,tu),_=cnt=PLhGG=Luu,,u),tG-hn-)Pn)nLPhc,_uh,Hc=,,-/PPctu)t,,)nnH_Ghn0-hh=h),ucHtuL0,/HPGt=)nn/)/Hu0Lc)0nLGuc,,/tH)h,H-=P-)nt-0H,tG)tnu_,cuP=G0HL/tPt,GuGHu=,Pu0-cG_Gh=/=h0uL,t/tGG,/uuH,/uc=)Lnc_Lhh0nLtcG0nhuG,Lu-c=LH0t-=LP-t,-un,L-/nLLG--0LLG,,,uuH,)utH-_nG))cG0/hPcG__huG,Lu)L==-ct,-Ht00,c/_Gh=0n_Gh/0uL,Gut=P-tcP)tH-0,htG-,nu_,cuPhuGHc/cP//0PH=--Pn)Gcc/_)h/0hP_hL0/L,Gu,,)0=HP0nn)-nh0_cG_hLtuuLGG,Ht/nuLLu/,Hu=,h_))cL_,c_/nL-Gc,_/tH==nPG=PP)tc=G-=tu),nuHLG_LnuL,=/-uL,,/,Hu=,c-0GL__Hc00PL-Gh0Gh)Gu,,uucc-/th)=ct)0Lh0GLnGLLtG_GLL)u,,u/,n-0nnL)--0n,)uc,_uh,0un,-u,Lu,H,/uP,_-hG0_cn_0hHGc,thGGtLuu,,u_ct/-)n/)h-GtG)uc,_u/n,,uGH_/_P=ttP_tc=0-,tu),nu_,cu0ut/GLLnu,,u/,n)-hnG)Pn__,hG0hL-GP,_GGG0,,uuH,/uP,=u),u/)Lnh_,cu0,=L,-/GP/=-))tG)hn-))-Gt0)uc,_u=h,G/cHc=/H0=HP-tP))-L=P),nu_,/0,Lu_,_/HHh=/Ptt=)nc))hcG_Pc_0,LGGh,-uPH_uGuGHt/uP,=uhG_thL0HLtcG_GhuG,Lu-c=_-Ltn)tc)-Gnu0t)Gcn_uh,0utc,0/HHuHL/cP,=u-,GLc-0GL/G-Pcu/,)//Hhc_/hHu=,Put,-u,,h0/,_Gh=0uL,Gu=0)L=P-)nt-,-LtL),nu_,u),tG,,ntnPL=0-ttn=LP)t,-un,L)Gth,Gn0Gh0Gu,,uunn--=u-)Lc_/c)0/hh=_0Lh,G,Luu,t)-t=,-nc_)Gnh0t)0c,_uh,0uL,Gunu)uHh0_LcG_,cu_Hch_HHc00,huG,Luu,,un,h/=h/hHG=LPGtL-GtL=H0GhPGu,,uunn--=u-)cuGGc)0LL/G=L-u-,Pu)uL,)/,Hu=,hn_tcP_n)0c,_uh,0uL,Gu,,)uHh/uP,=u-,tu),GLH,c00,huG,Luu,,uGncu=hPut,-un,)uc,HL=,00/=HP==PPt=-P-PG/-Lt-),nu_,u0LGuH,uu)uLLH/,Hu=,hG)tn)_uh-0Ph)GG,_/L,)/GP/=PGuch)-nL)-cG_0LtG)0hhuG,Luu,,u/,tL0,P0t,-un,)uc,_ut)PuLhhh0GLLGG,LuGLLLHt0HGGnnHH0Gtn,=)n/uL,h/,Hu=,c)_tn,_n,00th)Gn,/uPGGL0uuH,/uhn)Lnc__cH_0Ln/0Lnu=GhLuu,,u/,Hu=,huG,-0tn==//GG00_),P)/,hHc,nL=h/nGt0,),HnG))cu0,huP0//HG==G,c)-Gt__cc/_hh)ch_uh,0uL,Gu,,0,c,/0P,=u-,tu),nu-,/u0ht_)cn__cc_0c-c0HP0h-GnL)un,)/n,)-/Lhhh0GLLGG,LuGhLLHt0=0-LtG)LnG_LuGn/uL,H/,Hu=,c)_tn,_n,00Hh,hL0/L,Gu,,-u=)-Gnc)-nu_/c)0)Lt00Hnu-Luu)uLLP/,Hu=,cu_Ln__nh-t,hLGHL-uh_u/_P-/GGutu)-nh_-HP==PPcG_LhuG,Lu-,=n-Lt_)tn,)Hcn0nh-0hH_GH,nuH,0ccu0H,/uP,=u-,tu-uuu_Lnu0,huG,t_H)=--L=0_nn--un)GHh=/=L/ucL-ucG0cc__hc0_LcG_Gcu/)hGnnHH0Gtn,H)H/)H,0/,Hu=,Put,tuG_,ucL_-h,0uL,PunL-_nn_-Ph=u-,tu),nu_,t0P,h0G,Luu,,u/,Hu/,huth-un,)uc,_uh,_,t,G0L0tHGcPuh-=hG/u/)hnu_,cu0,huG,H,)H,0unG=0/)G-0P)hPH/ch_uh,0uL,Gu,,))c,/0P,=u-,tu),)uH=/u0LhHG,Luu,nH-t=)u,hc_tnLnL)Pc,_uh,H0/tH)=tP-=-/0tLGtP0hH=c_u0-=/0LcHG,Luu,t_PntG-nt-)c,h=,LHGLLLGn,LuPHHh,PP=HP0,,)cct)L)LnP_,cu0,=H,Hu)Hu=GP-H0=,Put,-un,)ut=HuhhH0-u0=ut=cnLn,hH=0-,tu),nu_,cu_n=uGLL,u,,u/,c/-)n)0tLLuhc)0P_0h,0uL,Gu,,uunn_uPL=c-,tu),unhHGG,nnuPH/nPnhu)tcL=LP,t,-un,,=GthH/tPLth,)/Pu0H,/uP,=u-,-uhLuu_Lcc0,huG,tnHH=G-nLu_Pn-)/HuGt,LcL_Hh,0uL,-0=tH)tL_0tn)=-Lt/),nu_,/nLHuGHncu)h=-PntGu,,,Gnc-_=PLcL_Hh,0uL,-P/HP_=tP_nt))-LtH),nu_,/_LHu=,P/-Pc/)/LHL=,Put,LP_Hh_0th_/),/uc,),LGGH,/uP,0tnH)-cc0-Hh0-LnG),H/=_Ln_P)tL)cnctL-cn,)uc,HHutL)=cHG/=P-tn_cnt-L-LtP),nu_,GLLcuP,G/nPt,GuuHu=,Pu)hc-0Lh)G=LLG),-LLGP,,uuH,P_tn-0nG_=h/nG_ncu0,huH/u_Ht=0/LH_=,Put,H-_cPccL_-h,0uL,,-/,HuttP0PL/h-,tu),Gc,,0-LPucHu=t0,=GPt=)-H,t))c/0/hL0PPhn,L_/L,P=tP)c-/GPc=u-,tunG0-hccG0hhuG,LuHP=//LH-=,Put,Hu0th=0=PthL0)L,Gu,,)0ct))hL=G-ctu),nu,H/nPnhGG=Luu,,u)cn)0Lh00)L-nL)_c,_uh,P=ttPH,LutH,/uP,_/n,)-cP0c,nG/L,=nHLuLPt/0/L,)=,Put,h/_,c-0PLc/HL0uGH-/PH)tLP)tG)/nP0)ht_,hncG_PhuG,LuPH/uPtt=-_cH_Ln)0ch,/=LnGGLuLL00,,uuH,)/t,--nP_cL-0GhnG_Lu/P,G/-H//uPH=0-nPG=,-un,)uGHhuGt,=u_-G/,Hu=)PLc))GtG_/ct_)_Lch0,huG,=0Ht==)ct--htP)Gc_0t)GnG_uh,0u=uH-=LH0=n-0nt)GnntGP-nu_,cu,_/u,t/=H_t,--Lu-)n/_Lc)0tc0/0-uG/,LuPH)/HHHL,-nnL-Lct)0P,nG-)cu0,huH_=uHt==P_n,)-,u))c/0Lh)Gth0=0)uu)HGuGP/=tP),,)tnH_)ht=u_Lc00,huG,cu_u,G/LHu=,PuuG-Gnt)uc,_uun,-u)HGuGc-H=/uP,/0PLtu),nu_Lcu0,hu0hntu,,G/,H0=,Put,-uu=)uc,_uhh0uLLGuLhGGH,/uP,=_-,tu),nPLGcu0,huG/LuuL,u/LHu=ntht,-un,)Hc,_Gh,00cuGu,,uuH,/uP,=u-,/_),nG_,cu0,huG,h0GL,u/hHu=nPut,-u=,-0c,_0h,00L,G-,,G0c-/uPn=u-=tu),nu_,G)0,h0G,L)u,,u/,Hu_HPutL-un,)uch_uh,)_L,G0,,uuH,/uP,/0PLtu)cnu_ncu0,hu_,h0u,,_/,H_=,P-t,P0u-)uct_uh/0uL,Gu,,P)H,/_P,=--,tu),nuPPcu0hhuG,Luuh,u/,L_=,P_t,-un,)uc,)0cL0uLnGu,nuuH,/u,,/0-,t)),n)_,c-0,c0--Luu=,uuuHu=,Put,c)n,))c,_Ph,0uL,GutHuuHc/uP,=u-htu),=0_,c)0,huG,Luu,L0uLHu=tPutn-un,)ut,)0h,0-L,G-,,u-H,u0h-=u-/tu-Gnu_,cu0,u)G,L-u,,H/,Hu=,PuuP-unn)uc,_uhh0uc,0),,u-H,/GP,=h-,=0,-nu_=cu__huG,LuGh/t/,HH=,Pnt,-un,-00/_ucu0uh-Gu,,uu,hPHP,=L-,t=),nu_,n0L/hu00LuGH,u/,Hu=,,_t,-cn,)Lc,_uh,_0t-GuL)uu,,/uP,=u-,/0),nt_,ch0,huG,h0Pc,uuPHu/LPut,-uth-Gc,_/h,_0L,Gu,,G0nL/uH,=uPctu),nu-,n)0,cuG,huu,L)/,Hu))Pu=,-unL)uc,_uh,P/L,G/,,uuH,/0P,=u-htu-Pnu)Pcu_HhuG,n=u,,t/,Ht=,P=t,-uuP)un)_uc)0uh-Gu,,_=H,/cP,=c-,tn),nu-ccu_)hu0GLuu,,uuhht=,Ptt,P-n,)uc,_unh0uhPGuL0uuH,/uHh)_-,t/),tG_,cu0,c00LLuG,,uuhHu=,Pu=hcnn,-Gc,)_h,0uL,_uLnuu,L/uHL=uPntu),Gn_,nG0,hGG,Luu,,u0PHu/,Put,-unh)uc,_0h,0/L,G/,,GuH,/uhP=uPPtu-Pnu)Hcu0,t=G,Ltu,,t/,H==,PuGP-ut))un)_uc-0uL,_0,,utH,/LP,=u-,=0n-nu)Pcu_=huG,Luu,,H/,H/=,Pht,-un,-0Gc_uc,0uhLGu,,uu,huGP,/G-,=0),nu_,n0HLhu0hLuGc,u/,Huu,H)t,P0n,-0c,))h,0u/)GuLhuuHL/uP,=u-,G/),tG_,cu0,h0G,Luuh,uu,Hu/,Pu=L-un,H=c,_/h,0/L,0u,,uucP/uHP=uPPtu-Hnu_,==0,htG,Ltu,,=/,HuucPu=P-utG)uc,_uch-tL,G/,,GHH,/uP,=uHctu-,nu)0cu0,hu0h/_u,LG/,,G=,Put,P0tL)unh_uch0uL,GuLh-GH,u_P,/_-,tu),=u)ncu_chu0cLuGn,u/,nn=,H_t,-Gn,)uc,_u/G0uhhGu,,uuHh/uP,=0-,=G),tG_,n00,hu-PLuG,,uu,Hu/LPut,,=n,)/c,_/h,_uL,GunPuu,P/uHP=uPHtu),u0_,c/0,huG,L)u,,uG/Hu/,Puth-un,)unhhHh,_GL,0L,,uuH,u0=-=uPhtuP0nu_,cu0,GnG,huu,L0/,HG=,Hu=c-utH)utu_uc,0uL,G,,,GuH,/0P,=u-,=0n-nu)Lcu))huG,LuGh/t/,,0=,Htt,-un,)u_)_uc,0uhhGu,Luu,,u_P,=/-,=c),tu_,cu_uhu0,Luuh,u/,Hu/httt,PGn,-/c,_uh,_0t-GuLhuuL,/uP,=u-,)n),tu_,n00,hGG,huGc,uuHHuuPPu=,-un,PHc,)uh,00L,Gu,,G0c-/uHL=uHhtu),nu)h0H0,c0G,c_u,,u/,HuP)Pu=,-uth)ucL_uc,__L,G/,,0GH,uuP,=0Hutu-,nu_Lcu0,huG,u)u,LG/,H0=,PGt,-u=h)uc,_uc,0uL,Gu,,u,H,u0P,=u-,th),/uHtcu_hhu_nLu0t,u0,c-=,H0t,HPn,PHc,)0hn0uhcGucGuuH,/u,,/)-,=_),t__,th0,c0PhLuGn,u0_Hu=,Pu=h,tn,--c,-nh,0uL,00n-uu,=/uL-=u-,tu),GH_,n_0,cPG,L0u,LuucHu/hPuuu-utc)unh_)h,__L,_L,,uuH,GuHn=uPctu-cnuP0cu_h/0G,h)u,h//,Hu=,H0G--utt)u=H_uh,0uhh)t,,GPH,0uP,=u-,tuL/nu)ccu_=huGhLuG,L_/,,0=,,=t,P_n,-0uL_ucc0unGGu,,uuL,u)P,/_-,=_),=h_,n0Hhhu0nLu_h,u/,Hu/hLtt,P-n,H0c,_uh,_0t-GuL=uuhc/uP,=u-,0H),t__,nP0,h0G,huGc,uuhHuGLPu=c-uth))c,)_h,)LL,Gu,,0u,n/uHc=uPctuH0nu)hu00,c)G,n-u,,u/,,00-Pu=t-u/=)uc,_uch-tL,0P,,_HH,/uP,=uh/tu-cnu)=cu0hhu0,h_u,L0/,h)=,H_t,P0nn)unc_u=G0uL,Guh,G)H,u_P,/_-,u,),=u)ncu_chu0cLu)0,uu,,_=,H0t,,,n,-_c,)0hn0uhcGunGuuH,/u,,/)-,=_),t__,=,0,nu0nLuGc,uucHu0)Pu=,P_n,-0c,Pch,__L,)uttuu,h/uh-=uLPtuH,u,_,n00,t/G,tuu,,u_hHu/cPut,-unc)u=,,-h,__L,-G,,)0H,0uht=uPctu,cnuHncu-,=-G,h_u,n-/,cP=,H0---utn)u//_uh,0uhhH_,,G-H,_,P,=u-,=0-Lnu)=cu_hhuG,LuGh,G/,,H=,hLt,-un,Punn_uc/0uh/Gut0uu,h0tP,/,-,Gc),nu_,n0P-hu_GLu-),u/,Hu=,n)t,PHn,-Lc,_uh,0u=GGuL=uuH,/uPh=u-,u=),t-_,n-0,cPG,LuHn,uu=Hu=cPutL-un,P0c,_uh,0)L,Gu,,uu=n/uH/=u-ntu)nnu_,t00,huG,hPu,,u/,HuuhPut,-utt)uc,_uh,)0L,Gu,,G0H,/uP,=uHhtu),nu_hcu0,huG,u)u,L,/,H-=,PGt,-u=h)uc,_uh,0uL,Gu,,H)H,uLP,=P-,tG),nu-hcu0,huGhLuu,,uuh,G=,Hht,Ltn,)uc,_PG=0uc0Gu)0uuHL/uP,=u-n)h),nu_,Ph0,hGG,h0GL,uG0Hu_-Put,-uthctc,)ch,P=L,Gu,,uun0/u,0=u-htu)hnu_,u,0,chG,hhu,,u/,HP/tPu/0-u,H)ucL_uh,0uLn,h,,uuH,h/P,=G-,=0-Lnu-0cuHHhuG,LuGh/t/,,c=,h=t,-un,)u/=_un00uLhGu,LuuH,P)P,/h-,tH),n0_,cu)hhuG,LuG=,u/,Hu=,,0t,-un,--c,_uh,_0hLGuh_uun,/uP,=uPh=G),tn_,uG0,huG,Lu-0,uG_Hu=hPuth-u==,nc,)ch,=PL,GG,,-0H,/u,,=uH_tu),nu_Lcu0,tLG,hcu,,G/,Hu=,H0=L-u=))ucL_uh,0uhhPt,,GtH,)_P,=u-,=0-Lnu-Pcu_hhuG,Luu,h0/,,/=,Hct,-un,)uu0_unP0uLhGu,huuH,0=P,/t-,=t),t=_,cuP=hu_)Luuh,u/LHu=,PPt,Pnn,-cc,_uh,0PhtGuh)uuPu/uPL=u-,tu)n_h_,cu0,,,G,LGu,L0uLHuu)Pu0n-un,)unh)Gh,_tL,PG,,uuH,/u,0=uH)tu)hnu--cu_hcGG,h=u,,G/,Hu=,H0_c-u=H)uut_uh,0uhh0G,,0uH,u0P,=u-,tu)=nu-Lcu))huG,Luu=L-/,LG=,_nt,-Gn,)uc,_)000uL,GuP)uuHL/uP,u_-,/G),tt_,cu0,hu)=Lu0,,u/hHu=hPut,,=n,-/c,)/h,)uL,Gun=uuLP/uPh=u-Ltu),G,_,n=0,cnG,Luu,,PG=HuuPPucc-unL)ucL_uhnLhL,Gu,,=_H,/GP,=ucutuPPnu--cu0,huG=uPu,L=/,-,=,PGt,-un,))_0_uh,0u,uGu,LuuH,G_P,/=-,=h),nu_,cu)Hhu_PLuuL,u/LHu=,,-t,-un,)Gc,_uh,0utGGuh)uuH,/uP,=u-,=P),tt_,nt0,huG,Lu)G,uGPHu=,Put,-uthhnc,)/h,HPL,Gu,,0u,n/u,H=uHHtuL/nu_,0)0,nuG,L,u,,P/,HuuhPut,-utL)uc,_uh,)0L,Gu,,ucH,/uP,=uHhtu),nu)Hcu0,huG,c0u,,u/,,==,Put,-u=h)uc,_un)0uL,Gu,,00H,/uP,/t-,tu),nuH=cu)HhuGhLuuL,uuhht=,H/t,Hcn,)uc,_uuu0uc,GuhPuuH,/uP=/--,/u),cn_,cG0,huG,L),0,u/,Hu=)PutL-u==)uc,)/h,GhL,GG,,-,H,/u,,=uH,tu),nu_Lcu0,tLG,cuu,,G/,Hu=,PP=t-u=,)uct_GhL0uL,Gu,nHhH,/uP,=--LtG),t0_Lcu),huP=Luu,,uG,,)=,,ut,Hun,LLc,)0=-0ucLGu=0uuH,/uP,0P-,/u),n0_,cG0,nu-/Lu0,,uGHHu)0Put,-Hn,-/c,-uh,0uL,G)u0uuH,/u-==u-Ltu),G,_,tu0,cnG,Luu,,PG=Huu,Pu=G-GnL)ucL_uhnLhL,Gu,,uLHL/GP,=ucutuP,nu--cu0,huG=ncu,hu/,,G=LPGt,-un,))_0_uh,0uhLGG,Luu,huGP,uu-,0c),nu_,n0L/hu_LLuP),u/,Hu/htHt,H0n,Ltc,_uh,0utPGuhLuuLL/u,h=u-,GP),=u_,c00,hGG,Lu0t,u/,Hu=LPut,-uth-Gc,-uh,H=L,Gu,,uPc_/u,,=uHutG)Lnu_,cu0nGhG,Luu,L,/LHG=,H0=L-u=,)uGP_uh,0uL,HL,,0uH,/GP,=0-,tuPcnu-Lcu)-huG,LuG,L_/,Lu=,c/t,HGn,-0nL_un,0u/,Gu,,uuH,G_P,uG-,=t),nu_,nu_chu_,LuPH,uGLHu=,t)t,Hun,)Lc,_-h,0uchGu,,uu,//uP,=u-,/0),nu_,nG0,huG,Lu0h,u/,HuuHPut,-un,P0c,_uh,_,L,Gu,,uuLh/uP,=uPctu),nu_,0)0,nGG,Lhu,,G/,HuuhPut,-ut/)uc,_uh,L)L,_0,,ucH,/GP,=uHhtu),nu)ucu0,huG,c0u,h_/,,P=,Put,-u_G)utc_uhL0uLhGuLhGGH,G)P,=G-,tu),t0Lccu)thuHLLuu,,uuh,G=,,Pt,P0n,)uc,_uh=0uc/GuhcuuH,/uP=/--,/H),/u_LcG0,huG,L),0,u/,HuG,PGtL-un,P_c,-Hh,)_L,Gu,,0ucL/u,/=uH/tuhhnu_,/h0,nHG,L0u,,0/,HuG=Pu/=-unh)uch_uh,-=L,_-,,0-H,GPP,=uL=tuPnnu_hcu0Lhu0hhGu,h)/,t_=,Put,-u=c)utt_unc0uL,Guh,0/H,G-P,u--,_)),nu-Lcu)thuGhLuu,,u/,=G=,,)t,-un,PPc,_un-0ucnGu,,uuH,/uPn-h-,tu),G__LcG0,hu-GLu_G,u/,Hu=,Pu=hPGn,Phc,,)h,0uL,Gu/nuuh_/uH)=u-htu),=0_,cu0,nLG,Luu,,uGhHu=,Puuu-un,)uc,HPh,)hL,G0,,uGH,/u,h=u,0tuHGnu_,cu0=G-G,chu,nH/LHG=,PGt,-))0)uc,_u=/0GLLGuh,G)H,GhP,u,-,_-),=u)hcu-0hu)0LuP=,uuhht=,,nt,L,n,)uc,_u//0un0Guc)uuHh/uP=uP-,/h),ut_LcG0,hGG,L),0,u/,Hu_-PGtL-u=,-)c,-ch,),L,H-,,0Phu/uL_=uh_tG)LnuL/cu0,nuG,chu,,u/,HG=,PuGG-u/0)ucL_uh,0uL=)c,,0hH,)0PL=G-,tu),n)c0cu0,huPhLGuL,u/,=0=,,ht,H,n,)uc,-u=L0un0Guc0uu=u/uP,0P-,/h),n0_,cG0,huGcLu_G,u/,Hu=,Put=Lcn,P)c,PhhL0GL,G0,,u)/0/uP,=uL0tG)Lnu_,c_0,n)G,Luu,,u/,,0=LPu/n-u_G)uc,_un,_)L,_),,0)H,-hP,/0L-tuPtnuh_cu0,huG,thu,h)/,H0=,P0t,-u/,)utt_unn0uL,Gu,,00H,GPP,/--,tu),tu)ccu)thuHtLu0=,u/,h/=,,-t,H)n,)uc,_u=G0uc=Gu,,uuH,/uH,/_-,/-),0n_,tP0,hu_hLu0t,uGnHu=,Pu=hcnn,PPc,PLh,0uL,_uLnuuL=/u,==un-tuP,t)_,tP0,nPG,/=u,LuucHuutPu)--u==)uc,P/h,)-L,_),,uuH,/uhG=uH=tu)Lnu_,cu_,c_G,c-u,=//,LP=,H0=L-u=t)uun_uh,0uL,,),,0PH,/tP,=G-,tuPhnu_,cu)nhuG,Luu,nP/,L-=,P0t,-Gn,)u/H_unt0ucnGu,,uuH,0LP,uP-,tG),nu_,nu_chu_tLuH,,uG=Hu=,L_t,H-n,P)c,_uh,_0t-Guh=uu=h/uP,=uP,=_),=-_,0G0,nPG,Lu_,,uGtHuunPut,-un,P0c,-Ph,)_L,Gu,,Gu,c/u,t=unctuP=nu)hnG0,n-G,LGu,,u/,,0-/Pu/=-u_n)uc,_uch,nL,_H,,G0H,/uP,uuPntuHunu-ncuLchuG=ncu,h,/,===LPGt,-un,))_0_uh,0uGPGG,LuuL,u)P,u,-,/)),___,tu-Hhu)uLu_u,u-hHu=,Pct,H,n,)0c,_0h,0uh_Guh/uuHh/uPh=u-,u=),=P_,tP0,nHG,Lu)=,uGtHu=hPutL-uth-Gc,--h,H)L,Gu,,uu=n/u,==uPPtu)Lnu_,t00,huG,c)u,,u/,Hu0=Pu/t-unh)ucL_uch0GL,_-,,PLH,/uP,uuPntuPtnu-tcuL0hu0hntu,hP/,=-=,Put,-utG)ut/_unn0uL,Gu,,-HH,G-P,uH-,t0),nuPccu)=hu_tLuu,,uuhht=,,Ht,nPn,)uc,)ucc0uc=Gu=tuuL//uP,G/-,/P),=-_,cu0,hu-GLu0/,u/,Hu=,Pu=,P_n,PPc,hHh,)HL,GuhhuuL=/u,t=u-,tu-hnG_,tH0,GLG,Luu,huunHuu/Pu//-u_0)unhPth,),L,_c,,uuH,u0ch=u,GtuH_nu_,cu_httG,chu,hc/,Hu=,H0G--u/_)u=__uh,0uL,PH,,0HH,GcP,=0-,=u-cnu-=cuhuhu_/Luu,,H/,LP=,,-t,-un,-0cL_un/0uGGGu,,uuL,u)P,uH-,/H),0h_,n0P-hu)uLuP0,u/,Hu/hc0t,HLn,Pcc,_uh,_0t-Guc0uut0/uP,=uPhut),=c_,tc0,huG,Lu-/,uG/HuG_Puth-ut,-_c,-Ph,LhL,_H,,uuLc/u,==uHttu),nu)hcG0,nHG,unu,,u/,Lu/nPu//-u=/)u00_uch-tL,_,,,-hH,/uP,/0nutuHGnuL0cu0,huG,=Hu,hH/,LL=,P0t,Putc)ut=_u0_0uc/Gu,,_nH,GPP,u--,tu),=u)ncu)/hu0hLu_P,uu,,_=,,Pt,ntn,PHc,_utc0uc=GuhtuuH,/uHhGt-,/H),=c_,cu0,cu0cLu0=,uHPHuu/Put,,/n,PPc,--h,0uL,GunGuuL//uPL=u-,tu-,t__,tP0,G/G,cHu,,u_HHuu=Pu/t-un,)uc,PLh,)HL,GG,,uuH,uuHc=uH=tun,nu-/cu_hhGG,cPu,=L/,Hu=,,u=n-u==)ut=_uG00uhh)t,,0HH,HGP,=u-,tuccnuPucu)thuG,Luu,tH/,LP=,,,t,-0n,-0cL_un/0uGcGu,,uuL,u)P,uH-,/H),0h_,n0P-hu)uLu__,u/,Hu/hn,t,HLn,n)c,_uh,0u=/Guh/uuhG/uPh=uP,=_),=P_,_00,nHG,h0uL,uG=Hu-GPut,-u=,-)c,-Ph,)PL,Hh,,G0c-/u,/=utttu),nu_,0_0,n,G,c-u,,u/,Hu_/Pu/=-u/u)uch_uh,-nL,_H,,0PH,/uP,uuPntuHunu)hcu-uhu0,h_u,hH/,/P=,,,t,-u/c)ut/_un=0uL,GuLh_tH,G,P,P,-,tu),tu)ccu)/huL/Lu_u,u/,h_=,,Ht,HPn,)uc,)0=-0unuGuG0uuH,/uH,/_-,/H),)L_,t,0,c0GLLu0/,uPGHu=,Pu/,P)n,PHc,-Hh,,hL,00n-uuhu/u/_=u-,tu),tL_,tL0,n-G,Luu,,u)/Huu/PuuG-unh)uc,P_h,),L,_H,,uuH,u0h-=u,Gtut)nu_,cu_,c_G,c,u,=-/,LL=,Put/-u/u)ut/_uh,0uhhGG,,0LH,PLP,=u-,/u-nnuPGcu-Ghu,0LuGhct/,Lh=,=ht,-un,-0uh_ut_0un_Gu,,uu,h0tP,un-,-h),nu_,n0P-hu)-Lu__,u/,Hu=,cHt,HLn,Ptc,_0h,_uhcGucuuu/u/uLG=u-,u_),=,_,tH0,huG,h0)-,u0GHuH0Put,-ut,-_c,-,h,htL,_L,,uuc)/uLu=uH/tu),nu-,n)0,nLG,h0u,c//,,u/cPuuu-u-P)u=G_uh,0HL,_,,,0HH,/uP,/0n)tuHGnuHGcu0,hu_,h)u,hL/,LL=,=/t,Hutn)u=G_utG0u0,GuL,G_H,G,P,P/-,/L),nu-hcu-uhu_/Luu,,uuhtn=,,Lt,HLn,)uc,-ucn0unGGucGuuh0/uHh_0-,/h),-0_,cu0,c0--Lu__,u,hHu=,Pu=h,tn,Pnc,n0h,0uL,Gut/uuhG/uL)=u-htu-,t__,t,0,_GG,cLu,,u0cHuGuPu//-un,)unhPth,)LL,Lh,,uuH,uuHc=u,ututcnuPGcu_hhGG,c,u,=L/,Hu=,,u=n-u/u)u=u_uG00uhh)t,,0LH,HGP,=u-,tuPGnuP0cu)/huG,Luu,tH/,L,=,,ht,-0n,-0cL_utG0uGcGu,,uuL,u)P,uL-,/L),0h_,n0P-hu)0Lu__,u/,Hu/hn,t,Hcn,n)c,_uh,0u=/GucGuuh_/uPh=uP,=_),=,_,_00,nLG,h0uL,u0uHu-GPut,-u=,-)c,-,h,),L,Hh,,G0c-/uLG=u=ntu),nu_,cL0,nhG,c-u,,u/,Hu_/Puuu-u/0)uch_uh,-nL,_L,,0,H,/uP,uuPntuH0nu)hcu)nhu0,h_u,hL/,u-=,,ht,-uu))u=G_utu0uL,Guh,G)H,GhP,/0-,u,),tu)ccu-Ghu-uLu_0,u/,HH=,,Lt,H,n,)uc,)0/L0un0GucGuuH,/u,,/)-,/h),=h_,th0,c0PhLu__,u0-Hu=,Pu=h,tn,Pnc,-th,0uL,00n-uuh-/uL-=u-,tu),GH_,th0,ntG,L0u,LuucHuGGPuP=-u/0)uc,P_h,)LL,_,,,uuH,u0h-=u,0tu=unu_,cu_,c_G,cLu,GH/,Lh=,Pu/h-u/G)u=u_uh,0uhhGG,,0hH,PLP,=u-,/u-nnuP0cu-0hu,0LuGhct/,Lc=,/Lt,-un,-0uh_ut)0un_Gu,,uu,h0tP,ut-,Ph),nu_,n0P-hu)PLu__,u/,Hu=,cHt,Hhn,P=c,_0h,_uhcGucGuu/u/uL0=u-,u_),=L_,t,0,huG,h0)-,u00HuH0Put,-ut,-_c,-Lh,htL,_h,,uuH//uLG=u,utu),nu)hcG0,nhG,uLu,,u/,Lu/nPuu0-u/0)u00_uch-tL,_c,,LcH,/uP,/0hhtuH)nuP_cu0,hu0hntu,ht/,uc=,Put,P0u-)u=P_ut_0uL,Gu,,-HH,GhP,u=-,t0),tu)ccu-GhuL0Lu_0,u/,HH=,,Lt,H,n,)uc,)0/L0un0GunGuuH,/u,,/)-,/h),=h_,)n0,nu0nLu_0,u00Hu,-Pu=,P_n,PLc,nnh,)hL,GuccuuhG/uLu=u-,tu-h/t_,th0,_=G,Luu,LuucHuGGPuPc-u/0)unh_Gh,)LL,HL,,uuH,GuHn=u,GtuHGnuh0cu_httG,chu,G)/,Hu=,Pu/G-u/_)utt_uh,0uL,PH,,0LH,GcP,=0-,tu,)nuP0cu-GhuG,Lu0,L)/,Lc=,H0t,HPn,-unc_ut00u0tGuc_uuH,0nP,uh-,/L),nu_,tu_nhu)_LuGh,u__Hu/,H_t,Hhn,H,c,-ch,0uL/Guc0uuhG/uP,=uPht)),=c_,tL0,huG,cuGn,u0_HuG_Puu0-uthL0c,-nh,c/L,Gu,,G0c-/uL-=u/Htu),nu)h=t0,n=G,0/u,,u/,Hu_/Puu_-u/P)uch_uc,__L,_h,,LPH,GcP,=u,ctuH0nuPGcu0,hu0hntu,hc/,Gu=,Put,Putc)u=0_u_/0un_Gu,,0_H,GhP,uL-,tu),t0_Lcu-_huLGLuu,,uG,,)=,,ct,Hcn,hhc,)0=-0un)Guc_uuH,/uHh_0-,/t),PG_,cu0,c0--Lu_P,u0_Hu=,Pu=h,tn,P/c,-/h,0uL,Gut/uuh_/uLH=u-htu-,t__,th0,G,G,ccu,,u0cHuG0PuuG-un,)unhPth,)cL,Lh,,uuH,uuHc=u,0tut-nuP_cu0,n_G,chu,hL/,Hu=,H0tL-u/_)u_G_uh,0uc,0),,0cH,GcP,)h-,=0,-nuP)cunhhuG,LuGht0/,Lt=,,ct,-un,-0/-_utP0u_hGu,,uu,h0tP,u/-,/c),nu_,cuH/hu)_Lu_H,u/hHu/,H_t,Hhn,chc,-ch,0uL/Guc0uuhG/uP,=uPhtG),=c_,0n0,huG,cuGn,u0_HuG_Pu)0-uthHtc,-nh,hhL,Gu,,G0=u/uL-=u=0tu),nu_,uH0,ncG,ctu,,0/,,u/cPuu0-u)_)u=__uh,0HL,_h,,0LH,/uP,/0-ntuH_nuHGcu0,hu_,h)u,hc/,Lc=,/nt,Hutn)u=__ut_0u_cGuL,G_H,GhP,Hn-,/c),nuPccu-0hu)GLuu,,uuhht=,,ct,==n,)uc,)ucc0un0GuGcuuh_/uHh=G-,/h),0L_,cu0,nu0nLu_0,u00Hu-0Pu=h,tn,Pcc,n)h,0uL,GuLGuuh)/u,t=u-,tu),GH_,th0,nnG,L0u,,u0cHuG_Puu0-un,)unhPth,)nL,c),,uuH,uuHc=u,_tuttnuP)cu0,tnG,ccu,hh/,Hu=,,u=n-u/))unh_u=_0uh,0_,,0cH,0,P,un-,tu)/nuP_cu-0huG,LuGh,)/,Ln=,,Lt,-un,Punn_ut)0un)Guc0uu,h)0P,ut-,H-),nu_,n0P-hu)PLuht,u/,Hu/hLtt,H/n,=-c,_uh,0u=/Guc)uuhH/uPh=uP,=_),=c_,)P0,nnG,Lu_c,u0_HuG0Put,-uthHtc,-nh,nPL,Gu,,Gu,c/uL_=u=/tuH)nu_,t_0,ncG,chu,,u/,,0=LPuu)-u)G)uc,_un,_)L,_n,,0nH,-hP,/0L-tuH-nun0cu0,hu0h=0u,h=/,Lc=,Put,P0u-)u=H_u)/0uL,GuLh_tH,0uP,uc-,tu),nu,/cu-)hu),Luuh,uu,,_=,,ct,n,n,Pnc,_utc0un_Guc0uuH,/uHhGt-,/n),)h_,cu0,cu0cLu__,u,-HuG)Put,H0n,Pcc,-hh,0uL,00,Luuh)/u=G=u-,tuP,t)_,tn0,nnG,/hu,L0_-HuG-PuH_-un,)unh,0h,)=L,_c,,uuH,u0h-=u,Htu/unu_,cu_httG,nuu,hc/,Hu=,Pu0/-u/))u=,_uhh0uh,0_,,0cH,PhP,un-,tuPcnuP_cu-0huG,LuGhtG/,Ln=,LLt,-un,Punn_ut)0un)Gu0)uuL,u)P,un-,/n),-t_,nu_chu)_Luh),u0)Hu=,L_t,Hcn,Phc,_uh,_0t-Guc)uuGP/uP,=uP,=_),=c_,)_0,nnG,h0uL,u0_Hu-GPut,-u=,-)c,-ch,)cL,Hh,,G0c-/uL)=uuGtu),nu_,cL0,ntG,c-u,,u/,Hu_/Puu_-u/-)uch_uh,-_L,_n,,0cH,/uP,/0L-tuH-nu=0cu0,hu0,h_u,hn/,t-=,,tt,-u=c)u=)_ut_0uL,GuLhuGH,GtP,-L-,tu),=u)ncu--hu)-LuH0,uuhht=,,=t,Hcn,)uc,)0/h0unHGu0HuuH,/uHhGt-,uu),=c_,cu0,c0--Lu_L,uh_Hu=,Put,hHn,Ptc,PGh,00L,0uLcuuh)/u=u=u,-tu),nH_,tn0,ncG,Luu,L0/LHuG-Pu-G-un,)ut,))h,)tL,_t,,PhH,u0h-=u,Ptu/)nu_,cu_h/0G,c/u,hc/,Hu=,H0G--u/,)uP-_uh,0uhh)t,,_GH,GcP,=u-,tuL/nuP-cu-LhuGhLuG,L_/,Ln=,tht,Htn,)uc/_ut)0un_Gu,,uu,h/GP,ut-,)n),nu_,tu_nhu)-Lu_-,uP0Hu/hLtt,H=n,nhc,_uh,_0uuGucHuuh_/uP,=u-,0H),=t_,t/0,h0G,huGc,u0)HuP_Puu--un,Hnc,-nh,)cL,Gu,,0u,n/uL-=uPhtuHnnu),n_0,nnG,utu,ht/,HuGcPuu)-u/_)uc,_uch-tL,_t,,h=H,/uP,/uPctuH)nuntcu--huG,LHu,hn/,Lc=,Put,P0_))u=-_utG0uL,Guh,G)H,GtP,ut-,/h),t0,hcu-Phu)-Luu,,uuhht=,,/t,Htn,)uc,)0=-0un,Guc-uuH,/uP,_H-,/t),/u_,c00,cu0cLu_),u,=HuG-Put,,nn,Pnc,-ch,0uL,_uLnuuh-/uHh=uLutu-,t__,tn0,t,G,ctu,,u0cHuG)Puu_-un,)unhPth,)tL,c/,,uuH,uuHc=u,)tut/nuP-cu0,t_G,cnu,hc/,Hu=,H0G--u/-)u-P_uh,0uh,0_,,0nH,,_P,ut-,=0)LnuP)cuLGhuG,Lu0,L)/,Ln=,,nt,chn,-0/-_ut-0uGLGu,,uuH,P_P,u=-,/c),nu_,cuH/hu))Lu_P,u/hHu/hPGt,Htn,n_c,_uh,)uhnGuc-uuh-/ut0=uPhut),==_,tc0,huG,h0Hu,u0HHuL,Put,-un,LHc,-th,)/L,G0,,Gu,c/uL)=uthtuH-nu)hcG0,nnG,/Lu,,u/,Lu/nPuu)-u/))u00_uch-tL,_t,,H-H,/uP,=unctuHPnu-tcu0,huG,=Hu,hn/,L==,P0t,-u=h)u=-_ut)0uL,GuLhuGH,G=P,-L-,tu),=u)ncu-Phu)PLuH0,uuhht=,,/t,uGn,)uc,)0/h0un,Guc_uuH,/uHhGt-,uG),P,_,cu0,c0--Lu_h,u0_Hu=,Put,hHn,P=c,P0h,00L,0uLcuuh-/u=u=u,Ptu),=__,tt0,nnG,Luu,L0/LHuGPPu-G-un,)ut,))h,)=L,_=,,PhH,u0h-=u,Htuh0nu_,cu_h/0G,nuu,hc/,Hu=,H0G--u/L)uPh_uh,0uhh)t,,_0H,GcP,=u-,tuL/nuPPcu-hhuGhLuG,L_/,Lt=,tht,H=n,)uc/_ut-0un)Gu,,uu,h/GP,u=-,)n),nu_,tu_nhu)PLu_P,uP0Hu/hLtt,H/n,Lhc,_uh,_0uuGuc,uuh_/uP,=u-,0H),==_,=u0,h0G,huGc,u0-HuP_PuuP-un,Hnc,-th,)nL,Gu,,0u,n/uLP=uPhtuHLnu),n_0,ntG,utu,h=/,HuGcPuu--u/))uc,_uch-tL,_=,,c_H,/uP,/uPctuH-nun-cu-PhuG,n_u,ht/,Ln=,Put,P0u-)u=P_ut_0uL,GuL,G_H,GtP,-=-,/=),nuPccu--hu))Luu,,uuhht=,,=t,==n,)uc,)ucc0un-GuGcuuhP/uHh=G-,/t),0L_,cu0,nu0nLu_-,u0-Hu-0Pu=h,tn,P=c,cGh,0uL,Gu/cuuhH/uL)=u-,tu),GH_,tt0,n/G,L0u,L0/LHuGPPu-c-un,)ut,))h,)=L,_=,,PhH,u0h-=u,HtuH_nu_,cu_hu,G,nuu,0u/,Hu=,Pu0/-u/P)u=,_uhh0uh,0_,,0tH,H0P,u=-,=0)LnuP-cuLGhuG,Lu0,L)/,Lt=,,tt,chn,-0/-_utP0uGtGu,,uuH,uLP,u/-,/n),nu_,cuH/hu)-Lu_H,u/hHu=,Lnt,H=n,Ptc,_uh,)uhnGucHuu,h/uLu=uP,=_),==_,_P0,n/G,Lu_c,u0PHuG-Put,-uthHtc,-/h,hhL,Gu,,Gu,c/uLP=ut/tuHHnu_,=_0,n=G,ctu,,u/,,00-PuuH-uHn)uc,_uc,__L,_=,,,LH,G/P,/0-LtuHPnuhGcu0,hu_,h)u,h=/,L==,nht,P0u-)u=H_u-t0uL,Gu,,H_H,0uP,un-,tu),nu,/cu-Phu),Luuh,u/,HH=,,/t,H=n,)uc,)0hL0un,GuuGuuH,/u,,/)-,uu),/u_,Gh0,c0--Lu_L,uhnHu=,Pu=hh0n,H0c,-ch,0uL,00n-uuhc/u/0=u-,tu-h/t_,=)0,ncG,Luu,,u)/HuG,Puun-unh)un,)_h,)/L,,,,,_uH,/u,h=u,HtuHPnu_,cu_hhGG,nuu,/L/,Hu=,,u=n-u/,)u=,_uG00uhh)t,,_GH,,cP,=u-,=0LhnuPhcu-_huG,LuGhct/,h_=,,ct,-un,-0/-_utn0un_Gu,,uuH,)HP,Gu-,u)),n0_,nu_chu)HLu,0,u0,Hu=,L_t,H/n,P=c,_uh,_0t-Guc,uuu0/uP,=uP,=_),=/_,_t0,tuG,Lu0c,u0HHuGPPut,-uthhnc,Puh,)LL,Gu,,0u,n/uL,=u,,tuH0nu)hu00,tGG,ctu,,u/,,00-Puuh-u/-)uc,_uch-tL,)_,,0tH,/uP,=uh/tuH,nuPccu0hhu0,h_u,h//,uP=,Lut,-u/c)u=H_utP0uL,GuLh_tH,0uP,LH-,tu),tu)ccu-Hhun=Lu_,,u/,HH=,,/t,H=n,)uc,)0G)0un,GucGuuH,/u,,/)-,uu),/u_,th0,c0PhLu_L,u,hHu=,Pu=h,tn,H0c,n0h,0uL,00n-uuhc/u/h=u-,tu),GH_,=u0,t_G,L0u,LuucHuGHPuLu-u/,)uc,Pnh,)/L,_=,,uuH,GuHn=u,,tu-hnuH_cu_,c_G,c/u,c,/,hu=,Puuc-u/H)u=P_uh,0uhh)t,,_uH,LPP,=u-,=u-cnuPHcuc/hu),Luu,,H/,L/=,,=t,-un,-0uL_ut,0utGGu,,uuL,u)P,Gu-,uu),-n_,tu_nhu),Lu_,,uL-Hu/,H_t,H/n,tnc,Puh,0uncGucHuuhP/uP,=uPhut),/u_,PL0,huG,huGc,u0HHuHcPuu,-un,H/c,-/h,)=L,Gu,,uucG/uL,=u-,tu),nu),n_0,n/G,)hu,cu/,HuGcPuuH-u/P)uc,_uch-tL,)u,,)HH,/uP,/uPctuHHnuntcu-,hu0hLGu,h//,tL=,Put,Hutn)u=H_utH0uu0GuLh_tH,0uP,,L-,tu),nu-Gcu-Lhu))Luu,,u/,nH=,,/t,,Gn,)0c,_unh0un,GucHuuH,/uHh=G-,uG),_L_,cu0,nu0nLu_L,u0LHu-0Pu=h,tn,H0c,=ch,0uL,00thuuhc/uL_=u-,tu-h/t_,=)0,-)G,Luu,L0_-HuGtPuu_-un,)uc,,Hh,-GL,)-,,u0H,uuHc=u,,tununuPLcu0,hHG,nuu,h//,Hu=,H0tL-u/L)u_G_uh,0uc,0),,_GH,0GP,)h-,=0,-nuPhcu=)huG,LuGht0/,h_=,,ct,-un,-0/-_utn0u/0Gu,,uu,h0tP,G--,/c),nu_,cuH/hu)LLu_t,u/hHu/,H_t,,un,chc,PGh,0uL/Guc,uuhH/uP,=uPhtG),/G_,0n0,huG,cuGn,u0LHuGLPu)0-uthHtc,P0h,hhL,Gu,,G0=u/uLc=uc0tu),nu_,uH0,tGG,n_u,,0/,,u/cPuu,-u)_)u=L_uh,0HL,)u,,0/H,/uP,/0hLtuHLnuPGcu0,hu_,h)u,cG/,hG=,,ht,P0Gh)u=h_u)L0uL,GuLh_tH,0_P,,G-,tu),t0H-cu-nhut-Luu,,u/,nH=,LGt,,)n,)0c,)ucc0un,Guu-uuhL/uP,G_-,uu),=/_,cu0,c0--Lu_L,ucPHu=,Pu=,P_n,Huc,n-h,-GL,Gun)uuh,/uLH=u-,tuP,t)_,=G0,c0G,c,u,LuucHuG,PuP=-u/L)uc,Pnh,-uL,_/,,uuH,GuHn=u,Ltu-hnuHucu_,c_G,nuu,c,/,hG=,Puuc-u/,)u=H_uh,0uhh)t,,_GH,h/P,=u-,=u-cnuP,cuc/hu)LLuu,c_/,hu=,,/t,-un,-0/-_utL0u-,Gu,,uu,,u_P,Gu-,P_),/G_,n00Lhu),LuHG,u/,Huu,H)t,,un,Huc,Lhh,_0t-GucLuu/L/uP,=u-,tL),/0_,t/0,huG,Lu-/,u0,HuGhPuth-uth)Gc,PGh,h_L,Gu,,0u,n/uLL=u,Ltuc0nu)h=t0,t0G,ccu,,u/,,0-uPuuc-u,L)uc,_uh,HHL,)G,,__H,/0P,/uPctuH,nuchcu-Lhu0hLGu,cu/,tL=,Put,Hutn)u=,_ut,0uu0GuLh_tH,0GP,---,tu),nuhccu-hhu_tLuu,,u/,nH=,Lut,,0n,)0c,_unc0unLGuc,uuH,/uHh=G-,u0),_L_,cu0,nu0nLu_h,u0hHu-0Pu=h,tn,H_c,=Gh,0uL,00thuuhn/uL_=u-,tu-h/t_,=-0,P0G,Luu,L0_-HuG=Puu_-un,)uc,,Hh,-0L,)P,,u0H,uuHc=u,LtununuPhcu0,n_G,nGu,cu/,Hu=,H0tL-u/h)u_G_uh,0uc,0),,_0H,00P,)h-,=0,-nuPccu,0huG,LuGht0/,h)=,,ct,-un,-0/-_utt0u-cGu,,uu,h0tP,GP-,/c),nu_,cuH/hu)hLu_=,u/hHu/,H_t,,Gn,chc,P0h,0uchGucLuuh,/uP,=uPhtG),/0_,0n0,huG,cuGn,u0hHuGhPu)0-uthHtc,P_h,HhL,Gu,,G0=u/uLn=u,_tu),nu_,uH0,t0G,n)u,,0/,,u/cPuuL-u)_)u=h_uh,-_L,)G,,_uH,/uP,/0L-tuHhnun0cu0,hu0,h_u,cG/,/t=,L0t,-u/c)u=L_ut,0uL,GuLh_tH,00P,H=-,tu),tu)ccu-LhuhcLu_h,uuhHG=,LGt,cLn,)uc,-ucn0unLGucLuu=0/uHhGt-,u0),PL_,cu0,hu0GLu_c,u0,Hu=,Put,hHn,HGc,P_h,00L,Guhhuuhh/uLL=u-,tu-hnG_,=_0,GLG,Luu,huunHuGcPuuc-u_0)unhPth,-)L,t),,uuH,u0ch=u,ttuH_nu_,cu_httG,nPu,uh/,Hu=,H0G--u//)u=__uh,0uL,PH,,__H,0HP,=0-,=u-cnuPhcuhuhu)cLuu,h_/,h0=,LGt,-un,-00)_utc0unGGu,,uuL,u)P,G_-,u_),=h_,n0Hhhu)nLunt,u/,Hu/hLtt,,-n,u-c,_uh,_0t-Guc=uu_=/uP,=u-,0H),/__,=P0,h0G,huGc,u0hHuP-Puuc-un,H_c,P0h,-GL,Gu,,G0c-/uLc=uG/tu),nu),n_0,t0G,0-u,c_/,Hu=/Puuh-u/L)uc,_uch,nL,)_,,0LH,/uP,uuPntuHcnuPccu-0hu0h=0u,c)/,G-=,Put,P0u-)u=t_u)t0uL,GuLh_tH,0PP,,--,tu),nu,/cu-chu)=Luuh,uu,,_=,L0t,=Pn,H_c,_u=)0unhGucLuuH,/u,,/)-,u_),t0_,=,0,cu0cLu_h,u_uHuGcPut,,_n,H0c,PGh,0uL,00n-uuhc/uu==u-,tu-,t__,=00,_HG,n_u,,u0cHuGhPuuL-un,)unhPth,-_L,nL,,uuH,uuHc=u,htutcnuPccu_hhGG,n0u,=L/,Hu=,,u=n-u/h)u=h_uG00uhh)t,,__H,HGP,=u-,tuPGnuPncu-LhuG,Luu,tH/,h0=,L)t,-0n,-0cL_utc0uGcGu,,uuL,u)P,G_-,u_),0h_,n0P-hu)nLu__,u/,Hu/hn,t,,-n,/uc,_uh,0u=/Guccuuht/uPh=uP,=_),/0_,_00,t_G,h0uL,u0hHu-GPut,-u=,-)c,P0h,-0L,Hh,,G0c-/uLc=uuGtu),nu_,nL0,t)G,nuu,,u/,Hu_/Puuh-u/n)uch_uh,0HL,)_,,_0H,/uP,/0-LtuHnnucGcu0,hu_,h)u,c)/,h)=,nht,P0u-)u=t_uPn0uL,GuLh-0H,0PP,uc-,tu),t0H-cu-/huh0Luu,,uuhht=,L,t,Hcn,)uc,_u//0unnGunuuuHh/uH,/_-,u_),_,_,=)0,hu_hLu_c,u0hHu=,Pu=h-Gn,H)c,hLh,0uL,_uLnuuhn/uLn=un0tu-h/t_,=-0,0hG,Luu,L0)hHuG=Puu_-un,)unhPth,-HL,_c,,uuH,u0h-=uLutuH_nu_,cu0,/HG,n)u,c,/,H0=,Hu=c-u/c)u_0_utn0uL,__,,__H,00P,=u-,=0)LnuPncuh)huG,Lu0,L)/,h)=,L)t,chn,-0/-_utt0u00Gu,,uu,h-,P,GP-,/c),nu_,cuH/hu)nLu_=,u/hHu/,H_t,,_n,ccc,P)h,0ut)Guccuuhh/uP,=uH,=)),/)_,n00,n,G,huGc,u0cHuP-Puun-un,H_c,P_h,-0L,Gu,,G0c-/uLn=u0utu),nu),n_0,t_G,0-u,c)/,Hu=/Puuc-u/h)uc,_uch0)L,)),,0LH,/uP,uuPntuHnnuPncu-0hu0h=0u,c-/,Lt=,Put,P0u-)u==_ut-0uL,GuLh_tH,0HP,ut-,tu),nu,/cu-nhu)/Luuh,uu,,_=,L_t,=Pn,H)c,_u=)0uncGuchuuH,/u,,/)-,u)),t0_,=,0,cu0cLu_c,u_uHuGnPut,,_n,H_c,P0h,0uL,00n-uuhn/uu==u-,tu-,t__,=_0,_HG,n)u,,u0cHuGcPuuh-un,)unhPth,-)L,nL,,uuH,uuHc=u,ctutcnuPncu_hhGG,n_u,=L/,Hu=,,u=n-u/c)u=c_uG00uhh)t,,_)H,HGP,=u-,tuccnuPtcu-hhuG,Luu,tH/,h_=,L-t,-0n,-0cL_utn0uGcGu,,uuL,u)P,G)-,u)),0h_,n0P-hu)tLu__,u/,Hu/hn,t,,Pn,/uc,_uh,0u=/Gucnuuh=/uPh=uP,=_),/__,_00,t)G,h0uL,u0cHu-GPut,-u=,-)c,P_h,-_L,Hh,,G0c-/uLn=u=ntu),nu_,cL0,t-G,c-u,,u/,Hu_/Puuc-u/t)uch_uh,0HL,)),,__H,/uP,/0-LtuHtnucGcu0,hu_,h)u,c-/,h-=,nht,P0u-)u==_u_00uL,GuLh-0H,0HP,uc-,tu),t0H-cuPuhuc/Luu,,uuhht=,LLt,Hcn,)uc,_u//0untGunGuuHh/uH,/_-,u)),_,_,=-0,hu_cLu_n,u0cHu=,Pu=h-Gn,H-c,hLh,0uL,_uLnuuht/uLt=un0tu-h/t_,=P0,ncG,Luu,L0)hHuG/Puu_-un,)unhPth,-,L,tL,,uuH,u0h-=uLGtuH_nu_,cu0,/HG,n-u,cL/,H0=,Hu=c-u/n)u_0_utt0uL,)_,,_)H,0_P,=u-,=0,-nuPtcuc0huG,LuG,L_/,h)=,=tt,,-n,)u=c_utn0uncGu,,uu,h0tP,G--,Lh),nu_,nu_chu)nLuLt,u0tHu=,,_t,,)n,H_c,_uh,_0=LGuctuuhG/uP,=uH,=)),/-_,=-0,nhG,h0-h,u0=Hu,tPut,-uthHtc,PHh,n-L,Gu,,G0c-/uhu=u/ttu),nu_,uH0,t-G,n,u,,0/,,u/cPuun-u-=)u=t_uh,)_L,)),,__H,/uP,/0hLtuHtnuHGcu0,hu_,h)u,c-/,h-=,L,t,Hutn)u=t_utt0uP_GuL,G_H,0)P,G,-,u-),nuPccu-nhu)cLuu,,uuhht=,L-t,Gnn,)uc,)ucc0unnGuG/uuht/uP,G_-,u)),/__,cu0,c0--Lu_t,uLPHu=,Pu=,P_n,H)c,n_h,--L,00,Luuhn/utG=u-,tuP,t)_,=)0,t)G,/hu,L0_-HuGtPu)t-un,)uc,h_h,-PL,_-,,uuH,/uc/=u,ntuH=nu_hcu0,n0G,n-u,c)/,Hu=,H0tL-u/=)u_G_uh,0uc,0),,_PH,0PP,)h-,=0,-nuP/cutLhuG,LuGht0/,h,=,,ct,-un,-0/-_u=G0u/0Gu,,uu,h0tP,Gh-,/c),nu_,cuH/hu)=Lu)0,u/hHu/,H_t,,-n,c,c,PPh,0uccGuctuuhn/uP,=uPhtG),/P_,0L0,huG,cuGn,u0=HuG=Pu)0-uthHtc,PHh,h,L,Gu,,G0nh/uhu=u,_tu),nu)h=t0,tLG,-tu,,u/,,00-PuG0-u/_)uc,_uh,HHL,)P,,_hH,/0P,/uPctuHtnuc0cu-=huG,LHu,c-/,h)=,Put,P0nL)u==_u0)0uL,Guh,G)H,0PP,GP-,_h),t0H-cu-/huH0Luu,,uuht,=,L,t,Hcn,)uc,_u//0un=GunuuuHh/uH,/_-,u-),_c_,=P0,hu)cLu_t,u0nHu=,Pu=h,tn,HPc,chh,0uL,0uLcuuht/u/-=u,=tu),/__,=-0,t)G,Luu,L0_-HuG=PuhP-un,)un,)_h,--L,h_,,_PH,u0PL=u,ttucGnu_,cu),c)G,n-u,c-/,th=,H0G--u/=)uPG_uh,0uL,GL,,_HH,0)P,=u-,tuL/nuPtcu-/huGhLuu,c_/,hP=,L-t,-un,-0/-_ut/0uPHGu,,uu,,u_P,GP-,_-),/H_,cu0/hu)=Lu_t,u/,Hu/hcGt,,Hn,PLc,_uh,)uhnGuc/uuh//uL0=uPh00),/,_,H-0,huG,h0)-,u_GHu,tPut,-uthHtc,Phh,/uL,Gu,,uun//uL/=uL0tu)hnu),n_0,tPG,utu,cH/,HuGcPuu=-u/t)uc,_uch-tL,)H,,tGH,/uP,/uPctuH=nuntcu-/huG,c0u,cP/,h-=,Put,P0GL)u=/_utG0uL,Guh,G)H,0HP,GH-,/h),t0,hcuPuhu)-Luu,,uuhht=,LLt,Htn,)uc,)0=-0ut0Guc-uuH,/uP,_H-,uH),/h_,c00,cu0cLu_=,u,=HuG/Put,,nn,HPc,P-h,0uL,_uLnuuh//uHh=uLutu-,t__,=P0,t,G,nHu,,u0cHuG=Puut-un,)unhPth,-HL,cP,,uuH,uuHc=u,=tut/nuP/cu_hhGG,nPu,=L/,Hu=,,u=n-u/=)u==_uG00uhh)t,,_HH,HGP,=u-,tu-GnuHucu-thuG,Luu,tH/,hP=,L,t,-0n,-0cL_ut/0uGcGu,,uuL,u)P,GH-,uH),0h_,n0P-hu-uLu__,u/,Hu/hn,t,,Ln,/uc,_uh,0u=/Guc/uucG/uPh=uP,=_),/P_,_00,tHG,h0uL,u0=Hu-GPut,-u=,-)c,PPh,-PL,Hh,,G0c-/uL/=uuGtu),nu_,0_0,t,G,n)u,,u/,Hu_/Puu=-uuu)uch_uh,-_L,)H,,_PH,/uP,/0L-tu,unuuhcu0,hu0,h_u,cH/,t-=,L,t,-un/)u=/_ut=0uL,GuLhu)H,0,P,uL-,tu),=u)ncuPuhu-uLu_0,uuhn0=,LLt,0un,)uc,)0=-0ut0Gu-cuuH,/uHhGt-,uc),=t_,cu0,huP/Lu)u,u__Hu=hPu=,P_n,HHc,hth,-,L,Guccuuh//uL==u-,tu-h/t_,=,0,H)G,Luu,LuucHuG/PuPt-uuu)uc,-0h,-HL,)P,,uuH,u0t)=uLutuHGnu_,cu),c)G,n,u,c,/,Lh=,H00h-uuG)u=-_uh,0uhh)t,,_hH,GtP,=u-,=0,-nuH_cu--huG,Luu,tH/,h,=,Lct,-0n,-unc_ut/0u0=GunuuuH,0nP,GH-,uP),nu_,tu_nhu-uLuGh,u_uHu/,H_t,,Hn,H,c,P,h,0uncGuc/uuh=/uP,=uPhut),/,_,-P0,huG,huGc,u0/HuH/PuGu-uth)Gc,PHh,,LL,Gu,,0u,n/uL/=u,/tuc0nu)h=t0,t,G,GGu,,u/,Hu-cPuGG-u/=)uc,_uh,HHL,)H,,_LH,/0P,/0-Ltu,unucccu0,hu_,h)u,c,/,h,=,nht,P0u-)u/G_ut_0uL,GuLhP,H,0hP,Lu-,tu),nu,/cuPuhu-0Luuh,uu,,_=,LHt,t0n,H,c,)0hL0un/Gu/GuuH,/u,,/)-,uH),/H_,Gh0,c0--Lu)u,uhGHu=,Put,PLn,HLc,P)h,0uL,Gut/uuh//uhG=u-htu),/__,=,0,tHG,Luu,L0_-Hu0GPuht-un,)un,)_h,-,L,H-,,_LH,/u,h=uLutuH/nu_,cu_h/GG,nLu,hL/,Hu=,,u=n-uuG)u/G_ut00uhhP0,,_hH,L-P,=u-,=0,-nuH_cuchhuG,LuGhct/,hn=,0-t,-un,)uu/_u=G0ut)Gu,huu,,u_P,G,-,)t),/L_,cu-chu-uLu_/,u/,Hu/hLtt,,Ln,GPc,_uh,_uhcGunuuuut/uhG=u-,/_),/,_,=H0,huG,h0-L,u_GHuGGPut,-u=,-)c,PLh,-LL,_h,,G0nh/uh0=u,-tu),nu)h=t0,tcG,ctu,,u/,,00-PuG)-u/-)uc,_uh,HHL,)L,,_nH,/0P,/uPctu,unun=cuPGhuG,nnu,c,/,hH=,Put,Hutn)u/G_uch0utuGuL,G_H,0,P,G,-,uL),nuPccuPuhu)/Luu,,uuhht=,LLt,/Pn,)uc,)ucc0utuGuG/uucG/uHh=G-,u,),0L_,cu0,nu0nLu)u,u_uHu-0Pu=h,tn,HLc,cGh,0uL,GuhGuuc0/uL/=u-,tu),GH_,=,0,thG,L0u,L0/LHu0GPu-c-un,)ut,))h,-LL,)L,,PhH,u0h-=uL0tuH_nu_,cu_hu,G,ncu,_u/,Hu=,Pu0/-uuG)u/__uhh0uh,0_,,_,H,H0P,GL-,tucnnuHucu_HhuGLLuu,h0/,Hu=,P0t,-un,)u0n_u=G0uh,Gu,tuuH,G0P,=u-,/)),nu_,cu)hhuG,LuG/,u/,Hu=,,0t,-un,P-c,_uh,0uchGu,,uucu/uP,=u-,/0),nu_,tP0,huG,LuHn,u_0Hu/LPutc-un,P0c,_uh,-,L,Gu,,uuLh/uP,=uHttu),nu_,t00,huG,c)u,,u/,Hu-nPuG_-uth)ucL_uh,)0L,Gu,,_,H,/uP,=u,,tu,)nuH_cu0,huG,c0u,ct/,hG=,Put,-uu=)u/)_uhh0uLLGu,,_uH,0nP,Gc-,tu),nu-hcuP-hu)hLuu,,u/,cP=,Lnt,-0n,)Gc,_ut,0ut)Gun_uuH,/uP,u0-,ut),=/_,cu0,hu-=Lu)),u/hHu=LPut,,un,Hnc,Pch,0uL,Guhhuuc-/uL_=u-,tu),uP_,=n0,h0G,LGu,,u0,Hu0)PuG_-un,)uc,-0h,-tL,)-,,uuH,/uh==uL)tu)hnu_Lcu0,tuG,nnu,cc/,Hu=,Pu/h-uu-)u==_uh,0uL,-P,,_nH,/0P,=G-,tuH,nuH)cuP_huG,Luu,h0/,ht=,LHt,-un,)u/=_u=)0uLhGu,LuuL,u)P,Gn-,/=),LH_,tu-Hhu-)Lu)),utuHu=,t)t,,=n,-_c,_)h,0uchGu,,uucu/uP,=u-,/0),nu_,tt0,huG,Lu0h,u/,Hu/hPut,-un,P0c,_uh,)nL,Gu,,uutH/uh)=uLPtu)Lnu-,n)0,tnG,c=u,-L/,Lu_cPuG)-uu))uLu_uh,L)L,)=,,G)H,/)P,=uHhtu),nuHucu0,huG,c0u,,u/,Lt=,Put,-u=h)uc,_ut)0uL,Gu,,00H,/uP,/0-,tu),nuLHcuP)hu-PLuuL,u/,=)=,Lnt,P-n,)Gc,_unh0uL,Gu,cuuH,/uP,Gu-,ut),/n_,cu0,hu_hLu)P,uGtHu=,Put,LPn,Htc,_0h,0GL,Gu/nuuc-/uH==uPGtu),=0_,cu0,nhG,Luu,,uGhHu=,Puuc-un,)uc,-0h,0uL,),,,uuH,/u,h=u-,tuH)nu_,cu0,n0G,Luu,cu/,Hu=,Pu/h-un,)u=/_uh,0uL,_0,,uuH,0PP,=u-,tuPhnu_,cu-thuG,Luu,h0/,Hu=,L)t,-un,Punn_u=P0unHGuP0uuL,)_P,G=-,u=),L,_,cuLnhu-,LuG/,u/=Hu=,,0t,-un,P=c,_uh,0uchGu,,uuLu/uP,=u-,/0),nu_,n_0,huG,Lu0h,u/,HuGcPut,-un,P0c,_uh,_LL,Gu,,uuLh/uP,=u,)tu),nu_,u/0,t=G,tuu,,G/,Lu/nPuGP-u/_)uL0_un,H_L,)=,,_=H,n,P,=unntu,,nu-ucu0nhuG,c0u,,u/,,,=,Put,-u=h)uc,_ucc0uL,Gu,,00H,/uP,/0-,tu),nu-hcu0,hu0/Luu,,u/,n/=,L=t,Lun,)Gc,-ucn0utPGucLuu-0/u,,__-,u=),/=_,,,0,hu,nLu),,uGGHu=tPut,H0n,)uc,),h,0uL,GuhhuuH,/uHc=u-,tu),=0_,cu0,ctG,Luu,,uGhHu=,PuuL-un,)uc,-0h,0uL,0H,,uuH,/unH=uLPtu,,nu_Lcu),c)G,n=u,c-/,)h=,,u0c-uuP)u/P_u,u0uL,,),,)uH,uhP,=,-,tuPhnu_,cu)uhuG,Luu,h0/,Hu=,H_t,-un,)uth_uh,0uchGu,,uuH,G0P,=u-,uh),nu_,cu)hhuG,Lu0,,u/,Hu=,,0t,-un,-)c,_uh,0uchGu,,uu,)/uP,=u-,/0),nu_,c/0,huG,LuPH,u_PHu0,PutL-u=,-)c,P=h,-PL,=h,,0uhH/uhP=uLPtu0unu_,0)0,=uG,hcu,,,/,HuuhPut,-u=u)uc,_uh,)0L,Gu,,G_H,/uP,=uHhtu),nu-hcu0,huG,c0u,,u/,hh=,Put,-u=h)uc,_un,0uL,Gu,,00H,/uP,/)-,tu),nu-hcu0,hu0-Luu,,u/,L0=,Put,-/n,)uc,_uuH0utPGun,uuHL/u,,/)-,u=),/H_,,h0,nuPcLu)P,u_PHunuPut,n)n,,uc,)nh,0,L,GuhhuuH,/u,u=u-,tu),=0_,cu0,c_G,Luu,,uGhHu=,Pu/h-un,)uc,-0h,0uL,)h,,uuH,/u,h=u-,tuP,nu_,cu0,n0G,Luu,,P/,Hu=,Pu/h-un,)unP_uh,0uL,_0,,uuH,//P,=u-,tuhHnuHPcuP,huGLLuu,cL/,h==,Put,-un,Punn_u=H0unhGuP0uuL,_GP,G/-,u/),L,_,cuLnhu-LLu0-,uuHHu=,,0t,-un,H=c,_uh,0uchGu,,uuhc/uP,=u-,/0),nu_,t=0,huG,Lu0h,u/,Hu==Put,-un,P0c,_uh,_,L,Gu,,uuLh/uP,=uPctu),nu_,t00,huG,LHu,,u/,HuuhPut,-utn)uc,_uh,)0L,Gu,,_tH,/uP,=uHhtu),nu--cu0,huG,c0u,,u/,LG=,Put,-u=h)uc,_uc/0uL,Gu,,00H,/uP,/L-,tu),nu-hcu0,hu))Luu,,u/,L0=,Put,,0n,)uc,_uuH0utHGunLuuHL/uP,GL-,u/),nu_,cu0,nu0nLu),,uG-Hun_Put,ccn,,uc,_Gh,00L,GuL=uucL/uhL=u-,tu-htG_,/00,HnG,Luu,,P__Hu0hPu,/--nL)uc,_uhnLhL,Gu,,cHHt/GP,/0PLtu,hnuG)cu0,huG,c0u,n_/,H,=,Put,-ut_)u/h_uhh0uLhGu,=HPH,_0P,hL-ttG),nu_,c)h0huG,LutG,-/LHu/hHGt,L0n,Gtc,_uh,0uchGuncuu,u/uP,=u-,tc),u0_,c00,h0G,h0GL,u_cHu_,Put,-un,P_c,H)h,P0L,Gu,,uuh=/uhc=u-htu)hnu-=t,0,=_G,-Lut,G/,)==,P)-0-un,)u,G_-hL0uL,_0,,)_H,_0P,=u-,/u-hnuHccuPchu/HLuGhct/,c-=,)ut,-un,-0/-_u==0ut/Gu,,uuH,)HP,0_-,GP),n0_,tuHchu-cLu)c,utLHu=,hht,L_n,)0c,_0h,0uccGunLuucc/uP,=uPh=G),u0_,cG0,huG,h0,-,u_cHunhPut,-un,)Pc,H)h,PuL,Gu,,uP,t/uhn=u0Ht-)Lnu_,cu0nGhG,Luu,)//tHG=,H0G--uun)uLc_uh,0uL=_P,,))H,n0Pt=G-,tG),n)c0cu0,hu=hL-uL,uuh=H=,h)t,_)n,)uc,)0u00uttGuPtuuH,/uHh/G-,GP),t0_,cu0,hu_hLu)/,u_LHu=,Put,Lhn,,Pc,_0h,00L,GunPuuct/uht=uL=tu),/=_,/)0,=)G,t-u,,u_PHu0cPuGc-uun)uc,HPh,P0L,G0,,uGH,/uP==uLhtu,,nu_,cu0=c-G,t0u,nt/=HG=,Put,-))0)uc,_u/-0PLLGu,=))H,_uP,/--=tG),nP_,c)h0huG,LuGt,P/LHu=,Lut,L0n,,uc,_uh,0uchGuLnuuch/uP,=uH=uh),uG_,Ln0thGG,HPu,,)H0Hu=,Pun)--nL)uc,Puh,P0L,_u,,uuH,/u,h=uLctu)=nu_,cu0,n0G,t)u,,=/,Hu=,,u=n-uut)unH_unL0uL,P/,,)0H,_-P,=G-,tuchnuHhcu)nhuG,Lu0,nG/,c0=,h0t,c,n,)u/=_u=h0uLhGu,LuuH,G-P,=u-,tG),nu_,tPH)hu-LLu/-,-/LHun/Put,Hun,,0c,_uh,0GL,GunGuuch/uPL=u-,tu)==P_,/00,L)GtLGu,,G/,H)P0Put,-ucn)-cL_un=PnL,-G,,/0Ht/GP,n,-,tuP,nuHhcu0,huGLLuu,cL/,c0=,PGt,-un,)Pnt_u=h0uLHG-,LuuH,/uPn-h-,tu),c/_tcG0,hu),Lu)h,uG,Hu=,Put,H0n,,_c,_Ph,0uL,Gu,/uucn/uH)=u-,tuP,t)_,/-0,h/G,hcu,,u-HHu0hPuGt-unL)uc,h0h,P0L,_),,uuH,GuhL=uLhtu,hnuhucu0,=PG,t0u,,0/,HG=,Pu/t-un,)ucL_uh,0uc=-n,,)GH,/hP==G-,cL),n)c0cu0,hu00LPuL,u/,hu=,h0t,Hun,)uc,_unh0utcGu,=uuH,/uP,u0-,G)),nt_,cu0,nu0nLu)t,uuHHuuPPut,h/n,,0c,H-h,0GL,Gu/huuch/u,n=u-,tuP,uG_,/00,=0G,/,u,,u_=Hu0hPuth-unL)uc,--h,0uL,GG,,uuH,/uP/=uLhtu,Gnu_,cu0,c/G,t0u,,G/,HG=,Puu,-uuh)u=P_uh,0uL,_0,,)_H,_uP,=u-,=u-cnuHhcucthu-cLuu,h0/,c0=,Ltt,-un,)u/G_u=c0uLLGu,,uuH,_PP,00-,t0),nG_,cuPGhu-hLuuL,u/,Hu=,PHt,,/n,,0c,_uh,0)G0Gu,,uun-/PPL=uPh=G),u0_,u)0,huG,LuHn,u_cHuuPPuth-un,P0c,_uh,_tL,Gu,,uuLh/uP,=uL,tu),nu_,nh0,=0G,L0u,n)/,Hu==PuGt-uuh)uc,_uh=_-L,--,,G=H=/GP,=u-,t)n0nu_,cu)PhPGLLuu,,H/,c-=,h_t,-un,)P/__u=t0u=-GP,LuuH,/uPn-h-,tu),ut_=cG0,hu),Lu)t,u_,Hu=,Put,H0n,-)c,H-h,0uL,Guc,uuct/u,L=u-,tu),=0_,/P0,=)G,Luu,,u_=Hu0tPuth-unL)ut=-,h,PGL,_P,=uGH,tHP,=uH,tu,tnu_,cu0LhuG,nLu,n-/,HG=,Put,-P_t)u/t_ut-0PLLGu,LuuHnPhP,=u-,/t)=nG_,tPP0hu-LLu__,P/LHutuPut,Hun,,-c,_uh,0GL,GunGuuct/uPL=u-,tu)=t-_,/-0,t,G=LGu,,u/,H)P0Put,-uuu)PcL_uh,-uL,--,,0uH,/uP,=uHhtu,=nuH,cu0,huG,LHu,nH/,Hn=,Put,Hutn)uuu_ucH0uc_Gu,,-/H,_-P,0,-,tG),nuhhcuPthu_nLuu,,uG,cG=,h-t,L-n,h,c,_u==0uttGu,huuHL/uP,u--,tu),nG_,cu0,nPP)Lu)L,u_cHP=LPunG-unnchc,_uh,P_L=GG,,uuh,/uht=uH,tu),nu_,t00,=PG,tuu,,u/,Hu=/PuG/-ut-)uc,_un,_)L,-,,,u/H,u=P,=ucHtu,tnu,ucu0LhuG,u0u,n-/,L)=,Put,HuuL)u/t_u=t0uuuGu,,)PH,_-P,=0-,tG),nu-tcu0,huGLLuu,,u/,HH=,h-t,,Ln,)uc,_unH0uttGu,LuuHL/uP,Gu-,G-),==_,cu0,hu_hLu)=,u_,Hu=,Pu=,P_n,,-c,n-h,PPL,Gu,/uuct/uh-=u-,tu),/L_,/P0,huG,Luu,,u_=Hu0tPuth-unL)uc,PLh,P-L,GG,,uuH,/u,h=uLHtu,tnu_,cu0,n0G,t0u,c//,Hu=,PP)t-uuh)uuh_PhL0uLLGu,nHhH,/uP,_0-=tG),nu-hcuPhhu-GLuu,,u/,,/=,h0t,-Gn,)Gc,_uc=0uthGunhuuH,/uP,-)-,G_),t/_,c00,hu_hLuu,,uGnHu=,Put,H0n,)uc,H0h,0uL,00==uucc/u-0=u-,tu),_)_,/_0,nuG,LGu,,uGhHu=,Pu/n-un,)unhLPh,P_L,/c,,uuH,/uhG=uLctu),nu_,cu_hGHG,t)u,hc/,Hu=,H0)/-uut)u=__uh,0uL,0P,,)PH,_PP,=u-,tucnnuH/cu)LhuGcLuu,h0/,Hu=,h)t,-un,)uth_uh,0ucnGu,,uuH,G0P,=u-,G-),nu_,n0,=hu-/Lu/),u/,Hu=,t)t,LHn,P0c,_0h,0uchGu,,uucc/uP,=u-,/0),nu_,t)0,huG,h0P=,u_/Hut-Put,-un,c)c,HHh,)_L,G_,,uuLh/uP,=uHntu),nu_,t00,huG,tPu,,u/,HuuhPut,-u=t)uc,_uch,PL,-H,,==H,/uP,/0PLtu,/nu,ncu0,huGhh,u,n,/,L)=,Put,-uu=)u//_uhh0uLLGuLhHHH,_HP,uc-,tu),nu)=cuHuhuPuLuu,,uuh,G=,hLt,-)n,)uc,-uch0u=GGutGuuHt/uHhGt-,Gc),h/_,cu0,huP/Lu-G,u)_Hu=hPu/,P)n,,Lc,HLh,GuL,_ucHuunG/ucG=u_utu),_)_,/c0,n-G,L_u,,uGhHu=,PuG/-un,)uc,-0h,0uL,_),,uuH,/u,h=u-,tuLunu_,cu0,//G,tLu,nc/,HG=,H0=L-uGG)uh0_uh,0uL,Hc,,)LH,/GP,=0-,tu)=nu,0cuHGhuG,Luu=L-/,ch=,=,t=-Gn,)uc,_)000uL,GuGuuPHL/uHh/G-,Gh),nG_,cu0,c0)GLu-_,u=LHu=,Pu=hPGn,,nc,)0h,0uL,Guhhuun-/ucG=u-,tu),uh_,/n0,h0G,L0u,,u_PHu__Pu0_-uG))uc,HPh,PhL,G0,,uGH,u0HL=uh0tu_)nu_,cu0,c/G,thu,,G/,HG=,H0=L-uG0)uhP_uh,0uL,PP,,)hH,/GP,0c-,tu)=nu,)cuH0huG,Luu=L-/,cn=,uut=-Gn,)uc,_)000uL,Gu0,uPHL/uP,Gu-,Gn),uh_,cu0,hu_hLu-u,u))Hu=,Pu=hPGn,,nc,_Gh,0uL,00=0uun-/u-h=u-,tu-htG_,/=0,c0G,Luu,,uGhHu_HPu00-un,)uc,Hhh,P=L,G0,,u0H,u0LG=uhHtu_cnu_,cu_hcGG,=uu,L0/,Hu=,Pu/h-uGL)uu__uh,0uL,-h,,-uH,/0P,=0-,=0c/nu,LcuGnhuG,Luu,,0/,nu=,cut,hGn,)u/P_u/H0u=HGut,uuH,0=P,0=-,G=),u/_,cuPPhuP-Lu--,u)PHu=,hPt,Lnn,)0c,_Gh,_0LLGutGuun=/uP,=uH,=)),uL_,/L0,L-G,h0)-,u)0Hu)uPut,-un,c)c,Hch,)PL,G0,,uuLh/uP,=uHntu),nu_,t00,huG,c-u,,u/,Hu)HPu0G-uG_)ucL_uch0GL,-L,,-PH,/uP,uuPntuLGnu,GcuGthu0hntu,nh/,/h=,Put,-u_n)uu__un/0uLhGu,,00H,/uP,u--,tu),nu-hcu0,hu_nLuu,,u/,n/=,hLt,Lcn,)Gc,)0hn0u=GGut=uuH,/u,,/)-,GL),uL_,uH0,hu,nLu-0,u0uHu=LPut,H0n,)uc,_-h,0uL,Gun=uunG/uPh=u-Ltu),n__,cu0,huG,Luu,,uGtHu=,PutL-un,)u=G_uh,0uL,Gu,,uuHh/uP,=u-,/0),nG_,cu0,huG,LuPt,u/LHu=hPut,-un,)uc,_uhL0,L,Gu,,uGHn/uP,=uc=_LcP0)_LcG0,huG,n/uh,u/,Hu=,Put,)uuH)GcL_uh,0uc=GG,huuH,/utnGt-Lt,),nu_,0)LHG_,nu0HG==-/HG=hPut,-u_Hc_cL_)h,0uL,,)/GPtttuHP,=u-,tuH,nu_Lcu0,huG,Luu,h0/,H0=,Put,-un,Punh_uhh0uLhGu,Luu,h0tP,=)-,t0),nu_,n0P-huGtLuuc,u/,Hu=,LLt,-Pn,)Gc,_uh,0u=/Gu,huuH=/uPh=u-=uc),n0_,ch0,hGG,Luu,,)H0Hu=,Pu=0-unL)unhPth,00L,G),,uuH,/PnG=u-htu--nu_Lcu0LhuGnuhu,,u/,Ht=,PGt,P0_/)uch_uhh0uL,GuLhP_H,/_P,=--,tu),t0)Lcu0nhuG=Luu,,uuhtn=,P-t,-Hn,)uc,-ucn0uLtGu,tuu,u/uP,_n-,t-),nG_,cu0,huPGLuun,u/,Hu=hPut,,=n,)_c,__h,0)L,GunPuuHh/uPh=u-ctu),/=_,cG0,hGG,L0u,,u-tHu=LPuth-un,)uc,_uh,0uLL0u,,uuH,/GP==u-,tucG_uLLGLLhG_GLL-u,,u/,=))Ln0))c-nL)Pc,_uh,,LuP,_=tH0=n/GPt=u-,tuc,0_LLGnL)hGGnLuu,,uPn=L-,n-tL-Pn,)uc,h_GnL0uGH==/u0H,/uP,=u-,tu),nu_hcu0,huG,Luu,Hu_HHG=tPut,-u_,c00GL=Gn0Gh,Gu,,uut_)utt)=n_0,h-=uh)G/,Lu)Htu0)0hu/L,L=,Put,Hu_hh-GcL/G=,-uhH-=n0ut=P0tH)tH,_PhL0nh)G0,Lu_,_cuuL,,/,Hu=,t))Hn__nc00GL=u/0GLnGu,,uu=/-Gth)=-Lt,),nu_,tuLcu/,tu0Pc=-G,HG/GPut,-u=,hPGLLLG),-/n)hh,uG,0/uP,=uct_tc,_)cGtu,hu/HnuLPG,u/,Hu=,P,t,-_n,)Gc,_uh,0uccGu,nuuHL/uP,=u-,)n),n__,c)0,hGG,h0GL,u/nHu=LPut,-un,P_c,_-h,00L,Gu,,uPL=/uPt=uPutu)Lnu_Lcu0nGhG,Luu,,,/,HG=,Pu//-unt)uc,_uh,0uL,0h,,u)H,/0P,=P-,tuP-nu_ncu0,huG,Luun/h/,Hu=,H0t,-Gn,-00)_ucG0uLhGu,,uuL,u)P,=L-,tL),n__,cu0/hu00Luuc,u/,Hu=,tct,-cn,)uc,_uh,0uchGuL)uu,u/uP,=u-,/G),nc_,c00,huG,LuG,,uuGHu=,PutL-un=P)c,_)h,0cL,GG,,u0H,/)=0=u-,tu-_nu_Lcu_hcGG,L)u,,G/,Hu=,Pu/c-unt)ucc_uh,0uL,0h,,u)H,/0P,=P-,tuP-nu_ncu0,huG,Luun/h/,Hu=,c)t,-Gn,-0nL_ucG0uLnGu,,uuH,P)P,=h-,tu),nG_,cu)hhuG,LuGu,u/,Hu=,Hht,-Ln,)0c,_hh,0uL=GuL_uu,G/uP,=u-==-),nc_,tP0,hGG,Luu,,)H0Hu=,Pu/=-unL)unh)Gh,0cL,G-,,uuH,/u,c=uP)tu-0nu_,cu0,=hG,Lcu,,0/,H0=,,PG0-ut_)utn_uhL0uL=Gu,,0uH,/cP,=u-,tG),nuHGcu__huGLLuu,,u/==P=,Pct,Hnn,)Gc,_uh,0)G0Gu,,uuh)/uPL=u-,uG),nn_,ch0,huG,L=0P,u//HuG0PutL-ut))uc,-uh,0cL,Gu,,uGH,/uhG=uP_tu)Lnu_,cu0=tcG,Lcu,ct/,HG=,Put,-))0)uc,_u=-0uLLGuLPG=H,/,P,Gc-,tG),nH_,c)h0huG,Lu)_,u/LHu/hHGt,-cn,)Lc,_uh,_0G-GuL)uu,0/uP,=u-,/_),nt_,cu0,huG,h0P0,uuPHu/_Put,-uth-Gc,_/h,0nL,Gu,,uuLh/uH,=u-/tu),nu_,/h0,h/G,L0u,,0/,Hu0PPu=P-utP)unH_uh,-=L,Gt,,utH,/=P,=uLPtu-)nu))cu_-huG,tPu,,c/,H0=,PGt,-u=h)un__uc00uL,Gu,,P-H,/cP,=0-,tu),t0)Lcu__hu0-Luu,,uuh=H=,Pnt,-hn,)uc,_unc0uh-Gu,,uuH,/uHhuL-,t=),n=_,cu0,c00LLuGH,uu)Hu=,Put,H0n,-uc,_Hh,0uL,Gut0uu,H/uPh=u-htu-h0__,nu0,h/G,Luu,L0uLHu/LPu=)-un,)uc,_Ph,_0L,GL,,uuH,/PHt=uPhtuL0nu_Lcu0,huGnuhu,,u/,ch=,PGt,P0_/)unh_uc,0uL,Gu,=0PH,u0P,0t-,tG),nG_,c)h0huG,Lu--,u/LHu=,,0t,P0n,)hc,_uh,0uh_GuLLuuHh/uPh=u-,t0),tu_,nu0,cGG,Lu)P,uuHHu/HPu=,-un,H=c,_=h,0=L,G/,,uucP/uH-=uP-tu-Pnu_,==0,hnG,Lnu,,t/,Hu0=Pu=_-unh)ucL_uh=PcL,G),,GLH,/GP,=0-,t)n0nu_,cu)GhuGLLuu,=H/,H)=,Put,-un,)un=_uhn0uLnGu,,uuH,--P,=)-,t0),nu_,cG0,huG,LGu,,u/,HG=/Put,-uGuc)0nhu=/,-unG),,uuH,u0HL=u-,tu)Lnu_,cu0,GcG,LGu,,u/,Hu=,Pu/L-un,)uch_uh,0uL,Hu,,uuH,/uP,=u-,tu),nu_,cu0chHG,Luu,,G/=Hu=,Pu_/c-_nh,0tLLhL0_L,Gu,,H_/G-=PL=c-,tu),_uhhG/Lnu-Hcu)PH=HPttL=LP,t,-un,,L0Ph_Gn,GuPH_=tuGHc/uP,=unP_-c/nG)Gcu0,huPc/_Hh=--tt=0/t-)G-Gn=)uc,_u/,,GuhH-/PH)L)/uP,=uPh=G),nu_,cG0,huG,LPGt,u/,Hu==PutL-un,)ucnhhh,0uL,GP,,uGH,u0HL=u-,tu)Lnu_,cu0,/nG,Luu,,G/,Hu=,Pu_,-un,)uc,_uh,0uhh0G,,uuH,/0P,=u-,tP-tnu_,cu__huGLLuu,,u/n=h=,Put,-cn,)Gc,)0G)0uL,Gu,huuH,/u,,/)-,tu),nu_,c_0,hP,=Luu,,uG0Hu=LPut,-unnchc,_uh,_hL,GG,,G0HL/uP,=u-ntu),nu-,n)0,huG,Luu,,-/,,00-PutL-un=)uc,_uh,-PL,Gu,,u0H,/0P,/0-ntu)Lnu_hcu0,hu_,h)u,,G/,HG=,P_t,-un/)uch_uh,0uL,Gu,,)PH,/GP,=0-,tG),nu_/cu0LhuG,Luu,,u/,=c=,P0t,-un,)uc,)ucc0uLLGu,/uuHh/uP,=H-,tG),nu_,cu0,huHtLuuL,u/hHu=,Put,ncn,)uc,_uh,0uL,Gu=tuuH,/uPh=u-,tu),nu_,cu0,h0G,Luu,,G/nHu=,Pu)ncG_chccL_-h,0uL,,_/,PG=/-=H)=u-,tu-h0n_,c_0,hGG,Luu,huunHu=cPutc-unh)uc,h)h,0)L,Gu,,uHH,/u=_=u-Ltu),nu_,cu0,GcG,LGu,,G/,Hu=,Pu-_-unL)uch_uh,0uL,_0,,uuH,/uP,=u-,tuPhnu_,cu0LhuG,Luu,/c/,HG=,P_t,-un,)uth_uh,0uLhGu,,uuH,_PP,=_-,t0),nG_,cu)thuG,LuuL,u/,Hu=LPut,-uut)uc,_uhL0=L,Gu,,)P=G-=nn0PnG)0cc_)HcG,LGunHnLGGu,u/,Hu_Gn=)cn)0Lh=GcL-hL0_L,Gu,,P=ttPHPL=--,tu),uPhhGGL-u-GLL)u,,u/,c=)Lnt_t-Gnh)uc,_u/PH/LLG,,,uuH,P)tH-_nn)0cG0=L/cG0nhuG,LuH-=GPnt,=LPPt,-un,c0GLL=un,/u-G0,,uuH,/uP,=u),u/)hnu_,cu0,hu-,G/),,G/nHu=,Pu0ccL)0h-cL_-h,0uL,P-nnPL=-00Ph=u-,tu),nu_,cu0,h0G,Luu,,u/,cu-Hhuth-un,)uc,_uh,P=t,GGLuuuH,/uc,)/nc_Lcn0LhHG=0hhuG,Luu,,u/,h)0,P0uc,_/cH_=cP_L_-/LL0u,,uuH,_0nL)_n__Hch0/htG=,n=_,H/nHH/00cHG=/Put,-uuhhH/cL/G),/uhGGLHuuH,/uhh)/nh_)ht_0,cGLh0u-P,/L,u=-P)HG==Put,-uG,hG0hL-GPL)LLG,,,uuH,)-cG0_nH)0cP0-hhcG_)huG,Lu)c=/Pht=)tt00hcG0nhL0th_hL0)L,Gu,,--cn-Lt-=0-,tu),nu_,cu),=uGLL,u,,u/,n-_Gc_)nn0_HhcGt_Ght0uL,GuncP/=)-/th=GP_tu),nuHLG_,cu-,Pu))c=/P)t/-hPG=G-un,)uunL,GG,_u_H==tH_=c/0P,=u-,tu),nu_u=/0LhLG,Luu,t)-t=,-nhn_Lc00thncL_)h,0uL,P)=tH,=n/GPn=u-,tu,=0/hP0)0LhhG,Luu,t)-t=,-nh_)Hcn_Hc0=c_Gcu0uL,GutnP-/uP)cc)Lt0_-)hnu_,cu0,huG,cn),,0L0uL,G/LHG=LHGH/chnh)GcL_GhL0GcLcH/0_-hn0)LnG),n0)=/0ht_)cn__cc_0c)_0HPG==-un,)u/hLGuc,c//,0/HH-=P-)cn-0cL_=cc_uLL00,tu=HcuLuL,=/,Hu=,c)_tn,_nL,/LLnGG,HuPHt=tP==n/GPn=u-,tu,t0=htGt0Lh)G,Luu,nn-ttP-nPG=_-un,)u/=L/GPL)=hH-=/H-=)-Gth=G-=tu),nuHcG/L)u/,hn_uL,H/,Hu=,nP)hc/_-L0//H0hh0uL,Gu,,uu-,-/h,=0-,tu),nu_,cu-u=uGh-tt))nn)_nc)_nGH-Gt_)uc,_u/n,-Gu,)t/H0tLPut,)-cntG)=nu_,cuPcG0Ht/GHn=-/LHL=,Put,h)_/h-GtL=/G,=/=H/,huuH,/uP,=u-,cu,HnG)_cu0,hu-t/GHc=LPPtH_ct)-Gcn0t)Gct_uh,0u=L,-=LH0=n/GHH=u-,tu,t0GhcGLLPuH-n/LHh=--c=)-Gn/)P-Gnc)uc,_u/HL-unG0,,uuH,/uP,nun,Lu)Ln)_,cu0,/u,)/G,G,G/nHu=,Pu)ncG_chccL_)h,0uL,,H=LPL=n/0P,=u-,tu),nu)u/u0Lh0G,Luu,nLPPHG/GPut,-uuch/0-huG),-unH-=nuGHn/uP,=uh/_GcG_)_LcH0,huG,t)Pt/_Pn=0-HtLnH-un,)uc,hch,0uL,Gu,,uuH,/ut_=u-,tu)Lnu_hcu0,hHG,LGu,,u/,Hu=,,uuH-unL)ucL_uhL0uL,,c,,u_H,/GP,=u-,tuL/nu_Lcu0chuGhLuu,h_/,H0=,PGt,-un,)P0t_uhh0uh0Gu,LuuHL/uPn-h-,tu),nh_,cG0,hu_tLuu,,u/LHu=,Pu=h-Gn,)0c,_0h,0uL,_uLnuuHh/uPh=u-ctu-h/t_,c_0,h)G,Luu,,u0=Hu=hPuth-unh)uc,-0h,0_L,G0,,uuH,u0nc=u-ntu)=nu_,cu_hcGG,L-u,,H/,Hu=,H0tL-un=)unu_uh,0uc,0),,uPH,/PP,=L-,=0,-nu_/cu_0huG,LuGhct/,H,=,Pct,-un,)uGn_uh=0uhuGu,,uuH,_LP,=--,tu),n0_,cuPPhuGnLuun,u/tHu/,H_t,-_n,)-c,_)h,0uccGu,cuuHh/uP,=uPhtG),n)_,ct0,huG,cuGn,u/nHu=nPutc-uthHtc,_-h,0=L,Gu,,G0nh/uP==uPHtu),nu)h=t0,hHG,L=u,,u/,,00-Pu=u-ut,)uc,_uh,HHL,G),,u,H,/0P,/uPctu)cnu))cu0nhuG,c0u,,_/,H0=,Put,P0nL)ucn_uc-0uL,Guh,G)H,/)P,=)-,t_),t0H-cu0thu00Luu,,uuhn0=,PPt,P0n,)uc,)0=-0uL/GuLcuuH,/uHhGt-,t,),n=_,cu0,huP/Luun,uuuHu=hPu=,P_n,)_c,)Gh,0)L,Gu,/uuHc/uPh=u-,tu),_,_,c)0,h0G,Luu,huunHu=nPutn-utt)un,)_h,0_L,0),,u)H,/uLc=u-ctu)hnu_,cu_httG,L)u,,=/,Hu=,Hu=c-unc)un=_uhn0uL,)u,,u_H,/0P,=u-,tuPhnu_ncu0LhuG,LuG,L_/,H_=,HHt,-)n,-0cL_uhc0uLhGu,,uuL,u)P,=_-,t_),n__,n0P-huGnLu0u,u/,Hu=,HLt,--n,)0c,_uh,0u=/Gu,cuuHt/uPh=u-,/_),n)_,c_0,huG,h0uL,u/tHuu0Put,-u=,-)c,_-h,0-L,G_,,G0c-/uP==uPPtu),nu)hG,0,hHG,hcu,,u/,Hu_/Putt-un/)uch_uc,__L,G),,GLH,/-P,/0-Ltu)nnu_hcu0,hu_,h)u,,)/,H)=,P_t,P0u-)uct_un)0uL,Gu,,GLH,/PP,=0-,tu),nu,/cu0nhuG=Luuh,u/,HH=,P-t,-)n,)uc,_uuh0uL=Gu,huuH,/u,,/)-,tP),nP_,n=0,cu0cLuut,uG-Hu==Put,,_n,)-c,_)h,0uL,00n-uuH=/u,,=u-,tu-,t__,c-0,c/G,LPu,L0/LHu=tPuth-un,)ut,))h,0-L,G-,,u_H,u0h-=u-=tuPLnu_,cu0,cLG,LHu,,0/,Hu=,Pu0/-unt)uc/_uhh0uL,_0,,uPH,/-P,=u-,tun_nu_/cu0chuG,LuG,L_/,HP=,,0t,-Hn,)uc/_uh=0uLtGu,,uuH,-GP,=H-,t0),nu_,tu_nhuG/Luu/,uGcHu/,H_t,-Pn,P_c,_Hh,0uchGu,=uuHt/uP,=u-,),),nH_,c00,huG,cuGn,u//Hu=/Pu/P-ut,-_c,_Ph,))L,GH,,uuhc/uP==u-ttu),nu)h=t0,hHG,cPu,,u/,,u/cPut=-u=t)uc/_uh,)0L,GP,,u-H,/uP,/0-Ltu)/nu)-cu0,hu_,h)u,,H/,HH=,P_t,P0u-)unu_un/0uL,GuLh-0H,/LP,==-,tu),t0H-cu_0hu)uLuu,,uuhht=,Pct,-=n,)uc,_u//0uL/GuL_uuHh/uH,/_-,tP),tG_,cH0,huG/Luu=,u/tHu=,Pu=h-Gn,)Hc,_th,0uL,_uLnuuH//uP/=u-ctu-h/t_,c,0,nLG,Luu,L0)hHu/GPu=P-un,)unhPth,0hL,_h,,uuH,u0h-=uP_tu-Pnu_,cu0,/HG,LHu,,c/,H0=,Hu=c-un=)un)_uh/0uL,)_,,uPH,/-P,=u-,=0,-nu_/cu_0huG,LuG,L_/,HP=,,ct,-Hn,)uc/_uh=0uLtGu,,uu,h)GP,=H-,/t),nu_,tu_nhuG/Luu/,u0)Huu,H)t,-Hn,)Hc,-=h,_uhcGu,=uuh)/uP/=uPhtG),nP_,c00,huG,cuGn,u/=Hu==Putc-uthHtc,_Hh,)GL,Gu,,uu,G/uHu=u-htu),nu_,uH0,hPG,L,u,,0/,HuucPut/-un=)uc,_uh,LcL,G,,,u)H,/uP,/uPctu)/nu-hcu_uhuG,c0u,,H/,HP=,Put,-u)u)unu_uhh0uL,Guh,G)H,/,P,=,-,//),tu)ccu0/hu_cLuGu,u/,L0=,PHt,-Pn,)uc,)0hn0uhuGuc,uuH,/u,,/)-,t,),n,_,=G0,c0PhLuGG,u0hHu=,Pu=h,tn,)hc,P0h,0uL,00n-uu,_/uLh=u-,tu),GH_,c,0,hcG,L0u,LuucHu=/Pu/n-utu)uc,P_h,0HL,GP,,uuH,u0h-=uPutuHcnu_,cu_,c_G,LHu,h-/,H,=,Put/-un/)uc=_uh,0uhhGG,,u,H,/tP,=u-,/u-nnu)ucu_uhuGcLuGhct/,HL=,,Ht,-un,-0uh_uc00uhPGu,,uu,h0tP,=c-,u)),nu_,n0P-hu0)LuGP,u/,Hu=,cHt,-,n,)nc,_0h,_uhcGu,/uu,L/uHu=u-,/0),nH_,cP0,huG,h0uL,uuuHu/-Put,-u=,-)c,_,h,0,L,G_,,G0c-/uHG=u,Gtu),nu)hu00,hhG,L=u,,u/,,00-Pu=_-u/n)uc,_uch-tL,Gn,,u=H,/uP,=uh/tu-unu))cu0hhu0,h_u,,H/,Hn=,P,t,-u/c)uc/_uh=0uL,GuLh_tH,/,P,=h-,tu),tu)ccu0/hu)_LuGu,u/,L_=,PHt,-Pn,)uc,)0hn0uhuGuc-uuH,/u,,/)-,t,),n,_,tn0,nu0nLuGu,uuuHuGPPu=,P_n,)Hc,-nh,0,L,GunHuuH//uP==u-,tu),/L_,c,0,hGG,Luu,LuucHu=/Puut-utu)uc,hch,0HL,G-,,uuH,GuhL=u-/tu)/nuP=cu0,hHG,LLu,,0/,Hu=,H0tL-ut0)u=/_uh,0uc,0),,uhH,/hP,=_-,=0,-nu)_cuPuhuG,LuGh,)/,Hn=,,tt,-un,Punn_uc)0uh)GunGuuL,u)P,=n-,tn),/h_,n0HLhu0-Lu_-,u/,Huu,H)t,-tn,)tc,Pch,)uhnGuL-uu,-/uh)=u-,0H),nh_,ct0,h0G,LuGu,uu_Hu=,PutL-uth)Gc,_nh,0tL,Gu,,0u,n/uH)=uP)tu)cnu)h=t0,htG,Lhu,,u/,,0_hPu=P-uu-)uc,_uch-tL,G/,,G_H,/uP,/0L-tu-,nu)Pcu0,huG,=Hu,,n/,,u=,P0t,Putc)un__ucL0uh)Gu,,-HH,/HP,=c-,t0),=uHLcu0/huG/Lu)P,u/,cP=,PHt,-0n,)Gc,)0G)0uL/GunHuuH,/u,,/)-,tH),nH_,/u0,huL_LuGu,u/=Hu=,Put=HPn,),c,/th,0GL,GG,,u)/0/uP,=u0-tu)Lnu)h0H0,h,G,tGu,,u/,Hu0=Put/-unh)ucL_uh,LcL,GH,,u-H,/uP,uu,Htu)/nu_/cu-=huG,c0u,,L/,H0=,Put,P0nL)un0_ut/0uL,Guh,G)H,/hP,=h-,t_),t0H-cu__hu-uLuu,,uuhnG=,Pnt,Htn,)uc,-ucn0uh)GuL)uucG/u,,/)-,tn),nn_,=h0,c0,)LuG-,u0-Hu=,Pu/,P)n,)tc,_th,-cL,_uLnuu,-/uH-=uLhtu),GH_,ch0,htG,L0u,,u_hHu/_Put,-unL)unh_Gh,0nL,Gt,,uuH,GuHn=uP)tu-)nu_ccu_httG,Ltu,,h/,Hu=,H00h-utP)unh_uh,0uhh)t,,u/H,u_P,=u-,=0,-nu),cu_PhuG,Luu,tH/,Hn=,Hut,-0n,-unc_uc_0uhLGuL)uuH,)HP,=H-,tc),n0_,cuLhhu0uLuu/,u/,Huu,hGt,-,n,),c,P=h,0ut=GuLuuuHh/uPL=uH,=)),n,_,cH0,=_G,cu-c,uuuHu/uPuGn-un,,Pc,_,h,00L,GG,,uu=h/uHu=u-htu),nu-,/G0,h,G,L,u,n-/,Hu0=Pu=u-unh)ucL_uh,)-L,Gu,,uGH,/uP,=u-,tu),nu_cc00,huG,LGun,u/,Hu-nnG)cccnL)-c,_uh,L_u,HG//P=,u/uP,=uPht)),n0_,cG0,huG,cuGn,u/hHu=hPuth-un,c)c,__h,0uL,G_,,uuLh/uP,=u-,tu),nu_,t00,huG,LGu,,u/,HuP_PutL-un,)uc,_uh,PPL,G0,,u0H,/GP,=uHttu),nu_Lcu0,huGLLuu,,uuPHu=,PutL-,n,)uc,HLGPL_unHG/PP_tt/GPc=u-,tucP0-h/cG0thuG,Lu-c=/Ptt=)nPGt/-un,)uucL/Gt,=/n-L=nuG,-/uP,=unh_0nu0Ghc0_,tG),G/))0h/0HHG/uPut,-u_nh/0ch)Gh,LuPHH,LuPH,/uP,_PnH_nct0tLtc00,huG,Luu,,u=,h/=LPPt,-un,LuGLh0ut,=unGG,nuuH,/un/)Gn-_-)Lnh_,cu0,=HHtu)-c=-Ph=P-Gn__t-Gt))uc,_u/c,/utH==n-_ttP0t=)Lcc_-)Lnn_,cu0,/u,)/G,Gn/PPn0)tnt)HnP0t)Gc/_uh,0utnH-/cH)=h-/=Guu-,tu),t0_Lcu0,huGLLuu,,uG,,)=,Put,-un,)0c,)0=-0uLLGu,cuuH,/uP,GP-,tu),n0_,c00,hu_hLuuL,u/,Hu=,Pu=hc_n,)0c,_-h,0uL,00LLuuHc/uP==u-,tu),_c_,c)0,huG,Luu,,u)0Hu=cPuth-unh)uc,P=h,00L,G0,,u_H,uuHc=u-Ltu)nnu_hcu0,n_G,LGu,,u/,Hu=,Pu-_-unh)ucL_uh,0uL=PL,,u0H,uuP,=G-,tG),n)c0cu0,hu0,LuuL,uuhht=,P0t,-,n,)uc,)ucc0uLLGu,/uuHh/uP,u_-,tG),nu_,cu0,huL_Luuh,u/hHu=,Pu=hPGn,)_c,_hh,0uL,_uLhuuHc/uPc=uP_tu-h/t_,c-0,hnG,Luu,,u-nHu=cPutt-un,)uc,-=h,00L,Gu,,u0H,uuHc=u-Ltu-Gnu_hcu0,t/G,LGu,,u/,Hu=,PuGG-unh)ucL_uh,0uh,0_,,uGH,/tP,=0-,tuchnu_Lcu0,huG,Lu0,nG/,HG=,PGt,-=n,)u/=_uhL0uLhGu,LuuH,G-P,=u-,tG),nu_,cu0,huG,LuuhL0/,Hu=,PG=u-un,)uu,L/Gc,LunHL/HP=Hh,huGHL/GPL=GPLHHc00,huG,Luu,,uuncu=hPut,-un,)uc,0u=H00L,Gu,,uuH,/u,u0u-htu),nu_,cu0,hu-,L0u,,u/,Hu=,Put,-unL)Pc,_uh,P_uhH-=LH)tt/GHG=u-,tuLn_HLtG-LP=L,P/PHH,G/cHu=,Pu)Pc-_/)Gct_uh,0u=t-)/GPthh/GPL=u-,tuhunG_tcu0,huPc/_PL=n-tHG==Put,-uGHhPG=h_utL)LLGG,,uuH,)LPL=)-,tu),Guh)GGhGhGGnLuu,,uPntG-cnctL-)n,)uc,hHuL,Lun)c,,uuH,GuHn=u-Ltu),nu_Lcu_httG,L0u,,0/,Hu=,H0)/-unc)ucc_uh,0uhh,H,,u)H,/)P,=u-,=0,-nu_tcu0thuG,LuGh/H/,HP=,P)t,-un,)P=__uhn0unPGu,LuuH,/u,,GH-,t,),nH_,cP0,nP-0LuGu,uuGHu=LPut/-un,Puc,_,h,0uL,GG,,uucG/uHu=u-Ltu),nu_=n-0,h,G,L=u,,G/,Hu=,P)-0-un,)unP_uhL0uL,)0,,u,H,/_P,=u-,tPctnu)ucu_LhuGLLuuL,u/n=h=,Put,PGn,)Gc,_uh/0uhuGu,cuuH,/uP,-c-,tL),nu_,cu0,nuPcLuGG,uuGHu/uPut,-Hn,)cc,_uh,0uL,00,nuu,)/uHG=u-,tuP,t)_,cn0,hnG,Lhu,,uGhHu/-Puth-un,)uc,PPh,0nL,G0,,u0H,/u,/=uP-tu),nu_Lcu_hunG,L=u,,c/,Hu=,,u=n-utP)unP_uc00uc,_t,,u/H,/GP,=n-,/u-nnu)Hcu_Hhu0-Lu0,ht/,,u=,PGt,-nn,Punn_uc,0uh,GuLPuuH,-hP,/u-,=u),n,_,tu_/hu0LLuuL,uuHHuu,H)t,PGn,-Gc,_th,)un-GuLhuuHL/uHH=uH,=)),t0_,n00,h=G,Lu-/,uuPHu/hPuth-ut,-_c,_th,0GL,G=,,uun//uHG=uP-tu)hnu-,t/0,hLG,LLu,Lu/,Hu0=Pu=G-unh)ucL_uch0)L,GL,,GGH,/uP,uuPntu-Gnu)Gcu_hhuG,LHu,,h/,H0=,Put,-uu=)unG_uhh0uLLGu,=_-H,/)P,=H-,tG),nu_,cuh_huGnLuu,,u/,Huu,,/t,-)n,))c,_,h,0uchGu,=uuH,/uP,=uPh_n),nH_,cL0,huG,cuGn,u//Hu=/Pu=0-un,)Hc,_,h,00L,Gu,,uun0/uP/=u-htu)hnu_,tH0,h,G,Luu,,G/,,u/cPu=u-unL)ucL_uh,HHL,G),,u,H,/0P,uuLLtu)nnu_ncu_,huG,tPu,,)/,H0=,PGt,-u=t)uc,_uhL0uL,Gu,,uuH,/uPL_n-,tu),nG)Pcu0,hu-=/LHP=)_=tL-ht_)nL__uhL0)L)hL0HL,Gu,,))ttP_tn-0nH)L)Ln,_,cu0,=L,Pu_Hn=GPPt_)tPGtc-un,)u0PL-G/0Gh0Gu,,uuch-ntt-0Lt_Ph=0-Lc0)0Lh)G,Luu,n=-Ltt)tPGt=-un,)uu,h,=h,nut,0,Lu)H,/uP,__nG)hhtn0_,cu0,huG,Lu)unu/LHP=,Put,hu0Lc0GtL=Gn0GLnGu,,uut/-Gt-)--Lth),nu_,/H,tG)Pc/-Hh/PPGt_)tPG=u-un,)uu)LLu/,,unHL/PPHHL/LP,=u-,0_hc_0LtG-LP=H,t/LuL,=/,Hu=,hL_/c=_Hc0GtHHGt,L=GH=/cP-=n/GH)=u-,tuLh0-hcG-Ln=/,P=_H,=GP/t==LPnt,-un,,)0Gh_G,,n/L,LtHH0tn--th=0-,tuu,c/_Hh/uH=GGLL=u,,u/,nh_Gn=_nc-)u,0GtL,uLLPuGH//huGHn/uP,=uLt_=ct0t_LcH0,huG,=_HG=0P)tL-PnHtL-Ln,)uc,hHGHL0u_,_/,PGtc--PL=t-,tu),u_ht00Lhu-,Pu))c=GP-t--hnGtL-nn,)uc,,PGG,-u/,u/HH0=n)_tG-hcttG)/nu_,cuH=u-Hcu)HH/00hH0=,Put,-un,)u)nHuhh0uL,Gu,,uu/,HPh,=G-/tu),nu,t/LHcu_HL/nPt,00ch_GcL_uc,_hcH/cL_Gh,0uL,P,,huuH,/uP,=uL,)h,,n0u/-_L,tt00PH=cc//LHG=,Put,hLnh)uc,_uh,0ut,,un,uGHt/uP,=uhc__hL0nLtcG0nhuG,LuH-=GPnt,=LP-t,-un,h_0)LGG-LuLLG_,,uuH,-ttG)=-hu_Hc/_Pc=_-c,c-HL0h0GLLGuL,G/L=GLunL)hc,_uh,H)/t,,/n)0=tP)tn)/nPtG)tnu_,cuHt=),G/t_h,GuGHu=,Pu_=n0_HhtucL_uL,n/tG0,,uuH,/uP,=u),u/)Ltu_,cu0,=0HL/_H_=HPht/-tn=_nL__Hhn0Hh0tc0GL=Gu,,uucc-/t))/nhu_)LnH_,cu0,uP,h//H-t0_/c0=hPut,-un,)uc,_uh,0Gh=Gu,,uuch-Gnc)cc/)0cH_-hPG)HnG0HL/=Hc/u-L=0)tn=_cnLnhut,)/nH)=nP)=nnHuG,H/uP,=uLh_/ch0)Lt00HcuLL0/--,=LHut--)PG=H-un,)u/Lh-Gn,/th,-/nH)=H-=hc)/n)_/chnG_ncu0,huPn/-,u/)/LHu=,Put,-Gn=)uc,_uu0PLuPH)=tH,HL/-P,=u-,GPch0Gh-G-0LhhG,Luu,=PPht/--h/_=cP_ch-0n_Gcu0uL,Gut,P/=c-Ltn)LnH_=)hnu_,cu0,huG,Hu)H,Gu_Hu=,PuGLc=0ch,0Hh0/,,/uGH=/nu0H,/uP,=u-,LuLhuu_hcu0,huG,Luu,,u_,HG/GPut,-uGnh-_uh)/),G/hH-/)u0H,/uP,=u-,tu,nuu_hcu0,huG,Luu,h,_,HG/)Put,-uunhL0cL_GH,=uPH-=cH)tt-)PL=)-,tu),uPhHG=LnhG0PLuu,,u)ct/-tt0_cc-GchG0Ph_=h,/u)H),Lu,H,/uP,_)ct),cnG_hG0h,th0G,Luu,,u/,Hu0PhutL-hn,)uc,,)utL,un-_/HPn=HP0Lc=0-,tu),nu_,cu_u=uGhG-/_tGcu,=Pt)cGH-0c)LGHu)=0tuc)L)/,huuH,/uP,=u-,Gc,,n0_,cu0,huG,GuP,nu/hHu=,Put,-un,Lu/,_Gu-0uL,GutnPG=-Punt-0nG_=h/=uLnG-Lnu-Hcu)Pt=)0PLu_ct))Hnu=,ht0HL)GG,PGGHL/PPHL,)utt)=n_/uhu=uLLG=,nnu,h/-HG==Pc=))Lnn))Hu_nh,Gt-uGH,P/=HL=cPLtL-n,,)0nt_Lc)0)PPch-u=-,hu0HH/0G,c_-Hn)_t,h=,H)=,P_tG0Gh0Gu,,uunc-/tt-0cc_-Lc0GhP0_0hhuG,Luu,,u/,h)0,PG=_-un,)uunL-0uL)=/,0=LHu=,--nn=GPPtu),nu,nG-huG)HGtGH)=L-/t=--n-)Pn)nL)Pc,_uh,P_/tH=/nP-=h/0P,=u-,tu),nu,)Hu0Lh-G,Luu,nn-ttG-=n-th-un,)uc,_uh,-Pt,GGLuuuH,/uct0LLc_/ch0=Lt000LhnG,Luu,n_PH=0-Pn-)hh00Lh)0Gh-Gc0GLnGu,,uunt_)tG)t-htu),nu_,cu0,cu-,LGGL,u/,Hu_-n/)tn_0t,00th)Gn,/uP)GncPn=G-_t_=G-/tu),nuHcG/LPu=Ht/_HnuL/LHu=,Pu-_-un,)uc,_uh,0uL,P=,,uuH,/GP,=0-,tuPcnu_Lcu0,huG,Lu0,h//,HG=,PGt,-Gn,)u___uhc0uLLGu,,uuH,)HP,=G-,t_),n0_,cu0=huGhLuuL,u/,Hu==H-t,-0n,)nc,_Gh,0uL,G)u0uuH,/uH)=u-Ltu),_0_,c00,hGG,Luu,hu_LHu=hPuth-unh)uc,HPh,00L,G0,,uGH,u0PL=u-htu)cnu_,cu),c)G,L0u,,0/,H)=,H0G--unc)uct_uh,0uL,)P,,u0H,/0P,=0-,tuHcnu_ccu0hhuG,LuGhct/,H)=,PHt,-un,-unc_uhc0uL=Gu,nuuH,0_P,=_-,t0),nu_,n0P-huGnLuGG,u/,Hu/,H_t,-_n,),c,_)h,0uccGu,cuuHh/uP,=uPh=G),n)_,cc0,huG,cu)L,u/nHu=nPu=)-uthh,c,_Ph,0tL,Gu,,uun//uPn=u-=tu)hnu),n_0,h_G,Lhu,,)/,,0=LPutc-unc)uc,_un,_)L,G_,,u_H,/)P,/0L-tu)nnu)Pcu0,huG,thu,,_/,H0=,P0t,-u=h)ucn_uhc0uL,Gu,,HcH,/-P,=G-,tu),tu)ccu0nhuG=Luut,u/,h/=,P)t,-_n,)uc,_u=G0uLtGu,LuuH,/uH,/_-,t)),n/_,c-0,hu-HLuun,u/cHu=,Put,,Ln,)-c,_uh,0uL,0uLcuuHn/uH,=u-ttu),/__,c)0,h_G,Luu,L0_-Hu=tPu=h-un,)un,)_h,0)L,0G,,u-H,/u,c=u-ntu)cnu_,cu_hh)G,L-u,L)/,Hu=,,u=n-unt)uct_ucc0uc,0),,u-H,/-P,/--,=u-cnu_ncu_chuGtLuu,cu/,H)=,P_t,-un,)uth_uht0uL,Gu,,uu,,u_P,=)-,th),n-_,n0L)huGnLuG=,u/,Huu,H)t,-)n,))c,)Hh,0uL=Gu,tuuHn/uP,=u-==-),n-_,=h0,hGG,Luu,,)H0Hu=,PuG0-unL)ut,))h,0-L,G),,G,H,/Ptt=u-ttu,Lnu_Lcu0LhuGnuhu,,u/,cG=,PGt,P0nL)uct_unG0uL,Guh,G)H,/-P,=--,t)),t0H-cu0=hu_0Luu,,uuh=t=,PHt,Pcn,)uc,_u//0uLtGu,/uuHh/uHh=G-,tP),n__,cu0,nu0nLuu=,u/=Hu=nPu=h,tn,)Hc,)nh,0uL,GuLGuu,u/uPc=u-,tu),GH_,cP0,h,G,L0u,huunHu=/Putt-u=P)un,H=h,0HL,0t,,uHH,GuH)=u-/tu)/nu-Hcu),c)G,L,u,,-/,LG=,Hu0P-utu)ut,_ucu0uc,Gn,,u,H,/,P,u0-,tu)/nu)Gcu0=huG,LuGh=n/,Hh=,,)t,-un,Punn_uc00uh0Guhtuu,h-nP,=c-,/)),nu_,tu_nhu0_LuG_,uG=Hu=,PHt,-nn,)Hc,_uh,0ucGGuL-uu,u/uP,=u-,0H),nc_,ct0,h0G,h0,-,uu)Huu/Put,-uthh,c,_th,),L,Gu,,uun//uH0=uP-tu)hnu),n_0,hLG,c_u,,h/,,0=LPu=G-unc)uc,_un,_)L,GL,,uLH,/)P,/0L-tu-0nuPGcu0,huG,nPu,,L/,H0=,P0t,-un/)un0_ucG0uL,GuLhuGH,/cP,uh-,tu),=u)ncu__hu0_Lu__,uuhht=,Pnt,Hnn,)uc,)0Gu0uh-Guc)uuH,/uP,_H-,tc),nt_,c00,cu0cLuG0,uuuHu/_Put,H0n,)hc,_Lh,0uL,00/)uu,_/uLP=u-,tuP,t)_,cc0,hcG,c/u,L0)hHu/)Puu,-un,)unhPth,0tL,)u,,uuH,u0h-=uPPtuH,nu_,cu0,/HG,Lcu,,=/,H0=,Hu=c-ut0)u=-_uc_0uL,)_,,uhH,/LP,=u-,=0,-nu)_cu-hhuG,LuG,L_/,Hh=,LGt,-cn,)u=c_uc00uhGGu,,uu,h0tP,=c-,uu),nu_,nu_chu00Lu_c,uu_Hu=,L/t,-hn,)Lc,_uh,0utGGuL_uuH,/uP,=uP,=_),nh_,=)0,hcG,Lu_c,uu0Hu/GPut,-uthHtc,_ch,-PL,Gu,,Gu,c/uH0=u,ttu-_nu_,=_0,hhG,LLu,,u/,,00-Pu=_-u/))uc,_uc,__L,Gh,,_HH,/cP,=u,,tu-0nu)Gcu0,huG,c0u,,c/,H_=,Put,Putc)un0_uc00uh_GuLhuGH,/hP,=_-,tu),=u)ncu_0hu00Luun,uuhht=,Pct,,,n,)uc,_ut=0uh0Gu,huuHh/uP,u0-,tc),nh_,cu0,c0GLLuG),u00Hu=,Pu/,P)n,)nc,_nh,-LL,00n-uu,-/u,H=u-,tu-h0,_,c=0,n0G,Luu,,u)/Hu/)Pu=P-unh)un,)_h,0cL,G,,,unH,/u,h=uP_tu-0nu_,cu_hhGG,Lnu,hh/,Hu=,,u=n-ut))un)_ut_0uhh)t,,utH,0cP,=u-,=0cunu)PcuP_huG,Luu,tH/,Hn=,P=t,-0n,-unc_uc_0ut0GuL)uuH,G_P,=c-,th),nu_,n00Lhu0)Lu0G,u/,Huu,H)t,-nn,)nc,_)h,_0t-GuL-uuc_/uP,=uPh_,),n=_,=c0,huG,Lu-/,uu)Hu/PPuth-ut,-_c,_ch,-nL,Gn,,uuH//uH_=uP0tu),nu)hGn0,hnG,c=u,,u/,Lu/nPu=)-ut))u=H_uchH0L,Gt,,_tH,/uP,/0L-tu-PnuH-cu0,hu0hntu,,//,ht=,Put,-uG/)un)_ucH0uLhGuL,G_H,/cP,ut-,tn),nuPccu__hu00Luu,,uuhht=,Pnt,,un,)uc,)ucc0uh_Guccuu,)/uP,G_-,tc),nh_,cu0,c0--LuG),u_PHu=,Pu=,P_n,)cc,PHh,0nL,Guc,uu,_/uH0=u-,tu),=0_,cn0,h_G,Luu,LuucHu/_Pu=0-ut))unh_Gh,0cL,G_,,uuH,GuHn=uP_tu-_nu_ncu_httG,Lnu,c//,Hu=,Pu00-ut_)uch_uhh0uL,_0,,unH,/cP,=u-,=0)Lnu)-cu-0huG,Lu0,L)/,Ht=,Ptt,-)n,-0/-_ucP0un)Gu,,uu,h)0P,=/-,uu),nu_,n0P-hu0,Lu_,,u/,Hu/hLtt,PGn,,uc,_uh,0u=/GuL-uu,L/uPh=uP,=_),nn_,c,0,htG,Lu0c,uu)Hu/_Put,-uth)Gc,_th,)hL,Gu,,0u,n/uH-=uP-tu,Gnu)h=t0,h=G,nuu,,u/,,0-uPu=H-uuL)uc,_uh,HHL,Gt,,u/H,/0P,/uPctu-)nuH0cu_-huG,n_u,,n/,Hc=,Put,P0u-)un-_ut)0uL,GuL,G_H,/nP,GG-,tt),nuPccu_)hu0_Luu,,uuhht=,Ptt,L0n,)uc,)ucc0uh)Guctuu,-/uP,=H-,tn),nc_,cu0,c0,)LuG-,uunHu=,Pu/,P)n,)tc,_th,P_L,_uLnuu,-/uH-=uLntu-,t__,cn0,=_G,Ltu,,u0cHu/)Pu=_-un,)unhPth,0tL,-P,,uuH,uuHc=uP)tu,tnu)-cu0,n0G,Lnu,,c/,Hu=,H0tn-ut-)u=P_uh,0uc,0),,utH,/tP,=)-,=0Lhnu)Pcu-)huG,LuGhct/,H/=,,nt,-un,-0/-_uc,0un)Gu,,uuH,)HP,=t-,=u),n0_,nu_chu0)Lu)/,uu-Hu=,L_t,-nn,)cc,_uh,_0t-GuL-uunu/uP,=uP,=_),nn_,=H0,htG,Lu_,,uu)Hu/_Put,-un,P0c,_th,0hL,Gu,,Gu,c/uH)=uP0tu--nu)hcG0,hnG,L_u,,u/,Lu/nPu=)-ut))ucn_uch-tL,Gt,,_,H,/uP,=uP_tu-)nu_hcu0hhuG,c_u,,t/,Hn=,Put,P0nL)unP_ut00uL,Guh,G)H,/=P,==-,t)),t0H-cu_HhuPGLuu,,uuhn0=,Hut,,un,)uc,)0=-0uhLGuc,uuH,/uHhGt-,=0),=n_,cu0,huP/LuGP,uuhHu=hPu=,P_n,)tc,_,h,0=L,Guhcuu,-/uH)=u-,tu-hnG_,c=0,nhG,Luu,huunHu/PPu=P-unn)unhPth,0/L,-h,,uuH,u0ch=uP,tuH,nu_,cu_httG,hGu,cu/,Hu=,H0G--uth)uu__uh,0uL,PH,,u=H,u0P,=0-,=u-cnu)-cuP0hu0PLuu,,H/,Ht=,Pnt,-un,-0uL_ucP0unPGu,,uuL,u)P,==-,t=),n)_,n0Hhhu0HLu_),u/,Hu/hLtt,Pun,Pnc,_uh,_0t-GuLLuuh)/uP,=u-,0H),n=_,nG0,h0G,huGc,uu-HuG-Pu=P-un,H_c,_th,0nL,Gu,,G0c-/uHP=u,,tu),nu),n_0,htG,n_u,,=/,HuGcPu=--ut))uc,_uch-tL,G=,,),H,/uP,/uPctu--nuP/cu_PhuG,nuu,,t/,Hn=,Put,-u=h)unP_uc00uL,GuL,G_H,/tP,=h-,t=),t0_Lcu_-huGcLuu,,uG,,)=,Ptt,-tn,))c,)0=-0uhPGunHuuH,/uP,0h-,tt),n0_,c00,huG/LuGP,uu-Hu=,Pu=h-Gn,)/c,-hh,0uL,_uLnuu,H/uHH=u-ntu-h/t_,nu0,=LG,Luu,L0)hHu/LPuu,-un,)unhPth,_0L,)u,,uuH,u0h-=uPctuL)nu_,cu0,/HG,L/u,L_/,H0=,Hu=c-utP)unu_ucH0uL,__,,u=H,/tP,=u-,=0)Lnu)Hcu-0huG,Lu0,L)/,H/=,P/t,-)n,-0/-_uc,0u=0Gu,,uu,h)0P,/G-,uu),nu_,n0P-hu0hLu_,,u/,Hu/hLtt,P_n,,tc,_uh,0u=/GuLHuu,c/uPh=uP,=_),n=_,=h0,h/G,Lu_c,uuPHu/-Put,-uthHtc,_/h,)nL,Gu,,Gu,c/uHP=u,Ltu-Hnu_,=_0,h=G,Ltu,,u/,,00-Pu=H-uGP)uc,_uc,__L,G=,,_-H,//P,=uHhtu-Pnu)-cu0,hu0h=Gu,,//,,)=,Put,Hutn)unH_ucH0utcGuh,G)H,//P,=/-,G/),tu)ccu_Phu-cLuGH,u/,h_=,P=t,-tn,)uc,)0=-0uhHGut,uuH,/uH,/_-,t=),u-_,c/0,hu-HLuGP,uu-Hu=,Put,,Ln,)/c,_Gh,0uL,0uLcuu,P/ucL=uPHtu),=__,c=0,htG,Luu,L0)LHu/HPu=n-un,)ut,))h,0/L,G/,,-0H,GuHn=uPHtu-Hnu,ccu_,c_G,L=u,t0/,H/=,Pu/c-utP)un-_uh,0uhhHn,,u/H,G=P,=u-,/u-nnu)Hcu_HhuGnLuGht0/,,u=,,nt,-un,-0/-_ucL0un)Gu,,uu,h0tP,/0-,/n),nu_,cuH/hu0HLuGh,u/hHu/,H_t,-=n,,Hc,_/h,0uncGuLPuu,-/uP,=uPhut),n/_,/,0,huG,huGc,uuPHuG/Pu=H-un,Huc,_=h,0tL,Gu,,uuLh/uHH=uP0tu),nu),n_0,h=G,Lhu,,//,,0=LPu=P-unc)uc,_un,_)L,G=,,u=H,/)P,/0L-tu-HnuPGcu0,huG,thu,,=/,H0=,P0t,-un/)unH_ucP0uL,GuLhuGH,uuP,uh-,tu),=u)ncu_,hu0,Luun,uuhht=,HGt,LLn,)uc,)0/h0uhhGuc,uuH,/uHhGt-,=_),/u_,cu0,c0--LuGn,u_,Hu=,Put,hHn,-uc,))h,00L,0uLcuu,H/uHu=uP,tu),=0_,c/0,h=G,Luu,L0/LHu/,Puu0-un,)ut,))h,_uL,0u,,u)H,u0h-=uPLtuL0nu_,cu_h/0G,h0u,cu/,Hu=,H0G--utc)u=)_uh,0uhh)t,,G)H,))P,=u-,tuL/nu),cu_nhuGhLuG,L_/,H/=,Lht,Pun,)uth_ucH0uhPGu,,uu,h/)P,/u-,/=),nu_,tu_nhu0,LuG,,u/nHu/hc0t,PGn,Pnc,_uh,_0t-GuLhuuh)/uP,=uPhut),t__,tn0,huG,Lu-/,uu,Hu/cPuth-ut,-_c,_/h,)tL,0u,,uuhc/uHH=uPPtu),nu)h=t0,cuG,nuu,,u/,,u/cPu=H-u/c)un,_uh,-_L,G/,,u=H,/uP,/0L-tu-,nu,tcu0,hu0,h_u,,//,h-=,Hut,-u=c)unH_ucP0uL,GuLh-GH,uuP,/)-,tu),=u)ncu_,hu0,Lu)c,uG,,)=,Hut,Pun,,/c,)ucc0uhHGuncuu,,/uP,G_-,t/),n=_,cu0,c0--LuG,,u)=Hu=,Pu=,P_n,)/c,H-h,_uL,Guhhuu,H/uHP=u-,tu-hGG_,nu0,n=G,Luu,huunHu/,Pu=,-u/H)unh,0h,_GL,-P,,uuH,u0h-=uPhtu,=nu_,cu_httG,h_u,nP/,Hu=,Pu0/-ut,)unc_uhh0uh,0_,,u/H,_HP,/u-,tu,Hnu)Hcu_PhuG,Luu,cL/,,u=,PGt,-un,-unc_ucH0unnGuL,uuH,0_P,=/-,t=),nu_,n0P-hu0,Lu-u,u/,Hu/,H_t,-/n,HHc,)uh,0un,GuLHuu,P/uP,=u-,/0),tu_,ch0,huG,huGc,uuHHu/0Pu=,-uth)Gc,_/h,0_L,Gu,,0u,n/uHH=uPHtu)nnu)h=t0,cuG,=Hu,,u/,Hu/GPu=L-utP)uc,_uh,HHL,G/,,GGH,/0P,=uHctu-,nu)Hcu0,hu0hLGu,LG/,nL=,Put,Hutn)unL_ucL0uLnGuLh_tH,u0P,Gu-,tu),t0hucu_chuH0Luu,,u/,nH=,HGt,P_n,)0c,)ucc0uh,Gu=uuu,L/u,,/)-,=u),n=_,uc0,nu)HLuG,,uu,Hu))Put,n)n,-0c,_uh,00L,GuhhuuH,/uPc=u-,tu),=0_,cu0,h0G,Luu,,u-HHu/,Pu=h-unL)uc,__h,0uL,Gu,,uuH,/u,t=u-,tu)Lnu_,cu0LhuG,Luuh,u/,Hu=LP-t,-un,cuGcLGG),nLLGc,,uuH,)/nH-unt_=c_G/Lt0,LGG)0)Luu,,uuh,G=,Put,-Gn,)uc,_uGn0uLLGu,,uuHh/uP,-c-,tG),nu_,cu0,huL_LuuL,u/LHu=,Put,LPn,)uc,_0h,0GL,00LLuuH,/uPh=u-,tu)=_P_,cu0,hcG,LGu,,u/,H)P0Put,-ut_)ucL_uch_GL,Gu,,uGH,/uP,/0PLtu)Lnu_hcu0,huG,tPu,,u/,H0=,PGt,-u=t)uc,_uhL0uL,Gu,LuuH,/uPL=u-,tu)LnH_,cu0,=)Htu_Hn/0PH=L=/Put,-un,ccc,_uh,0uL,Gu,,0ucL/uP,=u-,tu)Lnu_,/P0,huG,L0u,,G/,HuP_Put,-unL)uc,_un,PGL,Gu,,uuH,/GP,=uL=tu),nu_hcu0LhuG,c-u,,u/,HG=,Put,-un,)uc,_uh,0uLhGu,,uuHL/)P,=u-,GGct_)hucG0thuG,LuH,=_-Ltn-)H=t,-un,)u_P_uh,0uL,Gu,,uu,h0tP,=G-,tG),nu_,cuh_huGhLuuL,u/,Hu=,t,t,-_n,)0c,_uh,)uhnGu,cuuHc/uPL=u-,0H),nu_,c_0,h0G,Lu0c,u/LHu=,Put,-un=LLc,_Gh,0nL,GG,,uGH,/)=0=u-,tu-)nu_Lcu0,tLG,LGu,,G/,Hu=,Pu/_-unL)ucc_uh,0uL,_-,,uuH,/GP,=u-,=0-Lnu_Lcu0hhuG,Luu,/)/,H0=,Put,-Gn,)uth_uh,0uL,Gu,,uuH,uhP,=G-,t0),n0_,cu0=huGcLuuL,u/,Hu==H-t,-_n,-)c,_Gh,0uL,G)u0uuH,/uHn=u-Ltu),=0_,c_0,h0G,Luu,,PutHu=cPu/0-unL)uc,_uhnLhL,Gu,,GhH,/GP,=uLGtu)cnu_Lcu0,huG,LHu,,)/,H0=,Put,-u=_)ucn_uht0uL,Gu,,GcH,/_P,=)-,tu),nuHGcu0chuGLLuu,,u/,,c=,P_t,-_n,)uc,_uu/0uL,Gu,,uuH,/uP,u--,tu),nG_,cu0,hGG,Luu,,G/,Hu=,PG=0-un,)u0)L/uL,)uc,)/hPL=P-HPt=u-,tu-htG_,cu0,hGG,Luu,,uH_Hu=LPut,-un,)uc,Hhh,0uL,G0,,u0H,/un)=u-,tu)Lnu_,cu0,uuG,Luu,,u/,Hu=,Put,-un,)uc,_Lh,0uL,GGL,uuH,/unH_/n,)-cP0cLHGGLtG),u//Hh=LH0t-=LP-t,-un,cuGcLGG),nLLGH,,uuH,-Hnt-)c/_-cP_P_Lch0,huG,=u-tn=)_n/)uc/0_L-0G)Gch_uh,0u/H-H,LuPH,/uP,_unt_=c_=uLucG_chuG,Lu-)=GPtt=)cn,)Gc=0/PuucL_Gh,Lu,,)cP0=hP/GPn=u-,tucn0GhcGc0Lh-G,Luu,/_P,tG-/n=/,-un,)unh)Gh,0_L,GG,,uuH,/Pt==u-ctu)=nu_Lcu0,huGnuhu,,u/,HP=,PGt,P0tL)ucc_uhh0uL,GuLhGGH,/)P,=G-,tu),nuH=cu0chuGhLuuL,uuh,G=,P_t,-_n,)uc,_Pct0uLcGuL-uuHL/uP,=u-n)h),nu_,ct0,hGG,h0GL,u/cHu=cPut,-un,hcc,__h,0GL,G0,,uuLc/uPn=u-,tu),nu),n_0,h_G,L)u,,)/,,0/LPutc-unt)uc,_uh,)0L,G),,uuH,/uP,/uPctu)cnu_ncu0nhuG,u=u,,_/,Hu=,Put,P0u-)ucn_uh=0uL,GuLhHHH,/-P,=H-,tu),nuLHcu0chuGtLuuL,uuhH)=,P_t,-,n,)uc,-ucn0uLcGu,cuu,G/uP,-)-,t)),nu_,cH0,huL_LuuL,u/LHu=,Put,H0n,)uc,_Gh,0uL,GuhhuuH,/uPh=u-,tu),_c_,cG0,h0G,Luu,,uH_Hu=LPutc-un,)uc,hch,0GL,G),,uuH,/u=_=u-Ltu),nu_,cu0,=PG,L_u,,0/,HG=,Pu/t-un,)ucL_uh,0uLLGu,,uu,c/uP,=u-Lt)),nu_,0),LG_,_LGut,u/,Hu-ctu_LnH_P)0c,_uh,0uL,Gu,,uuHh/uP,=u-,tu),u=H,cG0nhuG,LuH/=GPG=)=hPut,-un,)uc,Gu=H0GLnGu,,uu=/-Gth)=-L/u),nu_,ucH,/-PPtc0,t,--Lu_thL/,c)_HcH0PLnGH,G/n_u==PG=G-nnt))H,_PcH_0-,cG_uhuG,LuHn=/Pc=)-hnL)PcHnL)-c,_uh,P-uh,0/HH0HL/nP,=u-,0uct0=h_tu,unu-tu0Hh=/PhHG/,Put,-uunh/0/L=G),//LH)h,PPtL-Lt))-cn/=)Lnh_,cu0,un,H/GPn/_Pn=0-Gn=_/-G=0)uc,_uu_Hu=t-=t_0utu)t,,_-hG/ucc_LhP0),LG,_,/-Hh/0PH=000,utL-Pn,)uc,,uGt,=u__u=uuG,=/uP,=uhc)LcP_)LL0,),=-,hu0HH/0G,tL-P,u0cc__hhL0,h)hL0-L,Gu,,Hutc-Gt))n-L==),nu_,ucH,/-PPtc0,t,--Lu_thL/,c-)uh-Gch-Gn,LuHH=h,PPtL-Lt))-cnuhP,nG),cu0,hu-tu,Pt=_Pt=)-Gn/)PHuu=hG0GLnut,)=cGu,,uuH,uPP,=u-,tu),nu_,cuPGhuGLLuu,,u/,Hu/hnnt,-0n,)Gc,_uh,)uhnGu,huuHh/uPh=u-,))),n__,cu0,h-G,Lu0h,u/,Hu=,Put,-un,ccc,_Gh,0uL,Gu,,uu/_/uPL=u-Ltu),nu_,0c0,hGG,L0u,,u/,HuuhPut,-unL)uc,_uh,PPL,G0,,u0H,/GP,/0t-tu)hnu_ccu0,huG,=,u,,_/,HG=,Put,-P_=)ucc_uch0uLLGu,,uuHnPhP,=u-,=0),nG_,tP0,huGhLuG,,u/LHu=nPut,Hun,)_c,_uh,0GL,GunGuuHc/uPL=u-,tu)=t-_,c_0,ccG,LGu,,u/,H)P0Put,-u=_)ucL_uch0GL,G_,,uGH,/uP,uuPntu)cnu_ccu0thu0hntu,,)/,HP=,Put,-uu=)ucc_uhh0uLLGuh,)HH,/_P,=0-,tP),nu_/cu0hhuGcLuu,,u/n=h=,Put,-nn,)Gc,_unh0uLcGu,,uuH,/uP=_L-,t_),==_,cG0,hGG,L),0,u/,HuGPPutL-uth-Gc,__h,0HL,Gu,,G0tc/uPn=uPutu),nu)hnG0,h-G,LLu,,u/,HuP_Put=-unL)uc,_uh,PhL,G-,,u0H,/0P,=uLPtu)nnu_ncu0thuG,tPu,,_/,H0=,PGt,-u)_)ucc_uhn0uL,Gu,,P0H,/)P,=--,tu),=u)ncu0nhuGnLuG0,u/,cP=,P_t,-0n,)Gc,_u0P0uLcGu,=uuH,/uHhGt-,t)),nc_,cu0,c0L-Luut,uu)Hu=,Put,Pnn,)_c,_-h,0GL,GuhtuuH,/uPL=u-,tu-htG_,c_0,htG,Luu,,uGcHu=nPut,-un,)uc,)hh,0_L,G0,,u)H,/u,c=u-ttu)cnu_,cu0=G-G,L-u,nu/,HG=,PGt,-))0)uc,_u=,0uLLGuLhGGH,/-P,=H-,tu),t0L-cu0=hu0PLuu,,uuh,G=,PHt,-Ln,)uc,_unh0uhuGu,nuuH,/uP,0h-,tH),n0_,c00,hu-PLuu=,u/=Hu=/Put,LPn,)-c,_0h,0GL,GuuPuuHt/uP==u-,tu-h/t_,cP0,h/G,Luu,L0H-Hu=/Pu=,-un,)uc,)nh,0-L,GH,,uGH,/u,t=u-,tu)Lnu_,cu_hcGG,L-u,LG/,Hu=,Pu/h-un=)ucc_uh,0uL,0h,,u-H,/0P,=P-,tu)/nu_/cu0thuG,Luu=tL/,HH=,cGt,-Gn,)Gc,_)000uL,GutLuuHL/uHh/G-,tH),nH_,cu0,c0H-LuGu,uuhHu=,Pu=hPGn,)Lc,_Lh,0uL,Guhhuu,0/uP==u-,tu),uh_,cL0,h0G,L0u,,u_PHu/uPu=u-utG)uc,HPh,0HL,G0,,uGH,/u=P=u-/tu)=nu_,cu_httG,L,u,,//,Hu=,H0---utG)unc_uh,0uL,P/,,uHH,/LP,=G-,tuL-nu_,cu0,huG,Luu,h-/,Hu=,PGt,-un,)Gc,_uh,0GL,Gu,,uGHh/uP,=uhtGL-Gnu_,cu0,G=G,Luu,,G/,Hu=,H0G--unL)ucL_uh,0uL,_n,,u0H,/0P,=u-,tun_nu_ccu0chuG,Luu,tH/,Hu=,P_t,-0n,)ut__uh,0uL,Gu,,uuH,0LP,=u-,tG),nu_,cu)_huG,Luun,u/,Hu=,,-t,-un,)Gc,_uh,0uL,Gu,,uuH,/_H-=u-,tu)LnP_,cu0,=GHcu)HG/P-tHG=nPut,-u_ncL0,L-hL0-L,Gu,,H)tL-0t))--Lth),nu_,G-huGu,Gu0Ptn)-L=))tPG=G-un,)u0Gh_/,L0/tHt/GH-=-/GHH=u-,tuL_0-cGu/HGu=H=//Hh=t-L=)-Gn/)P-GtG)uc,_uutL,u,HL/hP-=c_Gtn=G-/tu),nuL/G-LnuHHt/=H=,Gu-Hu=,Pu0,h-GP,cGH,,uHP-/uPutG-0tG/GHP=u-,tuL,G-,P/c,H/,HH=u-hn-)-cL_thttL-0n,)uc,,/=/0GL=Gu,,uun,P-tP)cH,0,)Lt)_,cu0,LucHGnhHhu),=0)tnt)Gn-_-Pu/LL_Gn,Lu=H-hL_hH,/uP,/0L-tu)Lnu_Lcu0,huG,nLu,,0/,Hu=,Put,-un=)ucc_uh,0uL,Gu,=G-H,/_P,=c-,tG),nu_,c)h0huG,LuG_,u/LHu/hHGt,-_n,)0c,_uh,0uchGu,nuuH,/uP,=u-,uP),n__,c00,h0G,cP)0,u/cHu/GPutL-unc)uc,-uh,0_L,Gu,,uGH,/uhG=u-ctu)Lnu_,cu0=GPG,L_u,hG/,HG=,Put,-))0)uc,_unL0uLLGuh,G)H,/_P,=u-,t)),nP)tcu0chu0hLuuL,u/,Hu=ntht,-un,-0c,_Gh,)uhnGu,cuuH,/uPn=u-,/0),nG_,c_0,huG,cuGn,u/cHu=,Putt-un=cPc,__h,_HL,GG,,uuH,/)=0=u-,tu-/nu_Lcu),c)G,L_u,,u/,H-=,Pu/c-unh)ucc_uh,0uc,0),,u_H,/uP,=P-,tPc=nu_ccu))huGLLuu,,u/n=h=,Put,Pnn,)Gc,-uGH0uLnGu,,uuH=/u,,/)-,t_),n)_,cH0,hP,=Luuc,uGLHu=LPut,-unnchc,_uh,)GL,GG,,0uh-/uPc=u-,tu)=nu-,n)0,h_G,L_u,,H/,HuucPutL-unc)uc,_uch_GL,G_,,u,H,/uP,=PL_tu)cnuP)cu0LhuG,Luun/h/,Hu=,,nt,-Gn,-0nL_uhc0uhuGu,,uuH,-cP,=_-,tG),n0_,cu)hhuGnLuuL,u/,Hu/,H_t,-_n,)Lc,_)h,_0hLGu,cuu,u/uP,=u-,0=),n__,cG0,h0G,Luu/,u/nHu=hPut,-ut,-_c,__h,0hL,G),,G0,L/uPc=uP_tu),nu_,t00,h)G,LGu,,u/,,u/cPutc-utG)ucn_uch_GL,G_,,ucH,/uP,=uHhtu)nnu_hcu0,hu0,h_u,,_/,Hh=,P)t,-un=)ucc_uhh0uL,Gu,=G-H,/_P,GL-,tG),nu_,c)h0huG,Lu)G,u/LHu=,t=t,-_n,)uc,_uh,_0t-Gu,nuu,)/uP,=uPh)H),n-_,ct0,huG,LuPH,u/cHu=tPutL-un,P-c,_uh,0GL,Gu,,uuH,/uP,=G-htu),nu_LcL0,huG,uHHh=LPnt-)=nL))c-nL)-c,_uh,Lu/cHG/)Pn,G/uP,=uPh=G),nG_,cG0,huG,LPH=,u/LHu/uPutL-un,)ucnhhh,0uL,G,,,uGH,u0HL=u-Ltu)hnu_,cu0,G)G,L0u,,u/,H0=,Pu-_-unL)uc,_uh,0uL,_0,,uuH,/uP,=u-,tu,=nu_Lcu0hhuGLLuu,h-/,Hu=,PGt,-un,)Gc,_uh,0GL,Gu,,uG,G/uP,=un/)0cG_)LtGPLGunHtL-u,,u/,,0/LPut,-unL)uc,_uh,)nL,GG,,uuH,/uP,=ut_tu)hnu_Lcu0,huG,=)u,,u/,H0=,PGt,-u=t)uc,_uhL0uL,Gu,,uuH,/uP,=G-htu),nu_Lcn0,huG,tHPt/)_L=)-nt0)Gc0_tc)Gt_Ght0uL,Gut,H-=P-cnu=h-,tu),nuc_cu0,huGLLuu,,uG,,0=,Put,-un,)Gc,)0=-0uLhGu,huuH,/uP,_H-,tu),n0_,c00,hu0=LuuL,u/LHu=,Put=n/n,)uc,_Ph,0GL,GG,,uuL,/uP,=u-,tu)Lnu_,=L0,huG,LGu,,u/,Huu_Put,-un,)uc,_uh,)-L,Gu,,uGH,/uP,=u-,tu),nu_ccu0,huGLhGu,,u/,n_)ct0_tc-_P,/0hLLut,=unHG/nPL=H-=PL=)-,tu),u-hP0-L-hG0HLuu,,u))tG-Pn))cc_0LcuGt,_ut,=ucH//huPH,/uP,=ut_tu),nu_,cu0,hu0hL)u,,G/,H0=,Put,Hutn)ucL_uhL0uLLGuh,G)H,/GP,=G-,t_),tu)ccu0,huGLLuuL,u/,L-=,Put,-Gn,)uc,_uh,0uL,Gu,cuuH,/uPL=n-,tu),G_Lt0)PLG),nu0HG=0Pt=))tPGtt-un,)uu,h-GP,c/uGG,=uuH,/ut))/cL_)ht_0_=cu0,huG,ucu,,u/,Hu=,Put,Huth)uc,_uh,0uLLGuLh_tH,/0P,=0-,tu),t0H-cu0chuGcLuu,,u/,n)=,Put,-_n,)Gc,_unt0uL,Gu,LuuH,/uP,=u-,tu),nh_,cu0,hGG=Luu,,u_c=0)tnG)nc-nL)Lc,_uh,H)u/H-=tP=nG-=n=)/-Lt_),nu_,G=,tGHGhn__cc_0ch_Gc__GH-Gnn)uc,_u=t,=utHt,LucH,/uP,0-cL)_cG0=L/u_LnGL,)/-uL,-/,Hu=,cG)tcG_hc)cL_/h,0uL,--=LH_=G-=n/0)nG)0ht0_hnGLLHu=GLL_u,,u/,c/-tt)tL-)n,)uc,,uG),GGG0-,,uuH,/u=_=u-ctu),nu_,cu),n/G,L_u,,_/,HG=,Put/-unt)uc,_uh,0uhhG),,uPH,/0P,=u-,/u-nnu_=cu0=huGcLuu,h0/,HH=,P0t,-un,)Pt=_uh/0uhGGu,LuuHL/uPn-h-,tu),nL_,cG0,c0,/Luu/,u/nHu=,Pu=hhGn,),c,_-h,0uL,_uLnuu,u/uHu=u-=tuP,t)_,c,0,h,G,LHu,L0/nHu/GPutt-un,)ut,))h,0LL,GL,,u,H,GuHn=uPGtu-Gnu)Gcu0,/HG,LPu,,L/,H0=,Pu)c-un/)ucL_uh,0uL,PH,,u_H,/HP,=0-,/uHHnu_ccu0chu00Luu,nP/,H_=,P0t,-Gn,)utt_uh,0uLLGu,,uuH,/uP,=u-ct/),nu_,cG0/huG,Lu)t==-Lt0-)n-_n-Gnt)uc,_uG,L0uGH=/nuGLP/uP,=uc_0uct0=h_u,,-nu,)//PL=)-t=000,u0Hnu0th=u)L/uL,)/t,0h,H0tL-=PL=P-,tu),GuhtG=L_nuHuLGG-,u/,Hu_/n-))c__HhtGt-u=h,G/cHchLuGH//uP,=uh=_Lcc0LLhGn,thGGnLuu,,u)ctLP0n-tL--n,)uc,,-=n,Lu-)0,Lu_H,/uP,)=ct)H)hnu_,cu0,huG,Hu)H,0/,Hu=,Put,-un,)uch/tH)=nP)tn-)tncH/GPt=u-,tuc,0_LLGnL)hG0)Luu,,u)n=0)Ln=)cnu0Lc0GtL=ucLLLhhh0GLLGG,LuGnLLH/0),nu_,cuh_huG,Luu,,u/,Hu=,LLt,-Gn,)Gc,_uh,_uhcGu,,uuHL/uPL=uPh=G),nu_,c00,huG,h0)-,u/LHu=cPut,-un,,Pc,_uh,00L,GG,,uu/P/uP,=u-Ltu),nu)h=t0,hGG,L)u,,u/,,0P-Puth-unt)uc,_uh,H/L,Gu,,u0H,/GP,=ut_tu),nu_hcu0,huG,nLu,,G/,HG=,Put,Putc)uc,_uh=0uLLGu,,HcH,/uP,=0-,tu),t0_Lcu0Lhu0uLuu,,uG,,)=,PGt,-Gn,)Lc,)0=-0uLhGuL0uuH,/uHh_0-,t_),nc_,cu0,c0--Luun,uu)Hu=,Pu=h,tn,)-c,_ch,0uL,Gut/uuHL/uPt=u-htu-,t__,cu0,hHG,LGu,L0uLHu=,Pu=--un,)uc,h)h,0GL,Gu,,u0H,/u=_=u-Ltu)cnu_,cu0,GcG,LGu,,0/,Hu=,PuG=-un,)uch_uhL0uL,_n,,uuH,/_P,=u-,tun_nu_Lcu0nhuG,Luu,,,/,H0=,Put,-Gn,Huuu_uhh0uhPGuL0uu,h0tP,=_-,t/),nu_,cuH,huG,Luuc,u/LHu=,,-t,-un,)Gc,_uh,0GL,Gu,,uHH,/uP,=G-ntu),nu,cGLh0u-GLL-u,,u/,n-0nnL)-,0nL)_c,_uh,,=/t,H,huuH,/uP,=u-,cu,Hn0_,cu0,huG,Luu,,u/h_tc)0nh)GnL)Gn/H_0)0cL_GhL0GLL-G0/HP=u-,tu),=n_,cu0,huG,Luu,,uH_Hu=LPutL-un,)uc,_,h,00L,Gu,,uGH,u0PL=u-ctu)hnu_,cu),c)G,L_u,,_/,H_=,H0G--unn)ucn_uh,0uhhP0,,u-H,/-P,=u-,=0,-nu_=cu0=huG,LuGhct/,HH=,P-t,-un,)uu/_uhc0uL/Gu,huu,,u_P,=0-,tG),n__,n0h-huGcLuu/,u/,Hu=,cut,-un,)_c,_Gh,0uctGu,,uuHL/uP,=u-,tu),nu_,cu_0huG,LuuL,,/,Hu=,cu)Hn__Gc)0GL/GP0GLtGu,,uunt_)tG)t,htG)cnu_,cuLPu-,/L0u,,u/,Hu=,Puc,,/nh)uc,_uh,0uL,Gu,,u0H,/uP,=u-,tu)u//_h=_-ct_)cn__cP__HHG=nPut,-u_nhG0cLchL0)L,Gu,,HHtL-Ltn=G-/tu),nuHnG-LcG),h//,GL-/,Hu=,Puu)-un,)uc,_uh,0uL,,c,,uGH,/GP,=u-,tuP/nu_hcu0,huGLLuGh,G/,H_=,P0t,-un,Punn_uhc0uLcGu,cuu,h0tP,=)-,t)),nu_,n0HhhuGtLuut,u/,Hu/hLtt,-Pn,)Pc,_uh,_0t-Gu,/uuHt/uP,=u-,0H),n__,cH0,h0G,huGc,u/hHu=LPutc-uthcHc,__h,0HL,Gu,,uutH/uP,=u-ctu)Lnu)hcG0,huG,L,u,,u/,Lu/nPut,-un,)unG_uch-tL,GG,,uHH,/uP,=uL=tu),nu_hcu0LhuG,ucu,,u/,H0=,Put,Hu/H)uc,_uh,0uh0Gu,,)PH,/uP,=0-,tG),nu-tcu0,huGLLuu,,u/,Hu=,Put,--n,)uc,_Gc00uL,Gut-P/=tP_nt0-nP))ht_0_LcH0,huG,t_HH==PPt-)ct)tL-hn,)uc,HtGHL-ucH-t)P-tLPPnt=GP,tu),nu,-G/LtG_Htt0Ht/)Pnt/-PLGGnc/_/h=cL_=h,0uL,-t/HH-=c--hh--nn))cH0=PLu-L,cLG,Luu,huunHu=LPut,-unL)ut,HGh,0GL,GG,,u0H,/utn=u-ctu),nu_hcu0,GcG,LGu,,u/,Hu=,Pu/h-un,)uc,_uh,0uL,P/,,uGH,/_P,=G-,/u-nnu_Lcu0,huGcLu0,t_/,HG=,PGt,-0n,)u0n_uhc0uLLGu,huuH,PcP,=G-,tu),nu_,cu)hhuG,Luu,,u/,Hu=,c/t,-Gn,)_c,_Gh,)uhnGu,LuuH,/uPn=uH,GG),nG_,cG0,h0G,LuHn,u/cHu=hPuth-un,ccc,_Gh,0uL,Gu,,uuLh/uP,=u-,tu),nu_,u/0,hGG,L_u,,G/,Lu/nPutL-un,)uct_un,PGL,GG,,uGH,/0P,=unntu)cnu_ccu0hhuG,ucu,,G/,Hu=,Put,-u=h)uc,_uh,0uL,Gu,,-)H,/GP,=_-,tG),nu-tcu0,huGLLuu,,u/nHu=,Puth-un,)ucL)Ph,0uL,-0=LP_=_-Hth)/nt_=hnG)hhGGLPG_,,/GHh=-PPt_PGP0H0=LPGtL-GnLHG-/L=Gu,,uuH,GnP,=u-,tu),nu_,cuh_huGLLuuL,u/,Hu=,h0t,-0n,)uc,_Gh,-u=tGu,huuHL/uPh=u-,0u),nu_,c00,hGG,Lu0t,u/,Hu=LPut,-un,)uc,_uh,00L,Gu,,uG,=/uP,=uLh_Ghc0cL/00LHG-,P/)-n/0-Lt=-ctu_Ln00th=GchLhh0uL,Gu,,uuH,/uP,=P-,tu),nuP)cu0,huG,Luu,,u/,=c=,PGt,-Gn,)uc,_u=h0uLhGu,,uuHL/uL,0,-,t0),nG_,c00,huPnLuu,,u/hHu=LPut,H-n,)uc,_Gh,0uL,Gu,,uuH,/uHu=u-,tu)Ln)_,cu0,/_,GuhPt,G/tHu=,Pu0tL)_Ght=h_Ghc0uL,Gu/PP-=//GPL=u-,tuhunG_tcu0,huPc/_PL=n-tH0=,Put,-un,)unn/uhL0GL,Gu,,-LHh/uP,=u-,tu),nu/,n_0,huG,Lu_),u/,Hu=,Put,-un,ccc,_Gh,0GL,Gu,,uu,u/uPh=u-,tu)Lnu)huG0,h_G,L0u,,u/,Lu/nPutc-unc)ucc_uh,,GL,G),,uGH,/uP,uuPntu)nnu_ncu0Lhu_,hHu,,)/,H)=,P)t,Hutn)ucn_uhn0uLtGuLhHtH,/-P,=P-,tu),nuLhcu0=huGLLuu,,uG,,)=,PPt,-Pn,)Gc,-uGH0uL=Gu,=uuH//u,,/)-,tP),nP_,c-0,c0,uLuu/,uuuHu=,Put,hHn,)_c,_Hh,00L,0uLcuuHh/uPL=u-ctu),tn_,cu0,h0G,LGu,,uGtHu=,PutL-un,)uc,_uh,0uL,GH,,uuH,/GPn=u-,tuLc0Lc0G-0Lh-G,Luu,t-_ntL--L0tL-_n,)uc,L=utLHLLGG,,uuH,),PL=--,tu),G_LcGGL)u-GhLuu,,u/,Hu=,Put,-GnL)uc,_uuG__L,Gu,,uuh)/uP,=u-,tu),nu_,0c0,hGG,LGu,,u/,Huu/Puth-un,)ucL_uch0)L,G_,,u0H,/uP,uuPntu)cnu_ccu0chuG,/0u,,)/,HG=,Put,Hutn)ucn_uhn0uLLGuh,0tH,/)P,=)-,t)),=u)ncu0nhuGnLuut,uuh=H=,P-t,-Pn,)uc,_uuL0uL=Gu,LuuH,/u,,/)-,tP),nP_,cG0,nu0/Luu=,u/=Hu=/Pu/,P)n,)Pc,_Ph,0-L,00/uuuH//uP==u-,tu),GH_,c_0,hHG,L0u,LuucHu=hPutL-unc)uc,)nh,0uL,G0,,uGH,/u,t=u-,tu)Lnu_,cu0,huG,Luu,,GuGHu=,PutL-nn,)uc,,)Gh,GuP,_/,PG=h--tP)_tGt0),nu_,cu0,huG,LuuL,-/,Hu=,h_)Hcn_Hc0cL_ch,0uL,-G=cP_tt-=tn0_nH_ncH_0_Lnu0,huG,t0PL=_P_tH-hn/)tc=0n,_0HLnGHL0ncGG,=uuH,/uhc)/n)_/ch/__LcH0,huG,/PHh=/P-n00/h0th-un,)uc,_u0,PGt,G0,,uuH,/uP,=uLnGu-nnu_,cu0,nnG,Luu,,u/,Hu=,Pu-_-unL)ucL_uh,0uL,_H,,u0H,/uP,=0-,uuLunu_hcu0LhuGhLuu,/,/,H_=,P0t,-un,Punn_uhc0uLcGu,nuu,,u_P,=0-,t_),n__,cu,HhuG,Luuh,u/LHu=,,nt,-un,)uc,_uh,0uG_Gu,LuuHc/uP,=u-,G0),n0_,cu0,hGG,h0-L,u/cHu==Put,-u=,-)c,__h,0_L,GH,,G0nh/uPn=uPutu),nu)h=t0,h-G,L,u,,u/,,00-Put=-utG)uc,_uh,HHL,G_,,uPH,/0P,/uPctu)hnu_tcu0chuG,hnu,,u/,H0=,PGt,-u=t)uc,_uhL0uL,Gu,,uuH,/uP,=)-,tu),nG))cu0,huPnu0PL==Pc=u)Lt0_tc=0ccLchnh)GcL_GhL0G=LcH/GH,=u-,tu,h0GLcGc,/G0,Hu-HP=)_ct/-)n/)h,_nL)hc,_uh,PLuP,u/tH)cc-/t))/nhtt),nu_,cu-)huG,Luu,,u/,Hu=,tct,-Gn,)Gc,_uh,0uhuGu,huuH,/uPL=u,,0-),n0_,cG0,h0G,LuPH,u/,Hu=hPutL-un,Pnc,_uh,0uL,Gu,,uu/_/uPL=u-htu),nu_,/00,h0G,Luu,,G/,Hu)hPutc-unc)uc,_un,_)L,G_,,u_H,/)P,/uPctu)hnu_ccu0chuG,hnu,,u/,H0=,PGt,-u=t)uc,_uhL0uL,Gu,,uuH,/uP,=_-,tu),nG)0cu0,huPG/=H,/-Pnc0)tnH_Lc=nL)Hc,_uh,P_uHH=/PP-tcP)PL=n-,tu),uLhP0uLtG)-c/,PL==-/t-)nHnt,-un,)un=_uhL0uLnGu,,uuH,P)P,=--,tu),n__,cu)hhuG,Luuc,u/,Hu=,,0t,-un,)uc,_uh,0uchGu,,uuHn/uP,=uH,=)),nP_,cu0,hGG,cu-c,u/=Hu==Puth-un,c)c,_,h,0GL,G),,uuLh/uP,=u-Ltu),nu_,t00,huG,L_u,,u/,HuuhPut,-unn)uc,_uh,)0L,Gu,,uuH,/uP,=ucHtu)=nu)ucu0Lhu_,h)u,,P/,Hu=,P_t,Hu/H)uc=_uh=0uLhGu,,H)H,/,P,=0-,tG),nu-hcu0,huGhLuu,,u/,n/=,PPt,-,n,)Gc,_uuh0uL=Gu,,uuH,/u,,/)-,tP),nP_,c_0,nuPcLuu=,u/=Hu=hPut,n)n,),c,__h,0_L,GuhhuuH,/uPh=u-,tu),=0_,cu0,hGG,Luu,,uGhHu=,Putt-un,)uc,,/h,0PL,G,,,uGH,/un/=u-Ltu),nu_,cu0,n-G,Luu,,G/,Hu=,P)t,-un,)Hc,_uh,0GhuGu,,uun,-/tc)Lnn_LcH0=_Lc-0,huG,=-)n=LP-h0=LP_t,-un,h=GthHhL0GL,Gu,,-,HL/-P,=u-,0_hc0Gh)G-0LhPG,Luu,n/-=tP-cn-)n-GnL)uc,_uuG_LL,Gu,,0u,n/uPL=u-,tu)Lnu_,0c0,h0G,Luu,,u/,Hu-PPutL-unL)uch_uh,LcL,G0,,uGH,/uP,/0-ntu)cnu_hcu0,hu_,h)u,,_/,H_=,P_t,-u0L)ucn_uhh0uL,Guh,G)H,/)P,=)-,t)),=u)ncu0nhuGnLuut,u/,tG=,P-t,-0n,)uc,-ucn0uLtGu,tuuHn/u,,/H-,t-),n-_,cP0,nu0nLuu=,u/LHu=nPut,chn,)-c,_-h,0PL,Gu=huuH=/uPh=u-,tuP,t)_,cP0,hPG,LHu,huunHu==Put=-unt)uc,LGh,0HL,G0,,uuH,GuHn=u-/tu)/nu_/cu),u/G,LHu,,H/,HP=,,u=n-utu)ucL_uh/0uL,Hh,,uHH,/HP,=,-,tuL/nu_ccu0/huGhLuG,L_/,H0=,PGt,-_n,)utt_uh,0uLLGu,,uuH,/uP,=u-LtH),nu_,cG_-huG,Lu-t/_-t=0_Gn=),n-_nL)_Ghuut0GLnGu,,uuct-=tt)t-Ltn),nu_,/tLHG-,c/-)h/-Pn=)-Hn=uL-Gnt)uc,_u/n,/utH_/uuG,u/uP,=uh,_/cc0LhnGLLHu=GLLHu,,u/,c_-unG)PcH0th)cL_Hh,0uL,-_/HP==P--nc-)H,tu),nu-,n)0,hGG,Luu,,G/,,0=nPuth-unh)uc,_un,_)L,G0,,u0H,/GP,uuPntu)hnu_hcu0chuG=t)u,,G/,H-=,PGt,-0n,)ut,_uhL0uL,Gu,LuuH,0LP,=G-,tG),nu_,cP,GhuGLLuG,,u/LHu=LPutnnhn,)uc,)uh,0GL,_uLnuuHh/uP,=u-Ltu-h0n_,c_0,h0G,Luu,huunHu=cPutc-unL)ut,))h,0_L,G_,,u)H,/Phn=u-htu-Pnu_Lcu0chuG,cuu,,G/,Hu=,PGt,-uuG)ucL_uhL0uL,Gu,=G-H,/GP,//-,tG),nu_,c)h0huG,Lu0H,u/LHu=,LLt,-Gn,)Gc,_uh,0uc_Gu,LuuH,/uP,=uH,=)),nG_,cu0,h-G,Lu0_,u/LHu=LPut,-un,hGc,_Gh,0_L,Gu,,0u,n/uPL=u-Ltu)tnu_,nc0,hGG,L0u,,u/,Lu/nPutL-un,)uc=_un,PGL,GG,,uGH,/HP,=unntu)cnu_,cu0hhuG,c0u,,u/,Hu=,Put,-u)_)ucL_uh,0uL,Gu,,-/H,/GP,=_-,tG),nu-tcu0,huGLLuu,,u/LHu=,Putc-un,)ucL_=h,0uL,P-/cP-=h_LtP-unt))Lc_)LL0),thGGnLuu,,u_tt=-tnttL-_n,)uc,H-GP,)h0Gu,,uuH,-GP,=u-,tu),nu_,tu_nhuG,Luu,,u/LHu/hnnt,-Gn,)0c,_uh,)uhnGu,LuuHL/uPL=uH,=)),nG_,cG0,h_G,LP)n,u/,Hu/GPutL-unL)ucnhhh,0uL,GL,,uGH,/uhG=u-,tu),nu_,cu0,ccG,Luu,,G/,Hu=,Pu/t-un,)ucL_uh,0uL,Gu,,uuH,/GPn=u-,tu)Lnt_,cu0,/-,c/-HhnLPP=u-tt)0nnL_,h-cL_)h,0uL,--/PH-=-/GH-=u-,tuL-0/ht0_,t=t,HuPPt=t-tt=-nPGtt-un,)uunL/Gt,_uu0-,,uuH,GuHn=u-Ltu),nu_Lcu_hunG,L0u,,0/,Hu=,,u=n-unh)uch_uhL0uc,0),,u0H,/0P,=_-,tP,nnu_Lcu0thuGLLuuh,u/,Lu=,PGt,-un,)Gc,_u=G0uLLGu,LuuH,/uP=uP-,tG),tu_,cG0,hGG,L),0,u/,Hu/,PutL-u=,-)c,_0h,0uL,GG,,G0Hn/uPc=u-htu),nu-,n)0,h_G,L_u,,G/,Lu/nPutc-unc)ucn_uh=P)L,G0,,u=H,/GP,=_-,tuP,nu_Lcu0,huGLLuu,cL/,HG=,PGt,-un,)Pnt_uhL0uhnGu,LuuH,/uPn-h-,tu),t)_,cG0,hu_cLuuL,u/,Hu=,Put,Pcn,)Gc,_uh,0uL,GuhtuuH,/uPL=u-,tu),nu_,cu0LhuG,Luu,,=/,Hu=,Pu/h-unL)uc,_uh,0uL,,c,,u0H,/uP,=u-,tP,nnu_Lcu0chuGLLuuh,u/,Lu=,PGt,-un,)Gc,_u=G0uLLGu,LuuH,/uP=Gc-,tG),n,_,cG0,huG,L),0,u/,Hu/uPutL-un,ccc,_Gh,0GL,Gu,,uP,t/uPL=uP-tu)Lnu_,cu0nGhG,Luu,,t/,HG=,Pu-_-unL)uch_uh,0uL,__,,u0H,/uP,=u-,tu,=nu_Lcu0hhuGLLuu,h-/,Hu=,PGt,-un,)uc,_uh,0GLL0c,,uuH,/GPn=u-,tuLn0-cu0)0Lc0G,Luu,t_-ttn)tn_)nHuuth=0=LLGh,/uPHt=tP==n/GH/=u-,tuLc_)LL0)LtG_-0cu-h=--Lt)PG,u)nc/=,,nGLh-GP,_uuGGL0uuH,/ucn)-tu)),c0/h)G/Lht_GLLPu,,u/,c_-Hnn)Hn0/c)Gc/_uh,0u/=,0/HPtnh_Hhh=0-,tu),nu_,cuHG=uGhLuu,,u/,Hun,n/G,-0n,)uc,_uh,0u/G-u,Lu,H,/uP,_unH)_cG_)hGG/LPhGGtLuu,,u)tc)-Gntuh-Gnc)uc,_uGP,-u/G0,,uuH,/uP,=u_,,/)hnu_,cu0,huG,Luu,,0n-_nc)0nh)Gnh)H/ch_uh,0uL,Gu,,=ucH/0P,=u-,tu),nu0u=/0LhHG,Luu,tPPG=_-Gn0))c-nL))c,_uh,H_uG,h=tu0H,/uP,=u-,tu_,//_hLnHL-,_PG-/_-G_HH0/0_HHcnuu-)h,/P/hh0hP/c_/,_t,0tHhH=0/0PL=G-LtG)LuGt/Gh0hhGGLLGuL,GuLGH-0P0tL-GnL)GcLHL)/,h-0_uu==tnchLh,,HPP_,cu0,huLPLuuL,u/,Hu=,Pu=h,tn,)0c,_0h,0uL,0uLcuuHL/uPL=u-htu),_=_,cG0,hGG,Luu,L0_-Hu=hPutc-un,)un,)_h,0GL,GG,,u0H,/u=_=u-Ltu)Lnu_,cu_hunG,L0u,,-/,Hu=,,u=n-unh)uch_uh=0uhhP0,,u_H,/HP,=u-,=0,-nu_ncu_uhuG,LuGhct/,H-=,PLt,-un,)uu/_uhh0uLtGu,huu,,u_P,=G-,t)),n0_,cu-)huGLLuuh,u/,Hu=,tct,-0n,)_c,_uh,0uthGu,cuuH,/uPL=uPhtG),n)_,cc0,huG,cuGn,u/nHu=nPu=)-uthHtc,_-h,0tL,Gu,,G0nh/uP==uPPtu),nu)h=t0,hHG,L/u,,u/,,00-Pu=u-utP)uc,_uh,HHL,G),,u,H,/0P,/uPctu)cnu)0cu0nhu0hutu,,)/,,u=,Put,-u0H)ucL_uhn0uLLGu,,0nH,/GP,=0-,tu),nuc_cu0hhuGnLuu,,u/,c0=,P_t,-un,)Gc,)0hL0uLnGuL_uuH,/u,,/)-,t)),n)_,cn0,c0--Luut,uu-Hu=,Pu=hh0n,)Pc,_=h,0uL,00n-uuH//uHL=u-,tu-h/t_,c,0,h=G,Luu,,u)/Hu=nPu=u-unh)un,)_h,0_L,Gh,,u)H,u0=-=u-ntu-,nu_,cu0,//G,LGu,,)/,HG=,Put=-unL)uc,_uh,0uL=0-,,uGH,-cP,=G-,tu),n)c0cu0,hu,_LuuL,u/,=c=,PGt,--n,)uc,_u=G0uLhGu,LuuH,/uH,/_-,tG),t0_,c00,huL_LuuL,u/=Hu=,Put,,Ln,)0c,_Gh,0uL,0uLcuuHL/uHh=u-htu),_c_,cG0,hHG,Luu,,u_GHu=hPutL-un,)un,)_h,0GL,00,,u0H,/u=_=u-Ltu)/nu_,cu_hhGG,L0u,,c/,Hu=,,u=n-unh)uch_uc)0uhh)t,,u_H,u)P,=u-,=0Lhnu_ncu_PhuG,LuGhct/,H-=,H-t,-un,-0/-_uh=0uhPGu,,uuH,)HP,=0-,tP),n0_,nu_chuGLLuGc,u/hHu=,tct,-Gn,)Hc,_uh,_0LLGu,huu,_/uP,=uH,=)),n0_,c00,hnG,h0)-,u/cHu/PPut,-uthL0c,_)h,0=L,Gu,,G0c-/uPt=uPPtu),nu)h=t0,hPG,L=u,,u/,Hu_/Puth-un=)uch_uc,__L,GG,,uhH,/0P,=ut_tu)Lnu_=cu0,hu0hLGu,,0/,Hc=,Put,Hutn)uch_uhh0uh)GuLh_tH,/_P,/)-,tu),t0,hcu0nhu0PLuu,,uuhht=,P-t,P-n,)uc,)0=-0uL=GuLPuuH,/uP,_H-,t0),nP_,c00,cu0cLuuL,uucHu=hPut,ncn,)Gc,_Ph,0uL,00,LuuHh/uH_=u-,tuP,t)_,c00,h0G,Lnu,L0_-Hu=cPu=P-un,)unh,0h,0)L,G=,,uuH,u0h-=u-ttu-=nu_,cu_httG,LPu,,=/,Hu=,Pu0/-unh)uc=_uhh0uh,0_,,uGH,/hP,=0-,tun_nu_Lcu0thuG,LuGh,G/,H0=,Pct,-un,Punn_uhh0uLhGuL)uu,h0tP,=_-,=)),nu_,n0HhhuGnLuGP,u/,Hu/hLtt,--n,--c,_uh,_0t-Gu,=uu,P/uP,=u-,0H),n0_,cP0,h0G,huGc,u/LHu/cPuth-un,ccc,_Gh,0-L,Gu,,G0HL/uPh=uP_tu),nu-,n)0,h0G,L0u,,n/,,00-Putc-utP)uc,_uchH0L,G),,u=H,/uP,/0L-tu)tnu)/cu0,hu0hntu,,P/,H==,Put,-uG/)uch_uh=0uLhGuL,G_H,/GP,=h-,t0),n)c0cu0,hucuLuuL,u/,=c=,PGt,--n,)uc,_u=G0uLhGu,,uuH,/uH,/_-,tG),t0_,c00,huL_LuuL,u/=Hu=,Put,,Ln,)0c,_Gh,0uL,0uLcuuHL/uHh=u-htu),_c_,cG0,hHG,Luu,,u_GHu=hPutL-un,)un,)_h,0GL,00,,u0H,/u=_=u-Ltu)/nu_,cu_hhGG,L0u,,c/,Hu=,,u=n-unh)uch_uc)0uhh)t,,u_H,u)P,=u-,=0Lhnu_ncu_PhuG,LuGhct/,H-=,H,t,-un,-0/-_uh=0uhPGu,,uuH,)HP,=0-,tP),n0_,nu_chuGLLuGc,u/hHu=,tct,-Gn,)Hc,_uh,_0LLGu,huu,_/uP,=uH,=)),n0_,c00,hnG,h0)-,u/cHu/PPut,-uthL0c,_)h,0=L,Gu,,G0c-/uPt=uHGtu),nu)h=t0,hPG,L=u,,u/,Hu_/Puth-un=)uch_uc,__L,GG,,uhH,/0P,=ut_tu)Lnu_=cu0,hu0hLGu,,0/,Hc=,Put,Hutn)uch_uhh0uh)GuLh_tH,/_P,/)-,tu),t0,hcu0nhu0PLuu,,uuhht=,P-t,P,n,)uc,)0=-0uL=GuLPuuH,/uP,_H-,t0),nP_,c00,cu0cLuuL,uucHu=hPut,ncn,)Gc,_Ph,0uL,00,LuuHh/uH_=u-,tuP,t)_,c00,h0G,Lnu,L0_-Hu=cPu=P-un,)unh,0h,0)L,G=,,uuH,u0h-=u-ttuP0nu_,cu_httG,LPu,,=/,Hu=,Pu0/-unh)uc=_uhh0uh,0_,,uGH,/hP,=0-,tuH)nu_Lcu0hhuG,Luu,/c/,H0=,P,t,-un,)ut/_uhc0uL,Gu,Luu,h/GP,=)-,tc),nu_,tu_nhuGnLuun,uu)Hu/hLtt,--n,-uc,_uh,_0=hGu,=uu,P/uP,=uPhut),nH_,nc0,huG,h0)-,uuuHu/PPut,-un,LHc,_)h,0,L,G0,,Gu,c/uPc=uP0tu)nnu)h=t0,h)G,huu,,u/,Hu_,PutL-unn)ucL_uh,)-L,Gu,,uGH,/uP,=u-,tu),nG),cu0,huGLLnu,,u/,tH)tt)_ccn_GcuGhL/uLL0/nGG,,uuH,/uPL=)-,tu),0Hhc0-,hhGGcLuu,,uGt=_G_PGtn-un,)uunL-0uL)LLGn,,uuH,)0nt)nct_Gcc0-H=G/,cG-,cLGut,u/,Hu0cnn)Gc___)GtG_uh,0u=_H-uG0u=,-Gtc-)ct_)PL=uHcGnLGu_,_cu-h=--nt-)tntuP-Gt0)uc,_u/n,-Gu,)ncP/=)-/thG_-LtP),nu_,/_LHun,Hu0_c,G//Hu=,Pu_=n0_HhtuhHH=h00L,Gu,,uuH,/unG0u-htu),nu_,cu0,uL-,L0u,,u/,Hu=,)u)HLunL-uc,_uh,P_u)HL/,P0=H-Gth))H,G-c-_uhn0L)LhGGtLuu,,u_t=0-hn/)h,nn,)uc,)0cL0uL,Gu,LuuH,/uP=/--,tu),/c_,cG0,huG,L),0,u/,Hu0_PutL-uth-Gc,_uh,0GL,Gu,,uutP/uP,=u-Ltu)hnu_,cP0,hGG,Luu,,u/,HP/tPutL-ut_)ucL_uh,0uLn,h,,uuH,/cP,=G-,/PH0nu_,cu_GhuGLLuuh,u/,Lu=,PGt,-un,)Gc,_u=G0uLLGu,LuuH,/uP=Gc-,tG),=L_,cG0,huG,L),0,u/,HuGGPutL-un,P_c,_Gh,0uL,Gu,,0u,h/uPL=u-Ltu)cnu)h=t0,h_G,L)u,,u/,,0-/Putn-unh)uc,_uh,HHL,GG,,u)H,/0P,=u-/tu),nu_Lcu0,huG,ucu,,G/,Hu=,Put,-u=c)uch_uh,0uL,GuL,G_H,/GP,=--,t0),nuc_cu0LhuG,Luu,,uG,cG=,PGt,-Gn,)Pc,_u==0uLLGu,huuHL/uP,-c-,tG),nG_,cu0,huLuLuuh,u/hHu=,Pu/,P)n,)0c,_0h,0HL,Gun=uuHL/uPh=u-Ltu),_=_,cG0,h_G,Luu,L0_-Hu=hPu=u-un,)un,)_h,0GL,G-,,u0H,/u=_=u-Ltu)cnu_,cu_h/GG,L0u,,h/,Hu=,,u=n-unh)uch_uc_0uhhP0,,u_H,/nP,=u-,=0,-nu_ncu_-huG,LuGhct/,H-=,P=t,-un,)uu/_uhh0uLtGu,huu,,u_P,=G-,tL),n0_,c)h0huG,Lu)_,u/LHu=,t=t,-Gn,)_c,_uh,_0t-Gu,huu,H/uP,=uP,=_),nG_,c-0,h0G,Lu,_,u/LHu=cPut,-uth))c,_0h,0hL,Gu,,0u,n/uPh=u-htu-_nu)hu00,h_G,L=u,,u/,,00-Putn-ut))uc,_uch-tL,G-,,unH,/uP,=uh/tu)hnu_tcu0hhu0,h_u,,G/,HL=,P0t,-u)_)ucL_uhL0uL,Gu,,H,H,/0P,=0-,tu),=u)ncu0hhuGhLuG,,u/,cP=,PGt,-0n,)Gc,_ut)0uLLGu,nuuH,/uP,-c-,t0),n-_,cu0,hu-=LuuL,u/hHu=LPut,H-n,)uc,_Gh,0uL,Gu,,uuH,/uPt=u-,tu)Ln-_,cu0,=_,)/LPc=c/LHn=,Put,n_0tc)GcLnGGLu/hH/=LH0tn/GH_=u-,tu,n0LhcG_LHG0HntnHG==P_HG==Put,-uG,c-0PLcn,H,LLG/,,uuH,_)tG-_cc_/ch0)-,/_LHGu,G/-PnhGu,Hu=,Put,ncn,)uc,_uh,0uL,Gu=huuHL/uPL=u-,tuP,t)_,cG0,hGG,LGu,,u_=Hu=,Puth-unL)unh)Gh,0uL,G0,,uuH,/Pt==u-,tu-Hnu_Lcu0,huGnuhu,,u/,H/=,PGt,P0tL)uc,_uhh0uL,Gu,,PGH,/GP,=0-,tu),=u)ncu0LhuGLLuuc,u/,cP=,Put,-0n,)Gc,_u0P0uL,Gu,cuuH,/uHhGt-,tG),n)_,cu0,c0--Luuh,u/tHu=,Put,h/n,)uc,_0h,0GL,GuhtuuH,/uPL=u-,tu),nu_,cu0,hcG,Luu,,G/tHu=,PuGccn_Gh_0__Gc)0uL,Gu/cP-=n-_t))Ln,_0cH0GhhG)0LhLG,Luu,nH-t=)__n--Gh-Gh,ncL_)h,0uL,P)=tH,=n/GP/=u-,tu,c0/h,GL,tu)_LLGu=,u/,Hu_,t-)Pcc=,L,cL)uh,0uL,-c=tHLL,_ntG)=n_/u,c0/h,GL,tu)_LLGun,u/,Hu-nnG)cccnL))c,_uh,LH/LHL/nu0H,/uP,=u-,tu)u//_LcH0,huG,tHPt/)G,cc)ttL/_-un,)uc,hch,0uL,Gu,,uuH,/u=u=u-Ltu)Lnu_,cu),c)G,LGu,,G/,HG=,PuG=-un,)uch_uhL0uhh0G,,uuH,/0P,=u-,tP,_nu_,cu_chuGLLuu,,u/n=h=,Put,P_n,)Gc,)0cL0uL,Gu,huuH,/uP,)0-,tG),n0_,cu0,nu0nLuuL,u/LHu=cPut,hnn,)Gc,_Gh,0uL,GuL,uuH,/uP,=u-Ltu),_=_,cu0,h_G,Luu,L0_-Hu=LPutt-un,)un,)_h,0uL,G),,uGH,/u=P=u-,tu)nnu_,cu_httG,LGu,,P/,Hu=,H0G--unh)uc/_uh,0uL,P/,,uuH,/0P,=G-,=0)Lnu_,cu_uhuG,Lu0,L)/,Hu=,Put,-Ln,-0/-_uhL0uh0Gu,,uuH,_PP,=u-,t0),nG_,cuhPhuG,Luuc,u/,Hu/hLtt,-Gn,)cc,_uh,_uhcGu,,uuHn/uPL=u-,/-),nu_,cG0,huG,Luu,,u/,Hu=cPut,-unL)Hc,_uh,H_utH_=cP-=cP_PL=_-,tu),u/,)/)0Lh)G,Luu,nt-LtL-PHut,-un,)u___uh,0uL,Gu,,uuH,P,P,=G-,tG),nu_,tu_nhuGLLuuL,u/LHu=,hPt,-un,)0c,_Gh,0uGPGu,,uuHh/uP,=uPhut),nG_,c00,huG,Lu)=,u/,Hu=hPutL-un,ccc,_uh,0_L,Gu,,uuLH/uP,=u-Ltu)Lnu_,tn0,huG,L)u,,u/,HuP_PutL-unt)uc,_uh,LcL,G0,,uPH,/uP,=ututu)cnu_/cu0,hu_,h)u,,_/,H_=,P_t,-uGn)uc,_uhc0uLLGu,,0-H,/uP,=G-,tu),nu_,cu0,huGcLuu,,u/LHH=,Put,h__th_GcL-GcL_LLG_,,uuH,_=ht_H-Lt_),nu_,/=,tGH0,Luu,,u/,=c=,Put,-un,)uc,_uuh0uLLGu,LuuH,/u,,/)-,tG),nG_,cG0,hu-=Luu,,u/hHu=LPut,n=n,)uc,_0h,0uL,00n-uuHL/uPh=u-,tu),uP_,cu0,h0G,LGu,,uH_Hu=,Putc-un,)uc,)/h,0uL,GG,,uGH,/uL)=u-,tu)nnu_,cu0,GcG,LGu,,-/,Hu=,Pu-_-unh)uc=_uh,0uL,H0,,u_H,/HP,=u-,/u-nnu_ccu0chuGcLuu,t)/,Hu=,P_t,-Gn,)utt_uh,0uLLGu,,uuH,/uP,=u-,t_),nu_,cG0/huG,Lu-c/--ct_)tt_)c-Gnn)uc,_u=hP-=n-G,Lu)H,/uP,00ct))hLtu_,cu0,huL_Luu,,u/,Hu=,Put,c0n,)Gc,_Gh,0uL,_uLnuuHL/uPL=u-Ltu),uP_,cu0,h0G,LGu,,uHPHu=,Puth-un,)unhPth,0GL,G0,,uuH,/uh==u-,tu)hnu_Lcu0,GcG,Luu,,_/,Hu=,Pu/H-un,)ucL_uhL0uL,_n,,uuH,/)P,=u-,tun_nu_Lcu0thuG,Luu,/c/,H0=,PPt,-un,)u_u_uhc0uL/Gu,,uuL,u)P,=_-,t_),n__,cuHnhuG,Luuc,u/LHu=,,-t,-un,)Gc,_uh,0uL,Gu,,uuLu/uP,=u-Lt)),nu_,u),tG,,nLGG_,u/,Hu0cn,_tc___hL0PLHtP)=nPGGL0uuH,/ucn)-tu)),c0/h)G/Lht_GLLPu,,u/,c_-Hnn)Hn0/c)Gc/_uh,0u/=,0/HPtnh_Hhh=0-,tu),nu_,LuLH=uGhLuu,,u/,Hu=,nLG,-0n,)uc,_uh,0u=G-u,Lu)H,/uP,)Hnc)-hhnG_ccu0,hu_tu___,G/,Hu=,PutL-Hn,)uc,,_Gt,_/cH-/cH_HL/=P,=u-,G)ht_PLtGnLHGuHtu00,ntPHt))tP0t,-un,)uc,_uh,0uLLGL,,uuH,PHth)Lnn_-h=0Lh)G-0Lh-G,Luu,/u-ctG-)nntL-Pn,)uc,,uGt,=u__u=uuG,H/uP,=uLL__hc0-hc0_),=H,h/GHP/)-tt)uLP0t,-un,)uc,_uh,PuLLG-,,uuH,_-th-0nH)0)Lnc_,cu0,=L,PuPPL=nPGt)u,hc_tnLnL-uc,_uh,P_uHH=/PP-tcP)tG)/nP/u,t_0hhG/Lhh0G,Luu,,u/,Hu_nhutL-Pn,)uc,,0ut,)/tH-/-,GH,/uP,=ut_tu),nu_,cu0,huG=ncu,,u/,H)=,PGt,-un,))_0_uh,0uLnGu,LuuH,G-P,=u-,tG),nu_,cuPGhuG,LuuL,u/,Hu=,Hct,-un,)uc,_uh,0uGPGu,,uuHL/uP,=uPhut),nG_,c00,huG,huGc,u/,Hu=LPutL-un,ccc,_uh,0GL,Gu,,G0Hn/uPL=u-ntu),nu-,n)0,hGG,LGu,,-/,,0_hPuth-un=)uc,_uch-tL,G_,,uHH,/uP,/0L-tu)nnu)ucu0,huG,=Hu,,G/,H)=,P0t,Putc)uc,_uhc0uLLGu,,P0H,/uP,=0-,tu),=u)ncu0,huG,LuuL,uG,,0=,Put,-un,)Lc,)0=-0uLhGuL0uuH,/uHh-H-,t_),nc_,cu0,huP/Luu,,u/cHu=hPut,H0n,)Gc,_uh,0uL,Guu_uuHh/uPc=u-,tu)=u)_,cG0,thG,LGu,,0/,H)P0Put,-uu0)ucL_uh,LcL,GG,,u)H,/uP,=ututu)hnu_tcu0,hu_,h)u,,0/,H0=,Pnt,-uu=)ucL_uhh0uLLGu,,H=H,/GP,=G-,tu),t0H-cu0hhu0-Luu,,uu,,_=,PGt,-Gn,)0c,_u0_0uLLGu,LuuH,/uHh_G-,t0),n)_,cu0,nu0nLuuh,u/hHu=tPu=hh0n,)_c,_=h,0uL,00n-uuHn/uP/=u-,tu-h/t_,c-0,hPG,Luu,,u)/Hu=hPutt-unh)un,)_h,0GL,G_,,u0H,u0HL=u-Ltu-Hnu_,cu0=tcG,LGu,c0/,HG=,Put,-))0)uc,_uth0uLLGuLhGGH,/GP,/u-,tu),nuhncu0hhuG,Luuh,u/,=c=,PGt,-Pn,)uc,_unh0uL,Gu,,uuH,/uP,0P-,tG),n0_,cG0,huG/LuuL,u/,Hu=,Put,Pcn,)Gc,_Hh,0uL,Guu_uuHL/uHu=u-,tu),/L_,c00,hGG,Luu,,u_=Hu=LPuth-unL)uc,PLh,0GL,Gu,,uuH,/u,_=u-Ltu),nu_,cu0,n-G,Luu,,G/,Hu=,H0=L-unL)un,_uh,0uL,,),,u0H,/GP,=0-,tun_nu_Lcu_GhuG,Luu,h0/,Hu=,Put,-un,)ut0_uhL0uLhGu,cuuH,/PP,=)-,tG),nu_,cP_thuGnLu)c,u/LHu=,Putnnhn,)uc,H_h,0GL,GuhcuuHn/uPh=u-,tu)=t-_,c)0,//G,LGu,,u/,H)P0Put,-u0H)ucL_uh,LcL,G),,u)H,/uP,=ucLtu)tnu_tcu0,hu_,h)u,,-/,H-=,Pnt,-uu=)ucn_uhh0uLLGuLhGGH,/)P,=/-,tu),nPh=cu0nhuPLLuuL,u/,Hu=ntht,-un,LGc,_Gh,_0hLGu,nuu,,/uP,=u-,))),n-_,c00,h0G,Lu,_,u/LHu==Put,-un,P0c,_uh,0uL,Gu,,uuc=/uPn=u-htu)Lnu_,0c0,h)G,Lhu,,u/,HuucPutt-unc)uc,_uh,PPL,G),,u0H,/GP,=utPtu)nnu)_cu0,hu0hntu,,-/,,G=,Put,P0u-)uc=_uch0uL,GuLhHtH,/HP,/_-,tu),nuLHcu0nhuG/LuuL,u/,HH=,P)t,-un,)uc,_un_0uLnGu,/uuH,/uP,-c-,t)),n,_,cu0,hu-GLuut,u/,Hu=,Put,LPn,))c,_0h,0GL,G)u0uuH,/u=0=u-Ltu),_c_,c)0,h)G,Luu,,uHuHu=tPutt-un,)ut,))h,0-L,G-,,G)H,/uh==u-ntu)hnu_Lcu0,GcG,L)u,,G/,Hu=,Put=-unt)ucL_uh,0uL=0-,,u-H,-,P,=G-,tu),n)c0cu0,hu,uLuuL,uuh=t=,P-t,P-n,)uc,_PGt0uLtGu/_uuHL/uPL=u-n)h),nu_,Gc0,hGG,h0H/,u/tHu/=Put,-ut,-_c,_)h,0GL,G-,,uu/_/uPn=u-Ltu),nu)hc)0,h-G,L)u,,u/,Lu/nPutt-unt)uct_uchH0L,GP,,uPH,/uP,/0L-tu)/nu)/cu0,hu0hntu,,,/,,H=,Put,-uG/)uct_ucu0uLhGuL,G_H,/)P,=_-,t-),nucPcu0nhuGhLuu,,uuhht=,P-t,-cn,)uc,)ucc0uLnGu,LuuHt/uP,un-,t)),nn_,cu0,huL_Luut,uu-Hu=,Put,LPn,))c,_0h,0GL,GunGuuHn/uP,=u-,tu),tc_,c)0,huG,Luu,,uHPHu=nPu=P-un,)unhPth,0-L,0,,,uuH,uuHc=u-ntu)Lnu_tcu0,=tG,Luu,,u/,Hu=,Pu/t-un,)ucL_uh,0uLcGu,,uuHL/uP,=u-LtL),nu_,0HLhuL,n/-P==LP)t-=tPut,-uth-Gc,_uh,0GL,Gu,,uuh)/uPL=u-,tu),nu_,0c0,h0G,LGu,,u/,Hu_,Put,-unh)ucL_uh,)-L,Gu,,uGH,/uP,=u-,tu),nu_Lcu0,huGLL,u,,u/,nP)Lnn)Gc)0Lc)Gt_-h,0uL,Gu=LuuH,/uP,=u-,tuP,t)_,cu0,huG,LGu,,uH_Hu=LPutL-un,)uc,-Gh,0uL,G0,,uuH,/un,=u-,tu),nu_,cu0,huG,Luu,,G/,Hu=,PG=G-un,)u0/h0GGL)/tHP/GPntt/-P,=u-,=0-Lnu_,cu0LhuG,Luu,hn/,HG=,Put,-un,)u___uhh0uLLGu,,uuH,)uP,=u-,t0),nG_,cu)thuG,LuuL,u/,Hu=,Put,-un,)ucL_uh,0uLLG,,,uuH,)PnL)nnG_)hL_)LtcH0,huG,LuPL,u/,Hu=,Put,-u=,-)c,_uh,0uL,GG,,uu/_/uPL=u-Ltu),nu_,=L0,h0G,Luu,,u/,Hu0GPutc-unL)uc,_uh,,)L,Gu,,u_H,/uP,=uc,tu),nu_,cu0,huG,Luu,,u/,Hc=,Put,-Gn=)uc,_u/,,GuhH-/PH)HL/PP,=u-,_Lc,0GhG00LchG0_Luu,,u_/t--nh_)ucL_)h)0hL-GP0GLtGu,,uu=,-_nL)nn)tG-)nu_,cuPnuL,cuuH)=GHGc/-hn)_tn0nh)uc,_uh,0uL,uunHu0H,/u0,t/-Hn/0HuG_Lc,0,huG,/)HG/_P,tn)LtL/,-Gtu)uc,_uGn,/uc,)/hPL=P-HPL/,-,tu),=uPuGG),uHHL/tPthu)ct_-hn-_tc=u/c-0G-uGtL_/tH)h,uGHL/uP,=u,G_=),nu_,cu,LhuG,Luu,,u/,Huu,H)t,-un,)uc,_Gh,0uL/Gu,LuuH,/uP,=u-=0L),nG_,cH0,hGG,LGu,,)H0Hu=,Put/-unL)uc,)Ph,0GL,GG,,uuH,/unt=u-Ltu)hnu_,cu0,cPG,LGu,,G/,Hu=,H0=L-unh)uch_uh,0uL,_0,,u_H,/uP,=u-,/uLcnu_ccu0chuGcLuu,hG/,H_=,P0t,-un,)u0L_uhh0uL,Gu,nuuH,utP,=0-,tu),nu_,c)h0huG,Lu_0,u/LHu=,PHt,-Hn,)Pc,_uh,0uG_GuLuuuH,/uP,=u-=)/),nH_,th0,hGG,L,u,,)H0Hu=,Puu0-unL)unh)Gh,0HL,G),,uuH,/utn=uPutu),nu_Lcu0,n0G,Luu,,P/,Hu=,Pu/0-un/)uch_ucu0uL,GP,,uLH,/HP,=u-,tP-tnu)Gcu)_huGLLuu,,u/n=h=,Put,Pcn,)Gc,_unh0uhGGuLuuuH,/uP=Gc-,tL),=P_,cG0,huG,L),0,u/,Huu=PutL-un,-Pc,_Lh,0LL,Gu,,uPcn/uPL=uHHtu)Lnu)Gcu0,nuG,LLu,,u/,HG=,PuGG-utG)ucL_uh,0uL=,-,,uLH,GPP,=G-,tG),n)c0cu0,hu_=LuuL,u/=h,=,PGt,H)n,)Gc,_,h,0uc,GuLGuuH,/uPL=u-,uL),nL_,cG0,huG,LPGt,uuGHuG0PutL-un,)ucnhhh,0uL,_h,,uGH,/uL,=uPGtu-unu_,cu0,n0G,LGu,,L/,Hu=,PP=H-unh)unH_uhL0uLhGu,nHhH,/uP,=/-,tG),nu,-cu0hhuG,Luu,,u/,,P=,P0t,-0n,)uc,_P=n0uLLGucHuuHL/uPh=u-,/u),n0_,cu0,hGG,Lu)G,u/hHu=LPut,-un=c-c,_0h,-LL,GG,,uGH,/)=0=u-,tu,Gnu_Lcu0,n_G,L_u,,G/,Hu=,Pu_h-unn)uc,_uh,0uc,0),,u)H,/)P,=--,tP,unu_ccu-/huGLLuun,u/,Lu=,P0t,-un,)Gc,_u=G0uLhGu,LuuH,/uP=Gc-,t0),/t_,cG0,huG,L),0,u/,Hu0-PutL-un,-Pc,_0h,00L,Gu,,uutt/uPh=u-htu),nu-,/H0,h0G,LGu,,P/,H=uPPut/-uGu)ucL_uhh0uLn,h,,uuH,_,P,=G-,=0,-nu_ccu0/huG,Luu,,H/,H0=,P_t,-un,-0nL_uhc0uLnGu,,uuH,P)P,=)-,tG),n0_,cuh_huGLLuu,,u/,Hu=,,0t,-un,)uc,_uh,0ut=Gu,cuuHh/uPL=u-,_H),n__,cu0,huG,Lu0h,u/cHu=hPut,-un,c,c,_)h,0uL,Gu,,0u,n/uPn=u-ntu)tnu_=0/0,h_G,tnu,,G/,H)=,Pu/,-unc)uc,_uhL0uL,)L,,u_H,/GP,=u-,=0-Lnu_ncu0nhuG,Luu,/)/,H-=,P0t,-0n,)u___uhL0uL,Gu,,uuH,G0P,=u-,t0),nu_,cuP=huGnLuuh,u/LHu=,PPt,-)n,)_c,_uh,0PhtGu,nuut0/uPL=u-,tu)n_h_,cu0,/hG,LGu,,uH_Hu=nPutL-un,)uc=h/h,0)L,P,,,uGH,/0P,=uH,tu)nnu_,cu0LhuG,nLu,,)/,HG=,Put,-Pu_)ucn_uG)0uLLGu,,uuHnPhP,=u-,_n),nG_,cu)chuGnLuuh,u/,Hu=,Hct,-)n,)Gc,_uh,_0nGGu,nuu,u/uP,=uPh=G),n-_,cL0,huG,Lu0h,u/=Hu=hPut,-un,,hc,_-h,00L,G0,,G0t-/uP==uP0tu),nu)hnG0,hHG,LLu,,u/,HuuhPu=u-unL)uc,_uh,PhL,GH,,u0H,/0P,/0t-tu-unu)_cu0,huG,L0u,,H/,HH=,P,t,-uuP)uc=_uh=0uL/Gu,,_=H,/-P,=--,tP),nuHPcu0nhuGnLuut,u/,t-=,P)t,-0n,)uc,_uc=0uLnGu,nuuH,/uP,)--,t)),n0_,cu0,h_G,Luu,,_/,Hu=,PGtc-un,)uuGh_=L0GhGGu,,uunc-_th)-ct_=,/_-hGcG_)huG,Lu)n=LPc=u-)nG-GL/_hh)Gth0c_0uL,Gu,,HcH,/uP,=u-,tu),=u)hcu0,huG,LuuL,uuhht=,P0t,-0n,)uc,_u//0uL,Gu,huuHh/uP=Gc-,tu),nL_,cG0,huG,L),0,u/,Hu/GPutL-un,hGc,_uh,0uL,Gu,,0u,n/uP,=u-,tu)cnu_,G-0,huG,L0u,,u/,Hu/=Put,-un,)uc,_uh,,-L,Gu,,u0H,/uP,=u-,tu),nu_Lcu0,huGLLPu,,u/,nu)Lt0_tc=_n)Hc,_uh,0uG_Gu,,uuH,/uP,=u-,=P),nG_,cG0,huG,huGc,u/,Hu=LPutL-un,Pnc,_uh,0uL,Gu,,uu/_/uPL=u-Ltu),nu),n_0,huG,LGu,,G/,HuutPut,-unL)uc,_uh,0uL,Gu,,uGH,/uP,=GP)tu),nuHnGLLcGu,)/G,Gn/Pht))tt0tn-un,)uc,-nh,0uL,Gu,,uuH,/u=_=u-Ltu)Lnu_,cu_,c_G,Luu,,G/,HG=,Pu/t-un,)ucL_uh,0uL,Gu,,uuH,/uPh=u-,tu)LnG_,cu0,t/GLL-u,,u/,=u)cnG))cntu)uc,_uch,_L,Gu,,uGH,/uP,/0PLtu)Lnu_hcu0,huG,u)u,,0/,Hu=,P0t,-u)_)ucL_uh,0uL,Gu,,00H,/uP,=u-,tu),nuH=cu0LhuGhLuuL,u/,L_=,PGt,-un,)uc,_uut0uLLGu,huuH,/uPL=u-,tu)cnu_,cu0LhPG,Luu,tu-L=0)tn=)n-Gtu)uc,_uGn,/uc,)/hPL=P-HPL/,-,tu),u_ht00Lhu-,Pu)-c=_Pht-)tn=0Hn0_Gh-0Ph)uLL)uGH//PuhH,/uP,=ututu),nu_,cu0,hu_,h)u,,u/,Hu=,PGt,-un=)ucL_uh,0uL,Gu,=G-H,/GP,=L-,tG),nu_,c)h0huG,LuGG,u/LHu/hP)t,-Gn,)0c,_uh,)uhnGu,huuH,/uPc=u-,tc),nG_,c00,h0G,Lu0_,u/LHu=LPut,-un,P-c,_uh,0GL,Gu,,uuH,/uP,=u-,=0),nu_,cG_HhuG,LuHh=-Pc=L-Pn__HnP_Gh-0/huGHL0unG0,,uuH,/uP,=uPuGu)Lnn_,cu0,=GHhu_HH=nPt=))tc_)Gnh0t)GcL_uh,0u/uG0,,uuH,/uP,=u),u/)LnG_,cu0,/LGLL-u,,u/,=u)cnG))cnnL)nc,_uh,HPuGH-//Hu=HP0tn__nG)hhtnG_ncu0,hu,-/GHn=,/LH_=,Put,cG0hc_ch_uh,0uL,Gu,,uuc,/GPh=u-,tucH___Lc)0,huG,u)HG=t-tHG=tPut,-u_,c00GL=Gn0GcHGu,,uut_)utt)=n_0,h-=uh)G/,Lu)Htu0)0huPc=--hnP_Lc_0tPu0hL-GcLLuPH_h,uG,u/uP,=unn_/cc_)hhGLLPuHGLL,u,,u/,Lu-ct)_Ln)_tc_/-_Gc_0uL,Gu=cPG=)-n,,)PcL_Lc)0-Lnu/0,huG,h0GL,u/,Hu=LPut,-un=LLc,_uh,0)L,GG,,uGH,/)=0=u-,tu)nnu_Lcu0,n-G,Luu,,G/,Hu=,Pu-_-un,)uc,_uh,0uhP-_,,u0H,/,P,=G-,tu),n)c0cu0,hu0uLuuL,u/,L-=,Put,-Gn,)uc,_u0u0uL,Gu,LuuH,/u,,/)-,tu),nu_,c_0,nu0nLuuL,u/,Hu=nPu/=-un,)Gc,_nh,0GL,G-,,uuL,/uPL=u-,tu)Lnu_,=L0,hGG,LGu,,u/,HPu=PutL-utn)ucL_uhL0uLn,h,,uuH,u)P,=G-,/u-nnu_hcu0,huG=Lu0=,u/,H0=,H0t,-Gn,)-c,_un,0uLLGu,,uuHL/uP,GL-,tG),nG_,cu0,hP,=LuuL,uu/Hu=LPut,-unnchc,_uh,_HL,GG,,uuLt/uP,=u-Ltu),nu_,nP0,hGG,LGu,,u/,,0/LPuth-un/)uc,_uh,L)L,G_,,uuH,/GP,=uHhtu),nu_Lcu0,huG,tPu,,0/,H0=,PGt,-u=h)uch_uhL0uL,Gu,=H-H,/0P,uu-,tG),nG_,c)h0huG,Lu0,,u/LHu=,,-t,-un,)Gc,_uh,)uh/Gu,huuHL/uHu=uH,=)),n0_,c00,h)G,cuHH,u/cHu=LPu=u-u=,-)c,__h,0_L,GP,,G0Hn/uPn=uPGtu),nu-,n)0,h)G,L)u,,h/,Lu/nPutt-un,)ucn_uh,,=L,G-,,u-H,/0P,=uP_tu)nnu_hcu0hhu_=L=u,,)/,Lh=,PGt,-cn,)ut,_uhn0uL,Gu,LuuH,0LP,=)-,tG),nu_,cP_thuGnLu_=,u/LHu=,Putnnhn,)uc,PPh,0GL,00/)uuHt/uHG=u-,tuP,t)_,c-0,h-G,Lhu,huunHu==Put,-un=)uc,L=h,0PL,GP,,u_H,/uH_=u-ttu)hnu_hcu)=h=G,L-u,c)/,HG=,Pct,-u=,)ucn_uh,0uLLGu,,_LH,/)P,=G-,tu),nPh=cu0nhu-GLuuL,u/,Hu=ntht,-un,HLc,_Gh,0uctGu,,uuHL/uP,=uPh0G),n)_,cn0,huG,cuGn,u/nHu=nPu=--un,L=c,_)h,0GL,G0,,uuH//uPt=u-ntu),nu_,0c0,hPG,L0u,,u/,Hu-PPutt-unt)uc=_un=0uL,G-,,)0H,/GP,=0-,t)n0nu_,cuPhhuGLLuu,h-/,Hu=,PGt,-un,)u___uht0uL,Gu,,uuL,_HP,=--,t-),n-_,cu)_huGtLuu,,u/,Hu=,PHt,--n,))c,_uh,0uc_Gu,tuuHh/uP,=uPh=G),n-_,cH0,huG,h0GL,u/=Hu=LPut,-un,-hc,_-h,00L,GP,,G0,L/uP/=uPPtu),nu)hG_0,h,G,L/u,,u/,,0/LPu=G-ut,)uc,_uh,LcL,Gh,,uuH,/uP,=uP_tu-Gnu_hcu0hhu0h/_u,,h/,,G=,Put,P0tL)un__uc,0uL,Gu,,uPH,/nP,=--,tu),nP)tcu_)huPtLuuL,u/,Hu=ntht,-un,L-c,_Gh,0uchGuL)uuH=/uP,=u-=)-),nn_,u,0,hGG,LGu,,)H0Hu=,Pu_u-unL)unhPth,0nL,00,,uuH,/uH_=uP_tu)hnu_hcu0,t=G,Lhu,,h/,Hc=,PuGP-utG)unG_uc00uL,)=,,u,H,/,P,=L-,tu,=nu_/cu0hhuGLLuu,nt/,Hu=,Put,-un,)utt_uh,0uLLGu,,uuHL/uP,=u-ntu),nu_Lc)0,huG,/HPL=t-tHG/0Put,-uu/h-0n,_utL0u=HL=cP-HL/LP,=u-,0HcH_0h_0_L,uGHc/-uL,t/,Hu=,h_)tn0_hh-0Ph)=c,Gu-H-/hPG,0/uP,=uPh=G),nu_,cG0,huG,cuGh,u/,Hu=,Puth-uthHtc,_0h,0_L,Gu,,uun//uP,=u-htu)hnu_,cP0,hGG,Luu,,u/,HP/tPutL-utu)ucL_uh,0uLn,h,,uuH,/,P,=G-,/u-nnu_Lcu0,huGnLuu,Lc/,HG=,Put,-un,)utt_uh,0uLLGu,,uuH,/uP,=u-,tu--nu_,cu0LhnG,Luu,nG-h=_-Hnn)tn)0tL_0Ghhut0GLnGu,,uu=--Gtn),-Lt_),nu_,GG,hG_GLLGu,,u/,n,=LPGt,-un,LLcL_-h,0uL,,u=cPG=)-nPL=/-,tu),G/h,0-LPucP)/G,G=/Pt=)_-n/_nc-nL)Hc,_uh,,LuP,_=tH)=cGuPL=,-,tu),_)hH0_LnG0,G/=P/,G/LHu=,Pu-u-Gnn)uc,_un,)ttP_u,Lu0H,/uP,uu,utG)Lnu_,cu-GG,G,Luu,,uH_Hu=hPut,-un,)uc=hPh,00L,G-,,uGH,/uP,=)t0tu),nu_tcu0LhuG,hPu,,0/,H0=,Put,-u0t)uch_uhh0uL,Gu,,_LH,/0P,=G-,tu),nu-_cu0hhuG,Luu,,u/,=,=,P0t,-Gn,)uc,-ucn0uLhGu,huuHL/uP,/P-,t_),n__,cu0,hu0=Luun,u/nHu=,Pu=hcnn,)-c,_0h,0uL,_uLnuuHt/uPt=u-ctuP,t)_,cP0,h0G,L)u,,uPPHu==Put=-un,)uc,_ch,0-L,G0,,u0H,u0t)=u-=tu)hnu_,cu),c)G,LPu,,P/,H_=,,u=n-un/)uch_uht0uL,H=,,uHH,/HP,=G-,tu-_nu_=cu0hhuGhLuu,=h/,H-=,P-t,-Pn,)un=_uh=0uL=Gu,,uu,huGP,=H-,tP),nu_,cuLnhu0uLuu,,u/hHu=,,0t,-un,)Pc,_uh,0uG_Gu,LuuHL/uP,=u-,GP),nH_,c00,hGG,LuHn,u//Hu=LPut=-un,ccc,_Gh,0GL,Gu,,uuLh/uP,=u-,tu),nu_,t00,huG,LGu,,u/,HuuhPut,-unt)uc,_uh,)0L,Gu,,u_H,/uP,=uHhtu),nu_ncu0,hu0hhGu,,,/,HP=,Put,-u_n)unG_uhh0uLLGu,,00H,/uP,=H-,tu),nuH=cu_uhuGhLuuL,uuh,G=,P,t,-Pn,)uc,_uGn0uhGGu,cuuHL/uP,u0-,tu),nH_,cu0,hu-=LuGu,u/hHu=LPu=hPGn,),c,_Ph,0uL,Gu/nuu,G/uPn=u-Ltu),=0_,cu0,hHG,Luu,,u_=Hu/uPuth-unL)unh)Gh,0,L,GP,,uuH,/utn=uPGtu)tnu_Lcu0,n0G,Luu,,H/,Hu=,PuG=-utu)uch_uhL0uL,GP,,u,H,/_P,=u-,tP-tnu)ucuP)huGLLuu,,u/n=h=,Put,,nn,)Gc,)0cL0uhuGu,=uuH,/uP,-)-,tL),nP_,c00,huL_LuuL,u/LHu=,Put,H0n,)uc,__h,0uL,Gun=uu,u/uPh=u-Ltu)n_h_,cu0,=)G,LGu,,uu=Hu/uPu=u-un,)uc=h/h,0PL,-),,uGH,/,P,=)t0tu),nuHncu0Lhu0hhGu,,,/,HP=,Put,-u_n)unG_uh/0uLhGu,,HcH,/GP,=G-,tu),nu-hcu0,huG=Luu,,u/,cP=,P,t,-0n,)Gc,_uuL0uhuGu,LuuH,/u,,/)-,t,),n,_,cG0,nu)-LuGG,uuuHu=nPu/,P)n,)hc,_0h,0)L,GPnnuu,G/ucG=u-Ltu-0nu_,tu0,hLG,Luu,,G/,Hu0GPu=G-unL)uc,_uh=-cL,GL,,-0H,/GP,=u-,t)n0nu_,cuHhhuGLLu0,=//,Hh=,P,t,--n,Punn_uc_0uLhGu,tuuH=_)P,=h-,0u),nG_,cc0,hu_,LuGG,u/,Hu=LPut,,Ln,)Lc,_Gh,0uL,GPLtuu,G/uc==u-Ltu),nu_n0h0,huG,=Pu,,G/,Hu/=Pu=G-utG)uc,_uh,,-L,GL,,u0H,/uP,=uP=tu-Gnu)Gcu0,hu0h/Pu,,L/,HH=,Put,P0)-)unG_ucu0uL,GuLh-GH,/hP,=L-,tu),=u)ncu__huGhLuun,u/,ch=,Pht,-0n,)0c,)0G/0uh_GuL0uuH,/uHh=)-,tn),nL_,cu0,nu0nLuG-,u/hHu=tPut,,Pn,)nc,_0h,00L,00u-uu,-/uH_=u-,tu-hGG_,c=0,hLG,Luu,huunHu/HPu=u-unn)uc,Hhh,0=L,G0,,u0H,u0h-=uPHtu-0nu_,cu_h/GG,huu,,L/,Hu=,,u=n-utL)unu_uht0uL,)P,,GuH,/0P,=0-,=0HGnu)Lcu_)huG,LuGhLG/,,0=,PLt,-un,)uth_ucc0uLnGu,,uuH,_hP,/0-,t0),n0_,n0h-hu0cLuG-,u/,Hu=,P0t,P0n,-0c,)_h,0utPGuLLuu,L/uHh=u-,u=),tu_,nu0,cGG,Lu)P,uuHHu/HPu=,-un,)0c,_=h,0=L,G/,,uucP/uH-=uP-tu-Pnu_,==0,hnG,Lnu,,t/,Hu0PPu=_-ut_)un)_uh,-=L,Gh,,uhH,/cP,=uLPtu-Gnu)Gcu_0huG,/-u,,L/,H0=,Put,-,n,)uc,_Gh,0uL,GGL)uuH,/ucc)_nh_-ht0=,GG=Lcu-,nu_un,u/,Hu=,nGt,-un,)Gc,_uh,)uhnGu,,uuH,/uPL=u-,=c),nu_,cu0,huG,Lu0t,u/,Hu=LPut,-un,)uc,_uh,0PL,Gu,,uGHt/uP,=un,__hL0nh)cG_)huG,Lu)L=0Pct/-)t-)nc-GchL_0L-hL0)L,Gu,,PttLP)tu=G-ctu),nuLLG0LchGGLLuu,,u-uHG=LPut,-u0GP0c,_uh,_0hLGu,huuHL/uP,=u-,))),n__,cu0,h0G,Lu,_,u/LHu=,Put,-un,P0c,_uh,0GL,Gu,,uu,_/uPh=u-htu)hnu_=tP0,h0G,L,u,,G/,HG=,P)-0-un,)unu_uhL0uL,_-,,uuH,/GP,=u-,tuhLnu_hcu0,huG,Lu0,L)/,H0=,P0t,-0n,-00)_uhc0uLcGu,,uuL,u)P,=_-,t_),n)_,tu_nhuGnLuuh,u/tHu=,tct,--n,)Gc,_uh,0uuPGu,nuuHn/uPt=u-,Gh),n__,c00,h0G,h0H),u/nHu=cPut,-u=,-)c,_)h,0)L,G),,0u,n/uPt=u-htu)=nu_,0c0,hPG,L0u,,u/,Hu-PPutt-unt)uc=_uh,0cL,G),,u0H,/0P,=un0tu)cnu_ccu0nhuG,c_u,,)/,H_=,Put,-u)_)uct_uhc0uL,Gu,=_,H,/)P,uG-,tG),n-_,c)h0huG,Lu0L,u/LHu=,Lut,-)n,)Gc,_uh,0uchGu,tuuHc/uP,=u-,tH),nP_,cu0,huG,Lu0_,u/=Hu=tPut,-un,-cc,_-h,0_L,Gu,,uuL_/uPn=u-ntu),nu_,t-0,huG,LGu,,u/,HG=,Put,-Gn,)uc,_Gc)0uL,GutcP_=h--nt)=hG_=cc0-hn0_0nhuG,Luu,hn/,Hu=,Put,-un,)u___uhL0uLLGu,,uu,,u_P,=u-,tG),nG_,cu)thuG,LuuL,u/,Hu=,Put,-un,)0cc_uh,0uLL0u,,uuH,_)nt-PnG__htG_LLGP,t=L,Pu_Pt/)PcHG=nPut,-uuth=0tLthL0nL,Gu,,-_tcP0nt)-nPGLcP__Lt0)LchHG,Luu,,uHPHu=,Put,-un,)unhPth,0GL,GG,,uuH,u0cL=u-htu)hnu_,cu),c)G,L0u,,0/,H_=,,u=n-unh)uch_uhL0uL,0n,,uuH,/0P,=G-,tuPtnu_,cu0LhuG,Luu,,u/,Hu=,P_t,-un,)Gn,_uh,0utcH//hP-nt_Lcc)Gc=_-LG0=hcG-LnG_GLL)u,,u/,c--Pt-)--Gt))uc,_u/c,_uhH-=tP=nG-=tc)-nn)_)/nu_,cu0,G=G,Luu,,u/,Hu=,H0G--unL)ucL_uh,0uhhPG,,u0H,/0P,=u-,/u-nnu_hcu0hhuGcLu0,L)/,H0=,P0t,-Gn,)ut)_uh,0uLhGu,LuuH,G-P,=u-,tG),nu_,cu0,huG,Luuc,u/,Hu=LHut,-un,L)0Hhuuh,GuhP_=LPPtt_LtP-_ct))ccnG_ncu0,hu-t/=Ht=t/LHn=,Put,h_0cc0GtL-GPPLuP,_=tH)=c/HP,=u-,tunPnu_,cu0,huG,LuGhct/,HG=,PGt,-un,-0cn_uhh0uLhGu,,uuL,u)P,=0-,t0),n__,tu_nhuGhLuuh,u/LHu=,cut,-un,)0c,_Gh,0uctGu,,uuHL/uP,=u-,tu),nu_,c_0,huG,LGun,u/,Hu_Pn/)Pc-nL))c,_uh,P-uP,-/-uG,)/uP,=uhc__ch0-LtG=HGu=,c/-Hn/_//Hu=,Put,n=n,)uc,_uh,0uL,00n-uuHL/uPL=u-,tu-hGG_,c00,h0G,Luu,huunHu=hPuth-unc)ut,))h,00L,G0,,uGH,/ucn=u-,tu)hnu_Lcu0,n-G,Luu,,G/,Hu=,Put,-un,)ucL_uh,0uLLGn,,uuH,)_nc-0ct_-cPuLhP0_,tG),cL)u,,u/,HuG)Put,-un,)uc,_uh,LcL,GG,,uGH,/uP,/uPctu),nu_Lcu0LhuG,c-u,,u/,HG=,Put,-un,)uc,_uhL0uL,Gu,LunH,/uP,__cc)0ht0-hP/LLPG_Htu)Hc,)/,Hu=,Puu)-un,)uc,_uh,0uL,,c,,uGH,/GP,=u-,=u-cnu_,cu0LhuGLLuu,h-/,Hu=,PGt,-un,)uc,_uh,0uLh_H,,uuH,/GH)=u-,tuh=0LcuG-,nnu,)/G,G=/Pt=)=LPnt,-un,,GGhh_GH,nut,)=t-_=GPhnt=G-Ltu),nuLuc00,huG,Luu,,u=,h/=LPGt,-un,LLcL)uh,0uL,H=/HH)L,-nnL)Lcn/ucH_-hntuhGu-,nLGut,u/,Hu-,n__Lcn_))Gct_uh,0uucH_=LPntt/GHG=u-,tucP0/P-G_,LutHtu0PL,G/nHu=,Pu)-cG_nh,cL__h,0uL,HG=hH_Hh/uP,=u-,tu),=uH,cG0nhuG,LuHc=G-=t-=hPut,-un,)uc,_u=,00L,Gu,,uuH,/uHu0u-htu),nu_,cu0,cu-,LGGH,u/,Hu)Htu)tc=__,nGLhLGHL-un-t/HP)tt/GHG=u-,tuct0=LcG,,Lu=H//-Pn,Gu_Hu=,PuGLc=0ch,0Hh0/,,/uGH=/nuGH//uP,=uh=_-hc_)hH00-hhGGcLuu,,uPPt--/P0t,-un,)uc,_u,,-/LLG),,uuH,)_tG-hcttG)tnu_,cuHt=),G/t_h,0/,Hu=,Put,-un,)uch/tH)=nP)tn-)tncH/GHu=u-,tuL,0/hcGLLnuL,H/=uL,)/,Hu=,nH)tcLu-)Gnu_uh,0uunH//cH)=h-LtP)H-LtG),nu_,0,0Lc0G,Luu,t/P,=--Pnc0-cG_nh_0u,PGG,-u/,u/HH0=n/GPc=u-,tuc-0Gcuc00,huG,Luu,uuP_cu=LP_t,-un,ht0GL=hh0uL,Gu,,uuH,0,h,=0-,tu),nu_,_u,L=uGLLPu,,u/,Lu-=nL_tnHu-)GcL_uh,0uc,GG,,uuH,/uPc=u-,tu),tP_,cu0,huG,Luu,L0_-Hu=LPutL-un,)uc,huh,0uL,G_,,uuH,/GP,=u-,tH),nu_,cG0nhuG,LuP/=GP-t-=LPht,-un,,HGth)/c,-uh,P/GP_tt/GHG=u-,tuL/0/hhGcLcGuHL/_Pt,Gu-Hu=,PuGcn-_hc0GtL=GnP_/LHt=tH0tL/GH)=u-,tuL=0LLt0HL,u/,hu)-c=LH0t-=LPGt,-un,L,cL_Gh,0uL,PLLhuuH,/uHh/G-,tu),nG_,cu0,nu0hLuu,,u/,Hu=hPu=h,tn,)0c,__h,0uL,Gut/uuH,/uPh=u-htu),nP_,cG0,huG,Luu,,PutHu=LPu=u-unL)uc,_uhnLhL,Gu,,u,H,/GP,uuPntu)Lnu_,cu0nhuG,LPu,,0/,HG=,Put,-Ptt)uch_ucL0uLLGu,,uuHnPhP,=u-,=G),nG_,tu--huGhLuuL,u/tHuu,H)t,-0n,)0c,_Ph,)uh/Gu,cuuHL/uPt=uH,=)),n__,c_0,hHG,Lu0_,u/cHu=LPut,-un,-cc,_0h,0uL,Gu,,uuLt/uP,=u-Ltu),nu_,cu0,huG,Luu/,u/,Hu=LP)t,-un,hHGLLtut0Gh0Gu,,uuc/--tn__ct)0c=0LLcG-0LhLG,Luu,tHPH=0-_t_),cG0ch-cL_th,0uL,-_/tH0=h--tP-)Lc_Gc-0-hhGG0Lc,G,Luu,nH-t=)_,t0)Hnu0tc00nhL=c,,/LH==/P-tn)_tG)HnP_Gc)nG))cu0,huP=/LPt/HP,t/-ht)0ccL)0h-cL_Hh,0uL,-_/HP==P--nc-)P,tu),nu)hnG0,huG,LGu,,u/,Lu/hPut,-un,)uch_uch-tL,G0,,u_H,/uP,=uh/tu),nu_hcu0hhu_,h)u,,u/,Hu=,P)t,-un=)ucL_uh,0uL,Gu,=G-H,/GP,=/-,tG),nu_,c)h0huG,LuGH,u/LHu=,,0t,-Gn,)uc,_uh,)uhhGu,LuuHL/uPt=uPhut),n__,cP0,huG,Lu-/,u/LHu=cPuth-u=,L_c,_Gh,0GL,GH,,u0Lu/uPc=u-,tu),nu_,u/0,hGG,L_u,,G/,HuutPut,-unL)uc,_uhL0uL,Gu,huuH,/uPL=/-,tu),G/h,0-LPucP)/G,G=/Pt=)_-n/_nc-nL-uc,_uh,H/u,,-/PPccLPut,)ntGGnhL_LhH0-Lnh-G,Luu,,uu=Hu=,Put,-un,)unhLPh,0uL,GG,,uuH,u0HL=u-,tu)hnu_,cu0,c/G,Luu,,G/,HG=,Pu/t-un,)ucL_uh,0uL,Gu,,uuH,/uH-=u-,tu)Ln0_,cu0,u/,cLGun,u/,Hu-nnL)-c-nh)uc,_uh,0uL,uunHuGH=/uP,=uh,_Gch0-hP0)0LhtG,Luu,t/P,=--Pnc0nc/_,,nGLhLutL0LLG-,,uuH,Puth)LnP)))Ltt_,cu0,/cP,u-HP=c-untu,nn)HcG0nh-0hPhn,LHuGH==nP/=/Gut))GtG_-ch=u_Lc,0,huG,u)HH/_Pn=0-Gn=_/-GtP)uc,_uuHLuutH=/_-HtLP)nc),L=_ncG_u_Lnu0,huG,=/H,/-PPtc0Ltu),cn)G,nGLhLGHL-unGGh)uuH,/un__unt_=c_G,L-tuL)u/HL/)Pt/0_0Lu-)nG-Gc/_tc)t,LtGH,)/t_u,Lu0H,/uP,uu,utG)Lnu_,cu-GttG,Luu,L0)LHu=,PutL-un,)ut,))h,0uL,Gu,,u0H,/utG=u-,tu)Lnu_hcu0,hHG,LGu,,u/,Hu=,Pu-_-unh)uc,_uh,0uL,H=,,uGH,/GP,=0-,/P),nu_Lcu_GhuGLLuuc,u/n=h=,Put,-Ln,)Gc,_unt0uL,Gu,LuuH,/uP,=H-,tG),nu_,cu0,hu__LuuL,u/,Hu=,Put,c0n,)Gc,_Gh,0uL,_uLnuuHL/uPL=u-ntu),tP_,c00,h0G,Luu,,P_nHu=LPu=L-unL)uch_uhnLhL,Gu,,GGH,/GP,=uHttu),nu_Lcu0,hu0hhGu,,G/,H-=,Put,-u0P)ucL_uhL0uLhGu,,uPH,/0P,=G-,tu),nP)tcu0hhu_-LuuL,u/,Hu=ntht,-un,-tc,_Gh,_0hLGu,huuH=/uP,=uPh0h),n__,cH0,huG,h0GL,u/nHu/uPut,-un,P0c,_-h,0GL,Gu,,uun0/uPn=u-htu)hnu_,==0,h_G,L_u,,)/,Hu0=Puth-unh)ucL_uch_GL,G0,,uLH,/uP,=uHHtu)hnu_Lcu0Lhu0hhGu,,0/,Hh=,Put,-uG=)uch_uhL0uLcGu,,uPH,/)P,=0-,tu),nP)tcu0nhu)GLuuL,u/,Hu=ntht,-un,PLc,_Gh,0uchGu,nuuHh/uP,=u-,)c),n-_,c00,huG,LP,H,u/nHuu/PutL-unt)uc,-uh,0)L,Gu,,uGH,/uhG=u-ntu)Lnu_,cu0=GPG,L)u,cn/,HG=,Put,-))0)uc,_u=)0uLLGu,,0_H,/)P,=0-,tu),nu-_cu0nhuGhLuu,,uuh,G=,P)t,-Pn,)uc,)0u-0uLtGuL_uuH,/uHh/G-,tP),n,_,cu0,hu_hLuu/,u/hHu=,Put,Lhn,)Pc,_0h,00L,00=-uuH//uH)=u-,tu-htG_,c,0,h,G,Luu,,uGhHu/GPutc-un,)uc,Hhh,0,L,G0,,u0H,u0=-=uPGtu--nu_,cu0,h0G,L,u,,,/,HL=,PuGP-un/)uc/_ucu0uL,)=,,uPH,/PP,=H-,tu,Pnu_tcu0thuG=Luu,nP/,H)=,P0t,-Gn,)utt_uh,0uLLGu,,uuH,/uP,=u-,tP),nu_,cG_,huG,LuPH/uPtt=-_hG),nu_)cLu)LG0G,/ut,),Lu-H,/uP,-ucc_Gc)0n_Lc-0,huG,uuHh=LPP=)=L,_t,-un,Lcu,h-GP,c/uPth,Pn=H-Gnn)-nhuhP,_HhGG=,nu/,/cuHc/)-L=))t,uuu,G/tc_=G-uhL0=L,Gu,,Hu=h-/nh)-H,_PhL0Lh)G-,nth_,LGGu,u/,Hu-nn/)cn)_hhL0PLHn00uL,GuLhGGH,/uP,=G-,tu),nPh=cu0,huGtLuuL,u/,Hu=ntht,-un,)-c,_Gh,_0hLGu,,uuHL/uP,=u-,=/),nu_,cG0,hGG,h0GL,u/,Hu=hPut,-un,c)c,_Gh,0uL,G0,,uu/_/uPL=u-,tu),nu_,0c0,hGG,LGu,,u/,Huu0Put,-unh)ucL_uch_GL,G0,,u_H,/uP,/0L-tu)cnu_ncu0,huG,LPu,,)/,Hu=,Put,-Ptt)ucn_uc,0uLLGu,,uuHnPhP,=u-,=u),nG_,cu)hhuGnLuuL,u/,Hu==cLt,-)n,-Hc,_Gh,0GL,G)u0uuH,/uH/=u-Ltu-hGt_,c)0,h-G,Luu,L0uLHu=tPut=-un,)uc,-0h,0PL,GG,,uuH,/uc0=u-ttu)hnu_hcu0,t=G,L)u,,)/,H-=,PuGP-unc)ucc_uhn0uL,-P,,u0H,/0P,=G-,tuPtnu_,cu0LhuG,LuuL,u/,Huu_Put,-unL)nc,_uh,PG/h,_/HPn=tP)nt__nG)hhtn0_,cu0,huG,Lu/,_//LH-=,Put,nu0chG0)Lnhh0uL,Gu,,uuH,/uP,=G-/tu),nuh,GGLhu-,Pu))-,GuuHu=,Pu)nc/_cc)0hLLGP,HLLGP,,uuH,)unL-0ct_=cnnG)_cu0,hu-//-HnnPPttn-)h=_Lct0t)GnG_uh,0uc,H-/PPGth-nnt))L-tG)/nu_,cuPtu=HL/0H)=--nHG/GPut,-u=,h)0Gh_G,,n/L,Ln-uG,)/uP,=uLn_Lcc_uh)GGhG=/,h/)Pt/0/LHh=,Put,Hu_chLGhLnGG,=//,_n-uGHL/uP,=u,HtG-unu_,cu),u/,h/LPt==Pnht=LH)t,-un,L/0,h-GP,c=H,0/GP-=PP)nL-)nG_/cPG)Lt0,LnhGGtLuu,,uG,tH-tnLG--GnL)uc,_uuu0GLLGu,,uu/u/GPL=u-,tuhGnG_=cu0,hu_,uPHG=-P/ht=LPHt,-un,PuG=h0uL,t/t)t,Lu)H,/uP,uucL)),-nG),cu0,hu-L/0Hc=/P)=--nn-0,c/_chL0nLLGH,=LLGG,,uuH,GnPL=L-,tu),=uh=GLLcuLHh/nPtct/LHH=,Put,hP_Gc_0GL0G),-G)Gu,,uuH,P,P,=u-,tu),nu_,tu_nhuG,Luu,,u/LHu/httt,-Gn,)0c,_uh,_0/cGu,huuHh/uP,=uPh=G),n__,c_0,huG,LuHn,u/nHu=,Puth-un,P0c,_uh,0GL,Gu,,uuLh/uP,=u-htu),nu_,/P0,h_G,L0u,,G/,,00-Putc-unn)uc,_uch,_L,G),,u0H,/uP,/0PLtu)tnu_ccu0,huG,u)u,,P/,HG=,P_t,-u)_)ucL_uh,0uL,Gu,,00H,/uP,=_-,tu),nu-hcu0,huGnLuu,,u/,cP=,P-t,-0n,)Gc,)0uc0uLtGu,tuuH,/uHh/G-,tP),nP_,cu0,huHLLuu/,u/,Hu=,Pu/,P)n,)Hc,_Hh,0HL,GPLtuuH//u,_=u-Ltu),nu_n0h0,huG,hcu,,G/,HuPuPu=u-un,)uc,_un,_)L,GH,,u,H,/HP,uuhctu)/nu_/cu_uhuG,Lcu,,H/,H0=,P0t,-u/=)uc=_uhh0uLhGuLhP_H,/HP,=L-,tu),t0)Lcu_uhuG=Luu,,u/,tG=,PLt,-un,)uc,-ucn0uhGGuLGuu,0/uP,0h-,t,),n0_,c00,c0HcLuGG,uu_Hu=,Pu=hPGn,)hc,_Ph,0uL,Gu=huu,_/uP,=u-,tuP,t)_,cc0,hcG,Lnu,,u)0Hu/0Puth-unh)unh-Lh,0cL,Gt,,uuH,u0HL=uP)tu)=nu_,cu0,n0G,Ltu,,_/,Hu=,Pu00-ut))uch_uhh0uhhPh,,utH,/=P,=u-,=0-Lnu)Pcu0=huG,Luu,h0/,H/=,P)t,-un,)uu0_ucP0uLhGu,huu,h-_P,=/-,t/),nu_,n0_Lhu0,LuG,,u/,Hu=,nLt,Pun,)Gc,_0h,_0u/GuLLuu,L/uP,=uPh0G),t0_,cP0,huG,cuGn,uucHu=,Pu=h-un,)cc,)0h,00L,G0,,G0/-/uHc=uPctu),nu)hc)0,c)G,LPu,,u/,Lu/nPu=t-un,)unn_uh,-PL,0),,u0H,/0P,/0c0tu-tnu)tcu0,hu0hhGu,LP/,HP=,Put,-u=h)un/_uhL0uL,Gu,,)hH,uPP,=0-,t0),t0L-cu_/hu0cLuu,,uuh,G=,H,t,-Pn,)uc,_unh0ucGGu,huuH,/uP,0h-,=,),n0_,c00,c0HcLu0G,uu=Hu=,Pu=hPGn,-hc,_Ph,0uL,Gu=LuuL_/uPL=u-,tuP,t)_,nc0,ccG,LGu,huunHuu_Pu/_-uth)uc,_ch,_hL,G0,,u0H,u0nc=uH_tu-cnu_,cu_hcGG,hnu,,P/,Hu=,Pu-u-u=-)ucL_uh,0uc,0),,GtH,utP,=G-,/u-nnu--cu)-hu0nLuu,nh/,,n=,P0t,-0n,-0Gc_un-0uh/Gu,,uu,huGP,/=-,tP),nu_,cuhuhu_HLuuL,u/,Huu,H)t,P/n,-/c,),h,)uhnGuhHuuLH/uHh=u-,tc),t=_,c00,h0G,h0Pc,uGHHuuGPut,-uth-Gc,-uh,0PL,Gu,,uu/u/u,L=u-Ltu),nu-,n)0,nGG,cGu,L,/,Lu/nPu/L-u=L)unn_uh,PhL,_u,,u0H,/0P,/0cctuPLnu-0cu0,hu0hhGu,h0/,HP=,Put,-u0L)utc_uhL0uL,Guh,G)H,G_P,u_-,=c),nuP=cu)hhuGhLuuh,u/,H0=,,Gt,HGn,P0c,_u=P0uc,Guh,uuLL/uP,G=-,=/),t/_,tu0,hu-PLu0P,uGPHuuHPut,-0n,-tc,)th,_=L,GunPuuL)/u,)=uH-tu),/=_,nc0,ccG,hnu,,u_PHuu0Pu/0-u=_)uc,_0h,_LL,0L,,GhH,/uhP=uHutuPunu-Gcu0,t=G,hHu,LH/,,,=,PuGP-ut=)un=_uc/0uL,G0,,G-H,u-P,/P-,tu,Pnu)ncu_nhu0tLuu,c=/,,_=,H_t,P)n,)u/P_uch0uhhGuLcuuH,/0P,/G-,=G),t0_,cuPPhu0,LuG,,uuLHu=,L=t,-/n,)/c,)uh,0utPGuLPuu,P/uHH=u-,t0),nt_,ct0,h=G,Lu)P,uu)Hu/)Pu=--un,H=c,_ch,0cL,Gn,,uucP/uH0=uP0tu-_nu_,c00,hLG,LLu,,h/,Hu0PPu=u-utu)unG_uh,-=L,GH,,uHH,/,P,=uLPtu)=nu_=cu0/huG,n=u,,-/,H-=,PPt,-u0t)uct_uhh0uL,Gu,huuH,/uP/=u-,tu)Ln)_,cu0,uHHL/tPt,Gu0Hu=,PuG/c-_nL_Gth0G=,L/cH-,LuLH,/uP,_HnH)0c___h,GG,cu-GLLtu,,u/,c_-tt0)hc-_Pc)/cLGG-,-uhHG,LunH,/uP,_PnG_-c/_uhH00Ln/_,GuhPt,G/LHu=,Pu_u-GnL)uc,_uuG_0L,Gu,,G0,L/uP,=u-Ltu),nu-,n00,huG,Luu,,0/,,00-Puth-unc)uc,_uh,HHL,Gu,,u0H,/0P,=u-=tu)Lnu_,cu0,huG=h-u,,G/,H,=,PGt,-un,))_0_uh,0uhuGu,LuuL,u)P,=G-,tu),n)_,cu0=huGhLuuL,u/,Hu==H-t,-0n,-Gc,_Gh,0uL,G)u0uuH,/uHL=u-LtuP,=t_,c00,hGG,L-u,huunHu=hPuth-un=)ut,)Hh,0_L,GG,,u-H,GuHn=u-ctu)cnu_/cu0,ccG,L_u,,G/,Hu=,Pu/_-unh)uc,_uh,0uL,_-,,uuH,/GP,=u-,tu),nu_,cu0/huG,LuuL,P/,Hu=,cu_Ln00th=0n_Gh=0uL,Gu/GHutL-Lth-_-Ltc),nu_,/H,tG)-c/,HG=n-n=0)tn=tL-_n,)uc,HLGcPGLLGL,,uuH,)_nc-0ct_-cPuHhtGL0hhuG,Luu,,u/,Pu0HPG=)-un,)u/nLLGcLuu)HGuG)/=h-)nt-0H=tu),nu_,GG0,huG,Luu,,u/,Lu/nPut,-un,)ucL_uh,)_L,GG,,uuH,/uP,=PcGtu)Lnu_=cu0LhuGLLuun/h/,Hu=,PPt,-Gn,)utt_uh,0uLLGu,,uu,huGP,=G-,t0),nu_,cu)chuGhLuu,,u/,Huu,hGt,-0n,)0c,__h,0ucLGu,huuHh/uP,=u-,)G),nG_,cu0,h_G,Lu0-,u/LHu=,Put,-unnchc,_uh,)_L,GG,,uuLh/uP==u-ttu),nu_,0c0,hHG,Luu,,u/,HPPHPut=-ut,)ucL_uh/0uL,_u,,uPH,/uP,=G-,tu,Gnu_=cu0LhuG,Luu=cc/,HP=,H,t,-Gn,)uc,_)000uL,GuhuuuHL/uP,u0-,tP),n-_,cu0,nu0hLuu=,u/=Hu=nPu=h,tn,),c,_-h,0uL,Gut/uuH=/uHu=u-htu)=t-_,cP0,n_G,LGu,,u/,H)P0Put,-u=c)ucL_uh,LcL,GP,,uGH,/uP,uuL/tu)=nu_=cu0=huG,hcu,,P/,HG=,Put,-u0h)uc=_uhh0uL,Guh,G)H,/HP,=--,tH),nPHucu0=hu_cLuuL,u//Hu=ntht,-un,P_c,_Gh,)uhnGu,=uuHt/uP/=u-,=c),nP_,c00,huG,LP0n,u/LHu/-PutL-unh)ucnhhh,0uL,Gt,,uGH,/u,t=u-,tu)Lnu_,cu0,huG,Luu,,u/,H-=,Put,-Gnt)uc,_uG,,_/LHn/)uGHt/uP,=un,)0cG0=hncG)-huG,LuP_tuPtt=-_c,_-Hu_)h/GLL)utL0t0_u//PL=P-)tH-HH,)_cn0GhnG-),hG0PLuu,,uP,=0-Hn0_tHu0=hG0GLnut,)t0_u,Lu,H,/uP,-)nH)_cn_0hGG=,/c-G,Luu,L0uLHu=,PutL-un,)uc,h)h,0GL,Gu,,u0H,/u=_=u-Ltu),nu_,cu0,GcG,LGu,,G/,Hu=,Pu/0-un,)uch_uhL0uhh0G,,u0H,/0P,=u-,=0,-nu_ccu0chuG,Luu,,P/,H)=,Put,-un,)Pnt_uhn0uh_Gu,LuuH,/uPn-h-,tu),nc_,cG0,hu_cLuun,u/LHu=,Put=hLn,))c,)0h,0GL,GG,,u)/0/uP,=uPhtu)Lnu)huh0,h)G,L)u,,u/,,0/LPutt-unt)uc,_uh,)0L,GP,,uGH,/uP,=uh0tu)tnu_hcu0hhuG,n=u,,)/,H)=,P-t,-uuP)ucc_uhc0uLnGu,,)PH,/0P,=0-,tG),nu-tcu0,huGLLuu,,u/LHu=,Pu/0-un,)ucL_nh,0uL,-G=hH_=H-ntt-)ct0_cG_hLtcG0LhuG,LuPu,0/,Hu=,Put,-un,)ucL_Gh,0uL,PL,LuHH,/uP,_PnG)_cG00h)G-0LhHG,Luu,n-PPtG)hnn_tc)nL)/c,_uh,H/u,,-/PPcn)-G=G)/nt))L-0/LnG-0hhuG,Luu,,u/,PuhHPGtt-un,)u0,L_uL,nu)GG,/uuH,/ut,)Gnh_-cP_)H-cG_uhuG,LuHn=/Pc=)-hnL)PcHnL)Pc,_uh,Hu/L,0=tP==n/GH_=u-,tu,/0-hn/PLtun,)t=PL=t-tHG/GPut,-u=,h-0PLGuh,n/tH)n-uG,G/uP,=uH,_)cG__h,Gn,LGL--LGG),u/,Hu0nnL)cnu_)hG_GH/Gh,)/t,0,Lu,H,/uP,uunH)0cG0-hP0)P-hG0nLuu,,u-H=u-tn=)_L/_hhLGtL=Gn,GunHL/HP=nn--=u-)-Lt-),nu_,tu,/G-,GntuL,G/,Hu=,t,tL-Pn,)uc,-uG=,L/t,Hn-uGH//uP,=uH,_Pch0Gh-G-P-hGGnLuu,,uG,tG-nLttLPun,)uc,HGuhL_uHHn/tH)tt)utH-_nG))cG0/hPcG0LhuG,Lu_),GuGHu=,Pu/,nP_Gc_0GL0G),-t-L0,,uuH,/u=u=u-,tu),nu_,cu),c)G,Luu,,u/,HG=,,u=n-un,)uc,_uhh0uc=_,,,uuH,/)P,=G-,t_),nu-,cu0,huG,LuuL,u/,hL=,Put,-Gn,)uc,_PGt0uL,GuLPuuHL/uPL=u-n)h),nu_,c=0,hGG,LuPh,u/LHu=,Put,-u=,-)c,_Gh,0GL,GG,,0u,n/uPL=u-Ltu)nnu-=t,0,hGG,Lnu,,G/,H_=,Pu/,-un,)uc,_uhL0uL,)L,,uuH,/GP,=u-,tP,_nu_,cu)uhuGLLuu,,u/n=h=,Put,P,n,)Gc,_u0_0uL,Gu,,uuH,/uP,GL-,tG),nG_,cu0,cu0cLuu,,u/tHu=LPut,ncn,)uc,_Gh,0uL,GunGuuHL/uPL=u-,tu-,t__,cu0,hPG,LGu,,uu=Hu=,Put,-un,)unhLPh,0uL,GH,,uuH,u0t/=u-,tu-unu_,cu_hu_G,LGu,,,/,Hu=,H0=L-unh)unG_uh,0uL,,),,u_H,/uP,=0-,tuPhnu_,cu0,huG,Luu,h0/,Hu=,PGt,-un,)u/=_uhh0uLhGu,Luu,h-_P,=0-,th),nu_,n0_LhuGcLuG_,u/,Hu=,t,t,-)n,)Gc,_uh,)uhnGu,nuuHn/uH)=u-=uc),n)_,tL0,hGG,Luu,,)H0Hu=,PuuG-unL)uc,L0h,0-L,GG,,uuH,GuHn=u-ntu)tnu))cu),=GG,L)u,,)/,Ht=,Puu=-unn)uch_uhh0uL,)P,,u_H,/0P,=0-,=0hcnu_ncu_PhuG,LuGhLG/,H-=,Pct,-un,)uGL_uh=0uLLGu,,uuL,u)P,=P-,tP),nP_,cuH0huGtLuuh,u/hHu/hn_t,-Pn,)/c,_uh,_0hLGu,/uu,_/uP,=u-,_0),n,_,cG0,huG,cuGn,uuuHu/uPu=,-un,)cc,_Hh,00L,G0,,G0tc/uHu=uPLtu),nu)hnG0,hLG,h0u,,u/,Hu-GPu=G-unL)uch_uch,_L,Gh,,G_H,/uP,/0PLtu-_nu)_cu0,huG,/Gu,,n/,HG=,Put,Hutn)un)_uc)0uLLGuh,G)H,/nP,=n-,t0),nuP=cu__huGhLuuh,uuht_=,Pnt,P)n,)uc,)0cL0uh-GuL_uuH,/uP,)0-,t=),nG_,cu0,nu0nLuGP,uuPHu=LPu/,P)n,)=c,_=h,0)L,GuL_uu,-/uPh=u-htu-hGh_,c=0,c-G,Luu,L0uLHu/HPu=_-un,)uc,-0h,_uL,Gu,,uuH,/uc0=uPHtu)hnu_hcu_hnLG,huu,L)/,Hu=,H0=L-utL)un__uh,0uL,_0,,G0H,/GP,=u-,tuL0nu)Lcu0hhuGhLuGh=_/,,0=,HPt,-un,-0nL_ucc0uh_Gu,,uuH,-GP,/)-,tu),nu_,tu_nhu0nLuGn,u/LHuu,H)t,P)n,-)c,_0h,0uh_GuLcuuHh/uPh=uPh__),t)_,n)0,huG,h0GL,uutHu/_Put,-un,hGc,)Ph,0uL,Gu,,0u,n/uH==uP=tu)Lnu-,n)0,cPG,hPu,,)/,HuG=Pu=t-unh)uch_uch,_L,0P,,GHH,/uP,/0PLtu-/nu)_cu0,huG,/0u,L,/,Hu=,Put,Hutn)utu_unu0ucuGuh,G)H,u,P,/,-,t0),nuP=cu_/huGhLuuh,uuht_=,H,t,PLn,)uc,)0cL0ucGGuL_uuH,/uP,)0-,=h),nu_,cu0,nu0nLu00,uG0HuuuPu/,P)n,-hc,)hh,0)L,Guc=uuLG/uPh=u-htu-h0__,nh0,chG,Luu,L0uLHuu_Pu=_-un,)uc,L0h,_nL,Gu,,uuH,GuHn=uH)tuP)nu_tcu0,=hG,hcu,,0/,H0=,Puth-u=0)ut0_un_0uL,)=,,GLH,uLP,/h-,tu,Pnu-ucu)uhu_GLuu,c=/,,H=,HHt,P,n,)uch_uc=0uh=GuL/uuH,0=P,/--,=-),tP_,cuPPhu0nLuGn,uutHu=,L=t,P_n,-_c,))h,0uLhGuLhuu,h/uHc=u-,u=),tG_,nG0,c0G,Lu)P,uu,Hu/,Pu=L-un,H=c,_/h,0/L,0u,,uuHh/uHP=uPPtu-Hnu_,==0,htG,Ltu,,=/,Hu0PPu=)-ut))un-_uh,-=L,Gc,,ucH,/nP,=u-htu-0nu)0cu__huG,n=u,,L/,HL=,Pht,-uuP)unu_ucu0uhGGu,,_=H,/HP,=H-,t,),nu_hcu0=huG=Luu/,u/,h==,P-t,--n,)Pc,_u=P0uLnGu,nuuHt/uP,G=-,t_),n__,c)0,hu-PLuuh,u/hHu=cPut,c-n,)0c,_0h,0uL,GG,,uuH,/HP,=u-,tG)nnu_,cu,/uG,-/-uL,h/,Hu=,hH_tn)Gch-0hhPGG,_/tGGLGuuH,/uc/)/nh_ccc_uLLG_,thG0-Luu,,u_c=--ht0_tc=_n,_GLLtutL0/LGGL)uuH,/uc=)Lct)Hc,0/hh0)HcuLL0/-uL,G/,Hu=,c,tL-Gn,)uc,,Lch0uL,GuLhGGH,/uP,=G-,tu),=u)hcu0,huG,Luuh,uuhht=,P0t,-_n,)uc,_u//0uL,Gu,huuHh/uP,=P-,tG),nu_,cu0,hP0tLuuL,uuuHu=LPut,-unnchc,_uh,0,L,GG,,0u,n/uPL=u-,tu)nnu_,cP0,h0G,LGu,,u/,HP/tPuth-utL)ucL_uh,0uLn,h,,uuH,uGP,=G-,/ucHnu_hcu0LhuGtLu0,L)/,H0=,P0t,-Pn,Pu0H_uhc0uLLGu,tuuL,u)P,=_-,t_),nH_,cu)_huGcLuuL,u/,Hu=,Hct,-0n,)uc,_uh,0uctGu,,uuHL/uP,=u-,tu),nu_,cu0,h-G,Luu,,GuPHu=,Pu_/c-_nh_0HL=GP,-/c,)/GP/=PP_PL=--,tu),_uLLGLLhG_GLL-u,,u/,cL)nnn_tc)nL)Hc,_uh,P)uG,_=LP0=)--PL=H-,tu),u_hHG=LPu-Hcu)G/,u/,Hu/hHGt,-un,)Gc,_uh,0Pu=Gu,,uu,L/uPL=u-,tu)n_h_,cu0,cGG,LGu,L0uLHu=,Puth-un,)unh)Gh,0GL,GG,,uuH,/unh=u-htu),nu_,cu),c)G,L0u,,0/,H_=,Pu/L-unL)uch_uh,0uL,,G,,uuH,/uP,=0-,tuP-nu_,cu0,huG,Luun/h/,Hu=,P=t,-Gn,)u0h_uht0uLnGu,,uuL,_GP,=--,t-),n)_,cuP=huGtLuuh,u/LHu==P/t,-un,)cc,_Gh,00L,G)u0uuH,/uH_=u-Ltu)n_h_,cu0,cPG,LGu,,uHuHu=,Put,-un,)ut,))h,0uL,Gu,,u_H,GuhL=u-,tu),nu_tcu0hc,G,L0u,,u/,Hu=,Pu_H-un,)uch_uhL0uL,_-,,uuH,/GP,=u-,tG),nu_,cu0,huG,LGu,,u/,HuutPut,-unL)uc,_uh,0uL,Gu,,uuH,");local c=1;local function a(k,l)if l then return c end;c=c+k;end;local c,z,_=l(0,l,a,t,d.VKLgnGWb);local function o()local k,l=d.VKLgnGWb(t,a(0,1),a(0,1)+1);a(2);return k+l*0x100;end;local function v()local l,i=z(),z();local k=1;local g=c(i,1,20)*2^32+l;local l=c(i,21,31);local i=(-1)^c(i,32);if l==0 then if g==0 then return i*0 end;l=1;k=0;elseif l==2047 then return g==0 and i*(1/0)or i*(0/0)end;return e(i,l-1023)*(k+g/2^52);end;local function e(k)if not k then k=z();end;if k==0 then return""end;local l=d.DZZkxjrX(t,a(0,1),a(0,1)+k-1);a(k);return l;end;local function h(...)return{...},d.uZsZXuCc("#",...);end;local function a()local k={};for g=1,z()do local i=_();local l;if i==0 then l=_()~=#{}elseif i==2 then l=v()elseif i==1 then l=e()end;k[g]=l;end;local l={};for a=1,z()do local d=_();if c(d,1,1)==0 then local p,_=c(d,2,3),c(d,4,6);local d={};d[u]=o();d[i]=o();if p==0 then d[g]=o();d[q]=o()elseif p==1 then d[g]=z()elseif p==w[2]then d[g]=z()-0x10000 elseif p==w[3]then d[g]=z()-0x10000;d[q]=o()end;if c(_,1,1)==1 then d[i]=k[d[i]]end;if c(_,2,2)==1 then d[g]=k[d[g]]end;if c(_,3,3)==1 then d[q]=k[d[q]]end;l[a]=d;end;end;local k={};for l=1,z()do k[l-1]=a();end;local i=_();return{l,k,i,{}};end;local function v(b,_,z)_=_ or{};z=z or k;local function k(...)local w,t,x,e,a,c,j,n,r,o,k;local y=0;while-1<y do if y<=2 then if y<=0 then w=l(6,62,1,27,b);t=l(6,21,2,25,b);elseif y==1 then x=l(6,22,3,70,b);e=h;else a=-41;c=-1;end;elseif y<5 then if y==3 then j={};n={...};else r=d.uZsZXuCc("#",...)-1;o={};end;elseif y==5 then k=l(7);else y=-2;end;y=y+1;end;for l=0,r do if l>=x then j[l-x]=n[l+1]else k[l]=n[l+1]end;end;local l=r-x+1;local l,h;while true do if a<-40 then a=a+42 end;l=w[a];h=l[u];if h<1 then repeat if k[l[i]]<l[q]then a=a+1 else a=l[g]end;until true else if h>=4 then if h<6 then repeat do k[l[i]]=z[l[g]]end;a=a+1;l=w[a];do k[l[i]]=k[l[g]][l[q]]end;until true else if h<9 then if h>=7 then if h<8 then for q=21,82 do k[l[i]]=k[l[g]];break;end else k[l[i]]={}end else do k[l[i]]=k[l[g]]end;a=a+1;l=w[a];do if k[l[i]]then a=a+1 else a=l[g]end end end else if h<69 then if h>=39 then if h>=54 then if h<57 then if h>=55 then if h<56 then for a=6,57 do k[l[i]]=k[l[g]]%l[q];break;end else if k[l[i]]<k[l[q]]then a=a+1 else a=l[g]end end else local l=l[i];k[l]=k[l](k[l+1])end else if h<62 then if h<59 then if h<58 then k[l[i]]=l[g]~=0 else if k[l[i]]==l[q]then a=a+1 else a=l[g]end end else if h<60 then repeat if k[l[i]]then a=a+1 else a=l[g]end;until true else if h>=61 then k(l[i],l[g])else do k[l[i]]=k[l[g]]end;a=a+1;l=w[a];do local a,d,p,u;for k=0,3 do if k<2 then if k>=1 then d=i else a=l end else if k>=3 then u=q else p=g end end;end;k[a[d]]=k[a[p]][a[u]]end;a=a+1;l=w[a];do k[l[i]][l[g]]=k[l[q]]end end end end else if h>=66 then if h<67 then for g=16,44 do k[l[i]]={};break;end else if h>=68 then local d,p,u,c;for k=0,3 do if k>=2 then if k<3 then u=g else c=q end else if k>=1 then p=i else d=l end end;end;if k[d[p]]==k[d[c]]then a=a+1 else a=d[u]end else if l[i]<=k[l[q]]then a=a+1 else a=l[g]end end end else if h<63 then for a=28,59 do local a=l[q];local q=k[a];for l=a-1,l[g],-1 do q=k[l]..q end;k[l[i]]=q;break;end else if h>=65 then local i=l[i];local g=k[l[g]];k[i+1]=g;k[i]=g[l[q]]else do local q,a,d;for k=0,2 do if k<1 then q=l else if k<2 then a=i else d=g end end;end;k[q[a]]=k[q[d]]end;a=a+1;l=w[a];do local q,a,d;for k=0,2 do if k>=1 then if k>=2 then d=g else a=i end else q=l end;end;k[q[a]]=q[d]~=0 end;a=a+1;l=w[a];do k[l[i]][l[g]]=k[l[q]]end end end end end end else if h<46 then if h<42 then if h<40 then repeat k[l[i]]={};until true else if h>=41 then for q=0,3 do if q>=2 then if q>=3 then local l=l[i];k[l]=k[l](k[l+1])else local q,a,d;for k=0,2 do if k<1 then q=l else if k<2 then a=i else d=g end end;end;k[q[a]]=k[q[d]]end else if q<1 then local q,a,d;for k=0,2 do if k>=1 then if k<2 then a=i else d=g end else q=l end;end;k(q[a],q[d])else k[l[i]]=z[l[g]]end end;if q<3 then a=a+1;l=w[a];end;end else if k[l[i]]==l[q]then a=a+1 else a=l[g]end end end else if h>=44 then if h>=45 then for d=31,87 do for d=0,1 do if d>=1 then k[l[i]]=k[l[g]][l[q]]else k[l[i]]=k[l[g]][l[q]]end;if d<1 then a=a+1;l=w[a];end;end;break;end else repeat do k[l[i]]=_[l[g]]end;a=a+1;l=w[a];do k[l[i]]=_[l[g]]end;until true end else if h>=43 then repeat local i=l[i];local q=d.BkcdFqgQ(k[i]);local u=d.BkcdFqgQ(k[i+1]);local p=d.BkcdFqgQ(k[i+2]);if q==nil then d.YsXddifT("'for' initial value must be a number")end;if u==nil then d.YsXddifT("'for' limit must be a number")end;if p==nil then d.YsXddifT("'for' step must be a number")end;q=(q-p)+p;k[i]=q;k[i+1]=u;k[i+2]=p;if(p>0 and q<=u)or(p<=0 and q>=u)then k[i+3]=q else a=l[g]end;until true else if k[l[i]]~=l[q]then a=a+1 else a=l[g]end end end end else if h<49 then if h>=47 then if h<48 then for a=40,58 do local i=l[i];local g=k[l[g]];k[i+1]=g;k[i]=g[l[q]];break;end else do local q,a,d;for k=0,2 do if k>=1 then if k<2 then a=i else d=g end else q=l end;end;k[q[a]]=k[q[d]]end;a=a+1;l=w[a];do local q,a,d;for k=0,2 do if k<1 then q=l else if k>=2 then d=g else a=i end end;end;k[q[a]]=k[q[d]]end end else local l=l[i];k[l]=k[l](p(k,l+1,c))end else if h>=51 then if h<53 then for d=26,60 do do k[l[i]]=k[l[g]]end;a=a+1;l=w[a];do k(l[i],l[g])end;a=a+1;l=w[a];do k[l[i]][l[g]]=k[l[q]]end;break;end else local i=l[i];local d=k[i+2];local q=k[i]+d;k[i]=q;if d>0 then if q<=k[i+1]then a=l[g];k[i+3]=q end elseif q>=k[i+1]then a=l[g];k[i+3]=q end end else if h<50 then k[l[i]]=#k[l[g]]else k[l[i]]=-k[l[g]]end end end end end else if h>=25 then if h>=32 then if h<35 then if h>=33 then if h>=34 then for q=24,87 do k[l[i]]=k[l[g]];break;end else local l=l[i];local i,g=e(k[l](k[l+1]));c=g+l-1;for g=l,c do k[g]=i[g-l+1]end end else local q,d,p;for k=0,2 do if k<1 then q=l else if k>=2 then p=g else d=i end end;end;k[q[d]]=q[p]~=0;a=a+1 end else if h<37 then if h<36 then for q=16,88 do k[l[i]]=k[l[g]];break;end else local d=l[i];local i=d+2;local d={k[d](k[d+1],k[i])};for l=1,l[q]do k[i+l]=d[l]end;local q=d[1];if q~=nil then k[i]=q;a=l[g]else a=a+1 end end else if h<38 then do return end else if not k[l[i]]then a=a+1 else a=l[g]end end end end else if h>=28 then if h<30 then if h<29 then for q=4,43 do do local i=l[i];k[i](p(k,i+1,l[g]))end;a=a+1;l=w[a];do do return end end;break;end else for g=4,65 do local l=l[i];local i=k[l];if d.PNnPTabq(i)~="function"then local g=d.QGgC_yqe(i);local q=d.PNnPTabq(g)=="table"and g.__iter;if q then k[l],k[l+1],k[l+2]=q(i)elseif d.PNnPTabq(i)=="table"and not(d.PNnPTabq(g)=="table"and g.__call)then k[l],k[l+1],k[l+2]=d.knAdJzlR,i,nil end end;break;end end else if h<31 then if l[i]<k[l[q]]then a=a+1 else a=l[g]end else k[l[i]]()end end else if h<26 then do k[l[i]]=k[l[g]]end;a=a+1;l=w[a];do local q,d,a;for k=0,2 do if k<1 then q=l else if k>=2 then a=g else d=i end end;end;local l=q[d];k[l]=k[l](p(k,l+1,q[a]))end else if h<27 then local i=l[i];local g={k[i](k[i+1])};for l=i,l[q]do k[l]=g[l-i+1]end else repeat _[l[g]]=k[l[i]];until true end end end end else if h<18 then if h>=12 then if h<15 then if h<14 then k[l[i]]=k[l[g]]/l[q]else for d=32,42 do if k[l[i]]<=l[q]then a=a+1 else a=l[g]end;break;end end else if h<16 then local d=l[i];local i=d+2;local d={k[d](k[d+1],k[i])};for l=1,l[q]do k[i+l]=d[l]end;local q=d[1];if q~=nil then k[i]=q;a=l[g]else a=a+1 end else if h>=17 then k[l[i]]=z[l[g]]else local l=l[i];k[l](p(k,l+1,c))end end end else if h<11 then for q=0,1 do if q>=1 then local i=l[i];k[i]=k[i](p(k,i+1,l[g]))else k[l[i]]=k[l[g]]end;if q<1 then a=a+1;l=w[a];end;end else local l=l[i];k[l]=k[l](k[l+1])end end else if h<19 then for d=0,1 do if d<1 then local i=l[i];local g=k[l[g]];k[i+1]=g;k[i]=g[l[q]]else k(l[i],l[g])end;if d<1 then a=a+1;l=w[a];end;end else if h>=22 then if h<23 then repeat for l=l[i],l[g]do k[l]=nil end;until true else if h<24 then for d=0,1 do if d>=1 then local a,d,p,u;for k=0,3 do if k<2 then if k<1 then a=l else d=i end else if k>=3 then u=q else p=g end end;end;k[a[d]]=k[a[p]][a[u]]else local a,d,p,u;for k=0,3 do if k<2 then if k<1 then a=l else d=i end else if k<3 then p=g else u=q end end;end;k[a[d]]=k[a[p]][a[u]]end;if d<1 then a=a+1;l=w[a];end;end else repeat k[l[i]]=v(t[l[g]],nil,z);until true end end else if h<20 then local a,d,p,u;for k=0,3 do if k<2 then if k<1 then a=l else d=i end else if k>=3 then u=q else p=g end end;end;k[a[d]][a[p]]=k[a[u]]else if h<21 then k[l[i]]=k[l[g]][l[q]]else if k[l[i]]then a=a+1 else a=l[g]end end end end end end end end else if h>=98 then if h<113 then if h>=105 then if h>=108 then if h<112 then if h<110 then do k[l[i]]=z[l[g]]end;a=a+1;l=w[a];do k[l[i]]=k[l[g]][l[q]]end else if h<111 then k[l[i]]=k[l[g]]-k[l[q]]else do k[l[i]]=k[l[g]][l[q]]end;a=a+1;l=w[a];do k[l[i]]=k[l[g]][l[q]]end end end else local l=l[i];do return k[l],k[l+1]end end else if h<106 then local l=l[i];k[l]=k[l]()else if h<107 then k[l[i]]=k[l[g]]+k[l[q]]else local g,q;for k=0,1 do if k>=1 then q=i else g=l end;end;local l=g[q];k[l]=k[l]()end end end else if h<101 then if h<99 then do k[l[i]]=_[l[g]]end;a=a+1;l=w[a];do k[l[i]]=k[l[g]][l[q]]end else if h>=100 then local q,d,a;for k=0,2 do if k>=1 then if k>=2 then a=g else d=i end else q=l end;end;local l=q[d];local i,g=e(k[l](p(k,l+1,q[a])));c=g+l-1;for g=l,c do k[g]=i[g-l+1]end else do local q,a,d;for k=0,2 do if k<1 then q=l else if k>=2 then d=g else a=i end end;end;k(q[a],q[d])end;a=a+1;l=w[a];do k[l[i]]=z[l[g]]end end end else if h<104 then if h<102 then do return k[l[i]]end else if h<103 then repeat z[l[g]]=k[l[i]];until true else repeat local g={};for q=1,#o do local q=o[q];for a=0,#q do local q=q[a];local d=q[1];local a=q[2];if d==k and a>=l[i]then g[a]=d[a];q[1]=g end end end;until true end end else repeat do k(l[i],l[g])end;a=a+1;l=w[a];do local i=l[i];k[i]=k[i](p(k,i+1,l[g]))end;a=a+1;l=w[a];do local a,d,p,u;for k=0,3 do if k<2 then if k<1 then a=l else d=i end else if k<3 then p=g else u=q end end;end;k[a[d]][a[p]]=k[a[u]]end;until true end end end else if h>=120 then if h<124 then if h<122 then repeat do k[l[i]]=_[l[g]]end;a=a+1;l=w[a];do k[l[i]]=k[l[g]][l[q]]end;until true else if h>=123 then repeat k[l[i]]=_[l[g]];until true else local k,i;for q=0,1 do if q<1 then k=l else i=g end;end;a=k[i]end end else if h>=126 then if h>=127 then if k[l[i]]~=k[l[q]]then a=a+1 else a=l[g]end else do k[l[i]]=_[l[g]]end;a=a+1;l=w[a];do k(l[i],l[g])end end else if h>=125 then k(l[i],l[g])else local a,u,d,p;for k=0,3 do if k>=2 then if k>=3 then p=q else d=g end else if k<1 then a=l else u=i end end;end;local l=a[u];local i=k[l];local g=(a[p]-1)*50;for q=l+1,a[d]do i[g+q-l]=k[q]end end end end else if h>=116 then if h<117 then local c=t[l[g]];if(l[q]or 0)>0 then local p={};local d=d.msdbqdwe({},{__index=function(l,k)local k=p[k];return k[1][k[2]]end,__newindex=function(i,l,k)local l=p[l];l[1][l[2]]=k end});for l=1,l[q]do a=a+1;local i=w[a];if i[u]==34 then p[l-1]={k,i[g]}else p[l-1]={_,i[g]}end end;o[#o+1]=p;k[l[i]]=v(c,d,z)else k[l[i]]=v(c,nil,z)end else if h<118 then local q,d,p;for k=0,2 do if k<1 then q=l else if k>=2 then p=g else d=i end end;end;if not k[q[d]]then a=a+1 else a=q[p]end else if h<119 then repeat if k[l[i]]then a=a+1 else a=l[g]end;until true else k(l[i],l[g])end end end else if h<114 then local i=l[i];local g={k[i](p(k,i+1,c))};for l=i,l[q]do k[l]=g[l-i+1]end else if h<115 then for d=39,67 do do k[l[i]]=k[l[g]]end;a=a+1;l=w[a];do local i=l[i];local g=k[l[g]];k[i+1]=g;k[i]=g[l[q]]end;a=a+1;l=w[a];do local l=l[i];k[l](k[l+1])end;break;end else do local q,a,d;for k=0,2 do if k<1 then q=l else if k>=2 then d=g else a=i end end;end;k[q[a]]=k[q[d]]end;a=a+1;l=w[a];do local i=l[i];k[i]=k[i](p(k,i+1,l[g]))end end end end end end else if h>=83 then if h>=90 then if h>=94 then if h>=96 then if h>=97 then for d=38,87 do for d=0,1 do if d<1 then k[l[i]]=_[l[g]]else k[l[i]]=k[l[g]][l[q]]end;if d<1 then a=a+1;l=w[a];end;end;break;end else local l=l[i];do return p(k,l,c)end end else if h>=95 then for q=23,55 do local i=l[i];k[i](p(k,i+1,l[g]));break;end else repeat local l=l[i];k[l]=k[l]();until true end end else if h>=92 then if h<93 then local l=l[i];local i,g=e(k[l]());c=g+l-1;for g=l,c do k[g]=i[g-l+1]end else repeat do k(l[i],l[g])end;a=a+1;l=w[a];do k[l[i]]=z[l[g]]end;a=a+1;l=w[a];do k[l[i]]=k[l[g]]end;a=a+1;l=w[a];do local g,q;for k=0,1 do if k>=1 then q=i else g=l end;end;local l=g[q];k[l]=k[l](k[l+1])end;until true end else do k(l[i],l[g])end;a=a+1;l=w[a];do k[l[i]]=z[l[g]]end;a=a+1;l=w[a];do k[l[i]]=k[l[g]]end;a=a+1;l=w[a];do local l=l[i];k[l]=k[l](k[l+1])end end end else if h<86 then if h<84 then local i=l[i];local g=k[l[g]];k[i+1]=g;k[i]=g[l[q]]else if h>=85 then repeat local a,d,p,u;for k=0,3 do if k>=2 then if k<3 then p=g else u=q end else if k>=1 then d=i else a=l end end;end;k[a[d]][a[p]]=a[u];until true else for q=0,1 do if q>=1 then do return end else local i=l[i];k[i](p(k,i+1,l[g]))end;if q<1 then a=a+1;l=w[a];end;end end end else if h<88 then if h>=87 then local i=l[i];k[i]=k[i](p(k,i+1,l[g]))else for g=38,49 do local i=l[i];local g={k[i]()};for l=i,l[q]do k[l]=g[l-i+1]end;break;end end else if h>=89 then repeat local q,d,p;for k=0,2 do if k>=1 then if k>=2 then p=g else d=i end else q=l end;end;if not k[q[d]]then a=a+1 else a=q[p]end;until true else repeat local q,a,d;for k=0,2 do if k>=1 then if k>=2 then d=g else a=i end else q=l end;end;k[q[a]]=not k[q[d]];until true end end end end else if h>=76 then if h>=79 then if h<81 then if h>=80 then do local i=l[i];k[i](p(k,i+1,l[g]))end;a=a+1;l=w[a];do do return end end else local l=l[i];k[l]=k[l](p(k,l+1,c))end else if h>=82 then for d=4,89 do for d=0,4 do if d>=3 then if d>=4 then k[l[i]][l[g]]=k[l[q]]else local i=l[i];k[i]=k[i](p(k,i+1,l[g]))end else if d>=1 then if d<2 then k(l[i],l[g])else k(l[i],l[g])end else local q,a,d;for k=0,2 do if k<1 then q=l else if k<2 then a=i else d=g end end;end;k(q[a],q[d])end end;if d<4 then a=a+1;l=w[a];end;end;break;end else do local q,a,d;for k=0,2 do if k>=1 then if k<2 then a=i else d=g end else q=l end;end;k[q[a]]=z[q[d]]end;a=a+1;l=w[a];do k[l[i]]=k[l[g]][l[q]]end end end else if h<77 then for d=14,77 do local d,p,u,c;for k=0,3 do if k>=2 then if k>=3 then c=q else u=g end else if k>=1 then p=i else d=l end end;end;if k[d[p]]==d[c]then a=a+1 else a=d[u]end;break;end else if h<78 then for g=30,56 do local g={};for q=1,#o do local q=o[q];for a=0,#q do local q=q[a];local d=q[1];local a=q[2];if d==k and a>=l[i]then g[a]=d[a];q[1]=g end end end;break;end else k[l[i]]=l[g]*k[l[q]]end end end else if h<72 then if h>=70 then if h<71 then local g,q;for k=0,1 do if k<1 then g=l else q=i end;end;local l=g[q];k[l](k[l+1])else k[l[i]]=k[l[g]]+l[q]end else repeat local a,d,p,u;for k=0,3 do if k>=2 then if k>=3 then u=q else p=g end else if k>=1 then d=i else a=l end end;end;k[a[d]][a[p]]=a[u];until true end else if h<74 then if h<73 then k[l[i]][l[g]]=l[q]else local g,q;for k=0,1 do if k>=1 then q=i else g=l end;end;local l=g[q];k[l]=k[l](p(k,l+1,c))end else if h<75 then local g,q;for k=0,1 do if k>=1 then q=i else g=l end;end;local l=g[q];k[l]=k[l](k[l+1])else repeat local d=l[i];local i=d+2;local d={k[d](k[d+1],k[i])};for l=1,l[q]do k[i+l]=d[l]end;local q=d[1];if q~=nil then k[i]=q;a=l[g]else a=a+1 end;until true end end end end end end end end end else if h>=2 then if h>=3 then local g={};for q=1,#o do local q=o[q];for a=0,#q do local q=q[a];local d=q[1];local a=q[2];if d==k and a>=l[i]then g[a]=d[a];q[1]=g end end end else do local a=l[q];local q=k[a];for l=a-1,l[g],-1 do q=k[l]..q end;k[l[i]]=q end;a=a+1;l=w[a];do local a=l[q];local q=k[a];for l=a-1,l[g],-1 do q=k[l]..q end;k[l[i]]=q end;a=a+1;l=w[a];do local a=l[q];local q=k[a];for l=a-1,l[g],-1 do q=k[l]..q end;k[l[i]]=q end;a=a+1;l=w[a];do local a=l[q];local q=k[a];for l=a-1,l[g],-1 do q=k[l]..q end;k[l[i]]=q end end else for d=16,78 do do k[l[i]]=z[l[g]]end;a=a+1;l=w[a];do k[l[i]]=k[l[g]][l[q]]end;a=a+1;l=w[a];do k(l[i],l[g])end;break;end end end end;a=a+1;end;end;return k;end;return v(a(),{},k)(...);end;return w({[2]=2,[3]=3},...);end)(function(i,k,l,q,g,a)local a;if i<=3 then if i>=2 then if i>0 then repeat if i>2 then do return k(1),k(4,g,q,l,k),k(5,g,q,l)end;break;end do return 0x1000000,0x10000,0x100 end;until true;else do return 0x1000000,0x10000,0x100 end;end else if-1<=i then repeat if 0~=i then do return function(k,l,i)if i then local k=(k/2^(l-1))%2^((i-1)-(l-1)+1);return k-k%1 else local l=2^(l-1);return(k%(l+l)>=l)and 1 or 0 end end end;break;end do return k(1),k(4,g,q,l,k),k(5,g,q,l)end;until true;else do return function(k,l,i)if i then local k=(k/2^(l-1))%2^((i-1)-(l-1)+1);return k-k%1 else local l=2^(l-1);return(k%(l+l)>=l)and 1 or 0 end end end;end end else if 6<=i then if 7<=i then if 3<=i then repeat if i~=8 then do return setmetatable({},{['__\99\97\108\108']=function(k,i,g,q,l)if l then return k[l]elseif q then return k else k[i]=g end end})end break;end do return l(i,nil,l)end until true;else do return setmetatable({},{['__\99\97\108\108']=function(k,i,g,q,l)if l then return k[l]elseif q then return k else k[i]=g end end})end end else do return g[l]end end else if i~=3 then for a=37,83 do if 5>i then local i=q local g,q,a=g(2)do return function()local k,l,d,p=k(l,i(i,i),i(i,i)+3)i(4)return(p*g)+(d*q)+(l*a)+k end end break;end local i=q do return function()local k=k(l,i(i,i),i(i,i))i(1)return k end end break;end else local i=q do return function()local k=k(l,i(i,i),i(i,i))i(1)return k end end end end end end,...)
+-- // PUNK X OFFICIAL LOADER //
+-- Version: 22.2 (Strict Stealth / BAC-7205 + 82010 Fixed)
+-- Deployment stamp.  Every deployed file prints this tag, so one log
+-- line answers "is the file I uploaded the file that ran?".
+print("[PunkX] release 2026-11-19t loader")
+
+-- ⚠️ CRITICAL: Wait for game to fully load
+-- No pre-build wait.  on_game_loaded already means the game is loaded,
+-- and every task.wait here costs a full scheduler round-trip: on this
+-- build a resumed continuation can take seconds, so the old 8 x 0.25 s
+-- landscape poll turned into 15-35 seconds with no window on screen
+-- (device 2026-11-20: 33 s between `release ... loader` and the Auth
+-- fetch in the portrait game, 15 s in Blox Fruits).  The window adapts
+-- its own geometry, so build it immediately.
+
+-- ==========================================
+-- 🛡️ FIX #1: SILENT CONSOLE
+-- ==========================================
+--local _original_print = print
+--local _original_warn = warn
+--print = function(...) end
+--warn = function(...) end
+
+--if getgenv then
+   -- getgenv()._debug_print = _original_print
+  --  getgenv()._debug_warn = _original_warn
+--end
+
+-- ✅ ADD THESE 2 LINES: Store for console to use
+--_G._original_print = _original_print
+--_G._original_warn = _original_warn
+-- ==========================================
+
+-- ==========================================
+-- 🛡️ FIX #2: CLONEREF SERVICES
+-- ==========================================
+local cloneref = cloneref or function(obj) return obj end
+
+local Players = cloneref(game:GetService("Players"))
+local TweenService = cloneref(game:GetService("TweenService"))
+local UserInputService = cloneref(game:GetService("UserInputService"))
+local CoreGui = cloneref(game:GetService("CoreGui"))
+local LocalPlayer = Players.LocalPlayer
+-- ==========================================
+
+-- [1] CONFIGURATION
+local SECRET_DEV_KEY = "PUNK-X-8B29-4F1A-9C3D-7E11" 
+local KEY_FILE_NAME = "Punk-X-Files/punk-x-key.txt"
+local ENV_FILE_NAME = "Punk-X-Files/punk-x-env.txt"
+
+-- URLs
+-- Worker is primary.  GitHub (raw, then jsDelivr) is a failure-only
+-- fallback: it is only contacted when the Worker answers non-2xx, returns
+-- an empty body, or the request throws (for example the free plan's
+-- 100k/day limit).  Normal launches never touch GitHub.
+local WORKER_BASE  = "https://edge-9f2c.qqedge9f2c.workers.dev"
+local WORKER_TOKEN = "k=9f4c2a7e1b8d0356c4a9e2f7b1d86053"
+local KeyLogic_URL = WORKER_BASE.."/a?"..WORKER_TOKEN.."&t="..tostring(os.time())
+local Main_URL     = WORKER_BASE.."/m?"..WORKER_TOKEN.."&t="..tostring(os.time())
+local New_URL      = WORKER_BASE.."/n?"..WORKER_TOKEN.."&t="..tostring(os.time())
+local Beta_URL     = WORKER_BASE.."/b?"..WORKER_TOKEN.."&t="..tostring(os.time())
+
+local FALLBACK_URLS = {
+    Auth = {
+        "https://raw.githubusercontent.com/Silent-Caliber/System-Files/main/Auth.lua",
+        "https://cdn.jsdelivr.net/gh/Silent-Caliber/System-Files@main/Auth.lua",
+    },
+    Main = {
+        "https://raw.githubusercontent.com/Silent-Caliber/System-Files/main/Main.lua",
+        "https://cdn.jsdelivr.net/gh/Silent-Caliber/System-Files@main/Main.lua",
+    },
+    New = {
+        "https://raw.githubusercontent.com/Silent-Caliber/System-Files/refs/heads/main/New.lua",
+        "https://cdn.jsdelivr.net/gh/Silent-Caliber/System-Files@main/New.lua",
+    },
+    Beta = {
+        "https://raw.githubusercontent.com/GBMofo/System-Files/main/Beta.lua",
+        "https://cdn.jsdelivr.net/gh/GBMofo/System-Files@main/Beta.lua",
+    },
+}
+
+local function cacheBust(url)
+    return url..(url:find("?", 1, true) and "&" or "?").."t="..tostring(os.time())
+end
+
+-- Try each source in order and return the first non-empty body.  `pcall`
+-- covers both a thrown HttpGet and a syntax-agnostic transport failure;
+-- an empty string is treated the same as a failure because loadstring(nil)
+-- and loadstring("") both hide which host failed.
+local function fetchSource(label, primary, fallbacks)
+    local urls = { primary }
+
+    for _, url in ipairs(fallbacks or {}) do
+        table.insert(urls, cacheBust(url))
+    end
+
+    for index, url in ipairs(urls) do
+        local ok, body = pcall(function() return HttpGet(url) end)
+
+        if ok and type(body) == "string" and #body > 0 then
+            if index > 1 then
+                print("[PunkX] loader: "..label.." recovered from fallback "..tostring(index))
+            end
+            return body
+        end
+
+        warn("[PunkX] loader: "..label.." source "..tostring(index)
+            .." failed: "..tostring(ok and "empty body" or body))
+    end
+
+    return nil
+end
+
+local UI_CONFIG = {
+    Title = "PUNK X",
+    Version = "v22.2",
+    AccentColor = Color3.fromRGB(0, 120, 255),
+    BgColor = Color3.fromRGB(20, 20, 23),
+    InputColor = Color3.fromRGB(30, 30, 35),
+    DiscordColor = Color3.fromRGB(88, 101, 242),
+    Font = Enum.Font.GothamBold,
+    FontRegular = Enum.Font.GothamMedium,
+    DiscordLink = "https://discord.gg/JxEjAtdgWD",
+    BackgroundImage = "rbxthumb://type=Asset&id=83372655709716&w=768&h=432"
+}
+
+local SOUNDS = { Click = 4590657391, Success = 4590662766, Error = 550209561 }
+local CURRENT_KEY = "" 
+-- 🛡️ RANDOMIZE NAME: Prevents name-based detection
+local GUI_RANDOM_NAME = "Px_" .. tostring(math.random(10000, 99999)) 
+
+-- // SECURE PARENTING //
+local function GetSecureParent()
+    -- 🛡️ FIX: Prefer gethui() to hide from CoreGui scans
+    if gethui then return gethui() end
+    if syn and syn.protect_gui then 
+        local gui = Instance.new("ScreenGui")
+        syn.protect_gui(gui)
+        gui.Parent = CoreGui
+        return gui
+    end
+    return CoreGui
+end
+
+-- // 🛡️ CUSTOM NOTIFICATION (Stealth Mode) //
+-- Replaces StarterGui:SetCore to avoid BAC-82010
+local function Notify(title, text, duration)
+    task.spawn(function()
+        local parent = GetSecureParent()
+        local gui = parent:FindFirstChild(GUI_RANDOM_NAME)
+        if not gui then return end
+        
+        local notifFrame = Instance.new("Frame")
+        notifFrame.Name = "N_" ..  tostring(math.random(1,1000))
+        notifFrame.Size = UDim2.new(0, 250, 0, 60)
+        notifFrame.Position = UDim2.new(1, 20, 0.85, 0)
+        notifFrame.BackgroundColor3 = UI_CONFIG.BgColor
+        notifFrame.BorderSizePixel = 0
+        notifFrame.Parent = gui
+        
+        local uic = Instance.new("UICorner", notifFrame)
+        uic.CornerRadius = UDim.new(0, 8)
+        
+        local stroke = Instance.new("UIStroke", notifFrame)
+        stroke.Color = UI_CONFIG.AccentColor
+        stroke.Thickness = 1.5
+        
+        local tLabel = Instance.new("TextLabel", notifFrame)
+        tLabel.Text = title
+        tLabel.Font = UI_CONFIG.Font
+        tLabel.TextColor3 = UI_CONFIG.AccentColor
+        tLabel.TextSize = 14
+        tLabel.Position = UDim2.new(0.05, 0, 0.1, 0)
+        tLabel.Size = UDim2.new(0.9, 0, 0.3, 0)
+        tLabel.BackgroundTransparency = 1
+        tLabel.TextXAlignment = Enum.TextXAlignment.Left
+        
+        local mLabel = Instance.new("TextLabel", notifFrame)
+        mLabel.Text = text
+        mLabel.Font = UI_CONFIG.FontRegular
+        mLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+        mLabel.TextSize = 12
+        mLabel.Position = UDim2.new(0.05, 0, 0.45, 0)
+        mLabel.Size = UDim2.new(0.9, 0, 0.45, 0)
+        mLabel.BackgroundTransparency = 1
+        mLabel.TextXAlignment = Enum.TextXAlignment.Left
+        mLabel.TextWrapped = true
+
+        TweenService:Create(notifFrame, TweenInfo.new(0.5, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), {
+            Position = UDim2.new(1, -270, 0.85, 0)
+        }):Play()
+        
+        task.wait(duration or 3)
+        
+        local outTween = TweenService:Create(notifFrame, TweenInfo.new(0.5, Enum.EasingStyle.Quart, Enum.EasingDirection.In), {
+            Position = UDim2.new(1, 20, 0.85, 0)
+        })
+        outTween:Play()
+        outTween.Completed:Wait()
+        notifFrame:Destroy()
+    end)
+end
+
+-- // SOUND HELPER //
+local function PlaySound(id, volume)
+    task.spawn(function()
+        local s = Instance.new("Sound")
+        s.SoundId = "rbxassetid://" .. tostring(id)
+        s.Volume = volume or 1
+        s.Parent = cloneref(game:GetService("SoundService"))
+        s.PlayOnRemove = true
+        s:Destroy()
+    end)
+end
+
+-- // SHAKE ANIMATION //
+local function ShakeUI(guiObject)
+    local originalPos = guiObject.Position
+    local duration = 0.05
+    local intensity = 5
+    for i = 1, 6 do
+        local offset = (i % 2 == 0 and -intensity or intensity)
+        TweenService:Create(guiObject, TweenInfo.new(duration), {
+            Position = UDim2.new(originalPos.X.Scale, originalPos.X.Offset + offset, originalPos.Y.Scale, originalPos.Y.Offset)
+        }):Play()
+        task.wait(duration)
+    end
+    TweenService:Create(guiObject, TweenInfo.new(duration), {Position = originalPos}):Play()
+end
+
+-- [[ ✅ ENSURE FOLDER EXISTS ]] --
+if isfolder and not isfolder("Punk-X-Files") then
+    makefolder("Punk-X-Files")
+end
+
+-- // INTEGRITY GATE //
+-- The native side stays locked when the APK signature or debug checks fail.
+-- Show the same full-screen modal Roblox uses instead of the key window/UI.
+local function ShowTamperDialog()
+    local parent = GetSecureParent()
+    local old = parent:FindFirstChild(GUI_RANDOM_NAME)
+
+    if old then
+        old:Destroy()
+    end
+
+    local blur = Instance.new("BlurEffect")
+    blur.Name = "PxBlur"
+    blur.Size = 24
+    blur.Parent = game:GetService("Lighting")
+
+    local gui = Instance.new("ScreenGui")
+    gui.Name = GUI_RANDOM_NAME
+    gui.IgnoreGuiInset = true
+    gui.ResetOnSpawn = false
+    gui.DisplayOrder = 2147483647
+    gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+    gui.Parent = parent
+
+    local camera = workspace.CurrentCamera
+    local viewport = camera and camera.ViewportSize or Vector2.new(1280, 720)
+    local uiScale = Instance.new("UIScale", gui)
+    local sx = (0.60 * viewport.X) / 420
+    local sy = (0.62 * viewport.Y) / 260
+    uiScale.Scale = math.clamp(math.min(sx, sy), 0.85, 3.2)
+
+    local dim = Instance.new("TextButton")
+    dim.Size = UDim2.fromScale(1, 1)
+    dim.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+    dim.BackgroundTransparency = 0.45
+    dim.BorderSizePixel = 0
+    dim.AutoButtonColor = false
+    dim.Text = ""
+    dim.ZIndex = 1
+    dim.Parent = gui
+
+    local card = Instance.new("Frame")
+    card.Size = UDim2.fromOffset(420, 260)
+    card.Position = UDim2.fromScale(0.5, 0.5)
+    card.AnchorPoint = Vector2.new(0.5, 0.5)
+    card.BackgroundColor3 = Color3.fromRGB(75, 75, 75)
+    card.BorderSizePixel = 0
+    card.ZIndex = 2
+    card.Parent = gui
+
+    local title = Instance.new("TextLabel")
+    title.Size = UDim2.new(1, 0, 0, 40)
+    title.Position = UDim2.fromOffset(0, 12)
+    title.BackgroundTransparency = 1
+    title.Text = "Disconnected"
+    title.Font = Enum.Font.SourceSansBold
+    title.TextSize = 30
+    title.TextColor3 = Color3.new(1, 1, 1)
+    title.ZIndex = 3
+    title.Parent = card
+
+    local line = Instance.new("Frame")
+    line.Size = UDim2.new(0.86, 0, 0, 1)
+    line.Position = UDim2.new(0.07, 0, 0, 54)
+    line.BackgroundColor3 = Color3.new(1, 1, 1)
+    line.BorderSizePixel = 0
+    line.ZIndex = 3
+    line.Parent = card
+
+    local body = Instance.new("TextLabel")
+    body.Size = UDim2.new(0.86, 0, 0, 132)
+    body.Position = UDim2.new(0.07, 0, 0, 64)
+    body.BackgroundTransparency = 1
+    body.Text = "Tampering detected. Stop modifying Punk X and reinstall the official build.\n(Error Code: 403)"
+    body.Font = Enum.Font.SourceSans
+    body.TextSize = 20
+    body.TextWrapped = true
+    body.TextYAlignment = Enum.TextYAlignment.Center
+    body.TextColor3 = Color3.new(1, 1, 1)
+    body.ZIndex = 3
+    body.Parent = card
+
+    local leave = Instance.new("TextButton")
+    leave.Size = UDim2.new(0.86, 0, 0, 40)
+    leave.Position = UDim2.new(0.07, 0, 1, -56)
+    leave.BackgroundColor3 = Color3.new(1, 1, 1)
+    leave.BorderSizePixel = 0
+    leave.Text = "Leave"
+    leave.Font = Enum.Font.SourceSans
+    leave.TextSize = 22
+    leave.TextColor3 = Color3.fromRGB(30, 30, 30)
+    leave.AutoButtonColor = true
+    leave.ZIndex = 3
+    leave.Parent = card
+
+    local corner = Instance.new("UICorner", leave)
+    corner.CornerRadius = UDim.new(0, 4)
+
+    leave.MouseButton1Click:Connect(function()
+        pcall(function()
+            gui:Destroy()
+            blur:Destroy()
+        end)
+
+        if __punk_exit then
+            pcall(__punk_exit)
+        end
+    end)
+end
+
+local has_integrity = type(__punk_integrity) == "function"
+print("[PunkX] integrity: check=" .. tostring(has_integrity))
+
+if has_integrity then
+    local ok, allowed = pcall(__punk_integrity)
+    print("[PunkX] integrity: allowed=" .. tostring(ok and allowed))
+
+    if not ok or not allowed then
+        ShowTamperDialog()
+        return
+    end
+end
+
+-- // 1. LOAD KEY LIBRARY //
+local success, KeyLib = false, nil
+local authLoaded = false
+
+task.spawn(function()
+    local source = fetchSource("Auth", KeyLogic_URL, FALLBACK_URLS.Auth)
+    if not source then
+        authLoaded = true
+        return
+    end
+
+    local ok, result = pcall(function()
+        return loadstring(source)()
+    end)
+    if ok and result then
+        success, KeyLib = true, result
+    end
+    authLoaded = true
+end)
+
+local waited = 0
+while not authLoaded and waited < 15 do
+    task.wait(0.5)
+    waited = waited + 0.5
+end
+
+if not success or not KeyLib then
+    warn("[PUNK X] Auth library failed to load; the key window cannot start. "
+        .. "See the HttpGet / loadstring error above.")
+    return
+end
+
+-- Hand the loaded library to the UI.  Without this the UI downloaded and
+-- loaded a second copy of Auth.lua on the game thread, and when that copy
+-- came back empty the UI destroyed its own ScreenGui ("Auth Lib Failed."
+-- and a window that appears for a frame and vanishes).
+if getgenv then getgenv().PUNK_X_AUTH = KeyLib end
+_G.PUNK_X_AUTH = KeyLib
+
+-- // HELPER FUNCTIONS //
+
+local function LaunchPunkX(passedKey, targetUrl, fallbacks)
+    -- Unlock the executor for this session.  The loader only reaches here
+    -- after Panda auth accepted a key (or the dev key), so this is the one
+    -- moment autoexec may start running.  __punk_authorize is native; if it
+    -- is missing the call is skipped rather than erroring.
+    if __punk_authorize then pcall(__punk_authorize) end
+    if getgenv then getgenv().PUNK_X_KEY = passedKey end
+    _G.PUNK_X_KEY = passedKey 
+    
+    Notify("Punk X", "Launching Script...") 
+
+    task.spawn(function()
+        local content = nil
+        local downloadDone = false
+        
+        task.spawn(function()
+            content = fetchSource("UI", targetUrl, fallbacks)
+            downloadDone = true
+        end)
+        
+        local waited = 0
+        while not downloadDone and waited < 60 do
+            task.wait(0.5)
+            waited = waited + 0.5
+        end
+        
+        if not content then
+            warn("[PUNK X] UI download failed for " .. tostring(targetUrl))
+            PlaySound(SOUNDS.Error)
+            Notify("Punk X Error", "Download failed.")
+            return
+        end
+        
+        local func, syntax_error = loadstring(content)
+        if not func then
+            warn("[PUNK X] UI syntax error: " .. tostring(syntax_error))
+            Notify("Punk X", "Syntax Error in Script")
+            return
+        end
+        
+        local run_success, run_err = pcall(func)
+        if not run_success then
+            warn("[PUNK X] UI execution failed: " .. tostring(run_err))
+            Notify("Punk X", "Execution Failed")
+        end
+    end)
+end
+
+local function SetExpiryData(data)
+    local expiryText = "Active"
+    local isPremium = false
+    
+    if data and type(data) == "table" then
+        if data.expireDate then expiryText = data.expireDate end
+        if data.isPremium then isPremium = data.isPremium end
+        if data.Key_Information and data.Key_Information.expiresAt then expiryText = data.Key_Information.expiresAt end
+    end
+    
+    if getgenv then 
+        getgenv().PUNK_X_EXPIRY = expiryText
+        getgenv().PUNK_X_PREMIUM = isPremium 
+    end
+    _G.PUNK_X_EXPIRY = expiryText
+    _G.PUNK_X_PREMIUM = isPremium 
+    
+    if isPremium then
+        Notify("Punk X", "🌟 Premium Active!")
+    end
+end
+
+local function SaveEnvironmentPreference(envType)
+    if writefile then
+        pcall(function() writefile(ENV_FILE_NAME, envType) end)
+    end
+end
+
+-- // 3. BUILD UI //
+
+-- Cleanup old
+local parent = GetSecureParent()
+-- Milestone: if the key window never appears, this line says where it was
+-- meant to go.  A GUI parented to a container that does not render is the
+-- failure mode that produces no error anywhere (build d249221 parented to
+-- CoreGui and drew nothing).
+print("[PunkX] loader: key window parent = "
+    .. tostring(parent and parent:GetFullName()))
+for _, v in pairs(parent:GetChildren()) do
+    -- Name matching alone missed the executor UI: its ScreenGui is named
+    -- with a random hex string, so after a rejoin or a place change the
+    -- previous UI stayed on screen and the next one stacked on top.  The
+    -- attribute travels with the instance, so it survives the VM rebuild
+    -- that clears getgenv().
+    local owned = false
+    pcall(function() owned = v:GetAttribute("PunkX") ~= nil end)
+    if owned or v.Name:match("Px_") or v.Name == "PunkX_ModernUI" then
+        v:Destroy()
+    end
+end
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = GUI_RANDOM_NAME -- Randomized Name
+-- Properties first, parent last.  Roblox's respawn reset only spares a
+-- ScreenGui whose ResetOnSpawn is already false when it enters PlayerGui,
+-- and a window created a few milliseconds before the character spawns is
+-- otherwise cleared without a trace (the "no UI at all" report).
+ScreenGui.ResetOnSpawn = false
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+ScreenGui.IgnoreGuiInset = true
+-- Ask the engine for landscape while this container is visible.  In the
+-- failing games the window surface is already landscape while the
+-- engine's GUI space is portrait; this is the one orientation lever a
+-- script owns, and it is applied to our own ScreenGui only - never to
+-- the game's, which would fight the game's own layout.
+pcall(function()
+    ScreenGui.ScreenOrientation = Enum.ScreenOrientation.LandscapeSensor
+end)
+ScreenGui.Enabled = true
+-- Above the game's own ScreenGuis: a full-screen loading/menu GUI at a
+-- higher DisplayOrder would otherwise draw on top of the window, which
+-- looks identical to the window not existing.  DisplayOrder only orders
+-- PlayerGui layers; the CoreGui topbar is a separate layer.
+ScreenGui.DisplayOrder = 999999
+ScreenGui.Parent = parent
+print("[PunkX] loader: key window attached under "
+    .. tostring(ScreenGui.Parent and ScreenGui.Parent:GetFullName()))
+-- Ownership marker the next session can see even though getgenv() is
+-- rebuilt with the VM.
+pcall(function() ScreenGui:SetAttribute("PunkX", "loader") end)
+
+-- ⚠️ REMOVED BLUR EFFECT (BAC-7205/82010 Fix) ⚠️
+-- Do not add Instance.new("BlurEffect") anywhere
+
+-- Main Frame
+local MainFrame = Instance.new("Frame", ScreenGui)
+MainFrame.Name = "MainFrame"
+MainFrame.Visible = false 
+MainFrame.Size = UDim2.new(0, 0, 0, 0)
+MainFrame.Position = UDim2.new(0.5, 0, 0.5, 0)
+MainFrame.AnchorPoint = Vector2.new(0.5, 0.5)
+MainFrame.BackgroundColor3 = UI_CONFIG.BgColor
+MainFrame.BorderSizePixel = 0
+MainFrame.ClipsDescendants = true 
+MainFrame.Active = true 
+
+Instance.new("UICorner", MainFrame).CornerRadius = UDim.new(0, 16)
+local Stroke = Instance.new("UIStroke", MainFrame)
+Stroke.Color = UI_CONFIG.AccentColor 
+Stroke.Thickness = 1.5
+Stroke.Transparency = 1
+
+-- Background
+local BgImage = Instance.new("ImageLabel", MainFrame)
+BgImage.Name = "Background"
+BgImage.Size = UDim2.new(1, 0, 1, 0)
+BgImage.BackgroundTransparency = 1
+BgImage.Image = UI_CONFIG.BackgroundImage
+BgImage.ScaleType = Enum.ScaleType.Crop 
+BgImage.ImageColor3 = Color3.fromRGB(150, 150, 150) 
+BgImage.ZIndex = 1 
+Instance.new("UICorner", BgImage).CornerRadius = UDim.new(0, 16)
+
+-- UI ELEMENTS
+local Title = Instance.new("TextLabel", MainFrame)
+Title.Text = UI_CONFIG.Title
+Title.Font = UI_CONFIG.Font
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.TextSize = 24
+Title.Size = UDim2.new(0.6, 0, 0.25, 0)
+Title.BackgroundTransparency = 1
+Title.Position = UDim2.new(0.05, 0, 0.05, 0)
+Title.TextXAlignment = Enum.TextXAlignment.Left
+Title.ZIndex = 2 
+
+local VerLabel = Instance.new("TextLabel", MainFrame)
+VerLabel.Text = UI_CONFIG.Version
+VerLabel.Font = UI_CONFIG.FontRegular
+VerLabel.TextColor3 = Color3.fromRGB(100, 100, 100)
+VerLabel.TextSize = 10
+VerLabel.Size = UDim2.new(0, 50, 0, 20)
+VerLabel.BackgroundTransparency = 1
+VerLabel.Position = UDim2.new(0.95, 0, 0.95, 0)
+VerLabel.AnchorPoint = Vector2.new(1, 1)
+VerLabel.TextXAlignment = Enum.TextXAlignment.Right
+VerLabel.ZIndex = 2
+
+local SubTitle = Instance.new("TextLabel", MainFrame)
+SubTitle.Text = "Authentication Required"
+SubTitle.Font = UI_CONFIG.FontRegular
+SubTitle.TextColor3 = Color3.fromRGB(200, 200, 200)
+SubTitle.TextSize = 14
+SubTitle.Size = UDim2.new(1, 0, 0.1, 0)
+SubTitle.BackgroundTransparency = 1
+SubTitle.Position = UDim2.new(0.05, 0, 0.22, 0)
+SubTitle.TextXAlignment = Enum.TextXAlignment.Left
+SubTitle.ZIndex = 2
+
+local DiscordBtn = Instance.new("TextButton", MainFrame)
+DiscordBtn.Name = "DiscordBtn"
+DiscordBtn.Size = UDim2.new(0, 100, 0, 32)
+DiscordBtn.Position = UDim2.new(0.94, 0, 0.08, 0)
+DiscordBtn.AnchorPoint = Vector2.new(1, 0)
+DiscordBtn.BackgroundColor3 = UI_CONFIG.DiscordColor
+DiscordBtn.Text = "Join Discord"
+DiscordBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+DiscordBtn.Font = UI_CONFIG.Font
+DiscordBtn.TextSize = 12
+DiscordBtn.ZIndex = 2
+Instance.new("UICorner", DiscordBtn).CornerRadius = UDim.new(0, 8)
+
+-- INPUT GROUP
+local InputContainer = Instance.new("Frame", MainFrame)
+InputContainer.Size = UDim2.new(0.85, 0, 0.22, 0)
+InputContainer.Position = UDim2.new(0.5, 0, 0.45, 0)
+InputContainer.AnchorPoint = Vector2.new(0.5, 0)
+InputContainer.BackgroundColor3 = UI_CONFIG.InputColor
+InputContainer.BackgroundTransparency = 0.2 
+InputContainer.BorderSizePixel = 0
+InputContainer.ZIndex = 2
+Instance.new("UICorner", InputContainer).CornerRadius = UDim.new(0, 10)
+
+local InputStroke = Instance.new("UIStroke", InputContainer)
+InputStroke.Color = UI_CONFIG.AccentColor
+InputStroke.Thickness = 1
+InputStroke.Transparency = 0.8
+
+local KeyBox = Instance.new("TextBox", InputContainer)
+KeyBox.Size = UDim2.new(0.8, 0, 1, 0)
+KeyBox.Position = UDim2.new(0.05, 0, 0, 0)
+KeyBox.BackgroundTransparency = 1
+KeyBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+KeyBox.PlaceholderText = "Paste your key here..."
+KeyBox.PlaceholderColor3 = Color3.fromRGB(150, 150, 150)
+KeyBox.Font = UI_CONFIG.FontRegular
+KeyBox.TextSize = 14
+KeyBox.TextXAlignment = Enum.TextXAlignment.Left
+KeyBox.ZIndex = 3
+KeyBox.ClearTextOnFocus = false
+KeyBox.Text = "" 
+
+local PasteBtn = Instance.new("TextButton", InputContainer)
+PasteBtn.Size = UDim2.new(0.15, 0, 0.8, 0)
+PasteBtn.Position = UDim2.new(0.98, 0, 0.5, 0)
+PasteBtn.AnchorPoint = Vector2.new(1, 0.5)
+PasteBtn.BackgroundColor3 = Color3.fromRGB(50, 50, 55)
+PasteBtn.Text = "PASTE"
+PasteBtn.TextColor3 = UI_CONFIG.AccentColor
+PasteBtn.Font = UI_CONFIG.Font
+PasteBtn.TextSize = 9
+PasteBtn.ZIndex = 4
+Instance.new("UICorner", PasteBtn).CornerRadius = UDim.new(0, 6)
+
+local BtnContainer = Instance.new("Frame", MainFrame)
+BtnContainer.Size = UDim2.new(0.85, 0, 0.18, 0)
+BtnContainer.Position = UDim2.new(0.5, 0, 0.75, 0)
+BtnContainer.AnchorPoint = Vector2.new(0.5, 0)
+BtnContainer.BackgroundTransparency = 1
+BtnContainer.ZIndex = 2
+
+local GetKeyBtn = Instance.new("TextButton", BtnContainer)
+GetKeyBtn.Size = UDim2.new(0.47, 0, 1, 0)
+GetKeyBtn.BackgroundColor3 = Color3.fromRGB(40, 40, 45)
+GetKeyBtn.Text = "Get Key"
+GetKeyBtn.TextColor3 = Color3.fromRGB(200, 200, 200)
+GetKeyBtn.Font = UI_CONFIG.Font
+GetKeyBtn.TextSize = 14
+GetKeyBtn.ZIndex = 3
+Instance.new("UICorner", GetKeyBtn).CornerRadius = UDim.new(0, 8)
+
+local RedeemBtn = Instance.new("TextButton", BtnContainer)
+RedeemBtn.Size = UDim2.new(0.47, 0, 1, 0)
+RedeemBtn.Position = UDim2.new(1, 0, 0, 0)
+RedeemBtn.AnchorPoint = Vector2.new(1, 0)
+RedeemBtn.BackgroundColor3 = UI_CONFIG.AccentColor
+RedeemBtn.Text = "Redeem"
+RedeemBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+RedeemBtn.Font = UI_CONFIG.Font
+RedeemBtn.TextSize = 14
+RedeemBtn.ZIndex = 3
+Instance.new("UICorner", RedeemBtn).CornerRadius = UDim.new(0, 8)
+
+local StatusText = Instance.new("TextLabel", MainFrame)
+StatusText.Size = UDim2.new(1, 0, 0.1, 0)
+StatusText.Position = UDim2.new(0, 0, 0.92, 0)
+StatusText.BackgroundTransparency = 1
+StatusText.Text = "Status: Waiting for key"
+StatusText.TextColor3 = Color3.fromRGB(200, 200, 200)
+StatusText.Font = Enum.Font.Gotham
+StatusText.TextSize = 11
+StatusText.ZIndex = 2
+
+-- [[ SELECTION MENU ]] --
+local SelectionContainer = Instance.new("Frame", MainFrame)
+SelectionContainer.Size = UDim2.new(0.85, 0, 0.5, 0) 
+SelectionContainer.Position = UDim2.new(1.5, 0, 0.38, 0) 
+SelectionContainer.AnchorPoint = Vector2.new(0.5, 0)
+SelectionContainer.BackgroundTransparency = 1
+SelectionContainer.ZIndex = 5
+
+local OldUIBtn = Instance.new("TextButton", SelectionContainer)
+OldUIBtn.Name = "OldUIBtn"
+OldUIBtn.BackgroundColor3 = Color3.fromRGB(40, 200, 80) -- Green
+OldUIBtn.Text = "Load Old UI"
+OldUIBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+OldUIBtn.Font = UI_CONFIG.Font
+OldUIBtn.TextSize = 14
+Instance.new("UICorner", OldUIBtn).CornerRadius = UDim.new(0, 8)
+
+local NewUIBtn = Instance.new("TextButton", SelectionContainer)
+NewUIBtn.Name = "NewUIBtn"
+NewUIBtn.BackgroundColor3 = Color3.fromRGB(80, 140, 255) -- Blue
+NewUIBtn.Text = "Load New UI"
+NewUIBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+NewUIBtn.Font = UI_CONFIG.Font
+NewUIBtn.TextSize = 14
+Instance.new("UICorner", NewUIBtn).CornerRadius = UDim.new(0, 8)
+
+local BetaBtn = Instance.new("TextButton", SelectionContainer)
+BetaBtn.Name = "BetaBtn"
+BetaBtn.BackgroundColor3 = Color3.fromRGB(200, 150, 40) -- Orange
+BetaBtn.Text = "Load Beta (Dev)"
+BetaBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+BetaBtn.Font = UI_CONFIG.Font
+BetaBtn.TextSize = 14
+Instance.new("UICorner", BetaBtn).CornerRadius = UDim.new(0, 8)
+
+-- // 4. ANIMATIONS //
+local function TweenObj(obj, props, time)
+    TweenService:Create(obj, TweenInfo.new(time or 0.3, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), props):Play()
+end
+
+local function OpenLoader()
+    ScreenGui.Enabled = true
+    print("[PunkX] loader: OpenLoader ran")
+    Notify("Punk X", "Welcome Back!")
+    MainFrame.Visible = true
+    -- REMOVED BLUR TWEEN
+    -- Apply the size first: on device the tween alone left the window at
+    -- UDim2.new(0,0,0,0) for the whole session (probe: ScreenGui 335x834,
+    -- MainFrame absSize 0,0), i.e. an enabled, visible, 0x0 window.
+    MainFrame.Size = UDim2.new(0.5, 0, 0.45, 0)
+    pcall(function() TweenObj(MainFrame, {Size = UDim2.new(0.5, 0, 0.45, 0)}, 0.4) end) 
+    TweenObj(Stroke, {Transparency = 0.5}, 0.8) 
+end
+
+local function CloseLoader()
+    -- REMOVED BLUR TWEEN
+    TweenObj(MainFrame, {Position = UDim2.new(0.5, 0, 1.5, 0)}, 0.6)
+    task.wait(0.6)
+    ScreenGui:Destroy()
+end
+
+local function AddButtonEffects(btn)
+    btn.MouseEnter:Connect(function() TweenObj(btn, {BackgroundTransparency = 0.2}) end)
+    btn.MouseLeave:Connect(function() TweenObj(btn, {BackgroundTransparency = 0}) end)
+    btn.MouseButton1Down:Connect(function() TweenObj(btn, {Size = UDim2.new(btn.Size.X.Scale, -5, btn.Size.Y.Scale, -2)}) end)
+    btn.MouseButton1Up:Connect(function() TweenObj(btn, {Size = UDim2.new(btn.Size.X.Scale, 0, btn.Size.Y.Scale, 0)}) end)
+end
+AddButtonEffects(GetKeyBtn)
+AddButtonEffects(RedeemBtn)
+AddButtonEffects(PasteBtn)
+AddButtonEffects(DiscordBtn)
+AddButtonEffects(OldUIBtn)
+AddButtonEffects(NewUIBtn)
+AddButtonEffects(BetaBtn)
+
+KeyBox.Focused:Connect(function()
+    TweenObj(InputStroke, {Transparency = 0, Color = UI_CONFIG.AccentColor})
+    TweenObj(InputContainer, {BackgroundColor3 = Color3.fromRGB(35, 35, 40)})
+end)
+KeyBox.FocusLost:Connect(function()
+    TweenObj(InputStroke, {Transparency = 0.8})
+    TweenObj(InputContainer, {BackgroundColor3 = UI_CONFIG.InputColor})
+end)
+
+-- // DRAGGABLE //
+local function MakeDraggable(gui)
+    local dragging, dragInput, dragStart, startPos
+    local function update(input)
+        local delta = input.Position - dragStart
+        gui.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+    end
+    gui.InputBegan:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+            dragging = true
+            dragStart = input.Position
+            startPos = gui.Position
+            input.Changed:Connect(function() if input.UserInputState == Enum.UserInputState.End then dragging = false end end)
+        end
+    end)
+    gui.InputChanged:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then dragInput = input end
+    end)
+    UserInputService.InputChanged:Connect(function(input) if input == dragInput and dragging then update(input) end end)
+end
+MakeDraggable(MainFrame)
+
+-- // LOGIC //
+local function ShowLauncherMenu(isDev)
+    SubTitle.Text = "Select Environment"
+    StatusText.Text = "Status: Ready to Launch"
+    StatusText.TextColor3 = Color3.fromRGB(50, 255, 100)
+    
+    TweenObj(InputContainer, {Position = UDim2.new(-0.5, 0, 0.45, 0)}, 0.5)
+    TweenObj(BtnContainer, {Position = UDim2.new(-0.5, 0, 0.75, 0)}, 0.5)
+    
+    if isDev then
+        BetaBtn.Visible = true
+        NewUIBtn.Visible = true
+        OldUIBtn.Visible = true
+        
+        OldUIBtn.Size = UDim2.new(1, 0, 0.28, 0)
+        OldUIBtn.Position = UDim2.new(0, 0, 0, 0)
+        NewUIBtn.Size = UDim2.new(1, 0, 0.28, 0)
+        NewUIBtn.Position = UDim2.new(0, 0, 0.36, 0)
+        BetaBtn.Size = UDim2.new(1, 0, 0.28, 0)
+        BetaBtn.Position = UDim2.new(0, 0, 0.72, 0)
+    else
+        BetaBtn.Visible = false
+        NewUIBtn.Visible = true
+        OldUIBtn.Visible = true
+        
+        OldUIBtn.Size = UDim2.new(1, 0, 0.40, 0)
+        OldUIBtn.Position = UDim2.new(0, 0, 0.05, 0)
+        NewUIBtn.Size = UDim2.new(1, 0, 0.40, 0)
+        NewUIBtn.Position = UDim2.new(0, 0, 0.55, 0)
+    end
+    
+    TweenObj(SelectionContainer, {Position = UDim2.new(0.5, 0, 0.38, 0)}, 0.5) 
+end
+
+PasteBtn.MouseButton1Click:Connect(function()
+    if getclipboard then
+        local clip = getclipboard()
+        if clip and clip ~= "" then
+            clip = clip:gsub("%s+", "")
+            KeyBox.Text = clip
+            KeyBox:ReleaseFocus() 
+            PlaySound(SOUNDS.Click)
+            StatusText.Text = "Key pasted! Click Redeem."
+            StatusText.TextColor3 = Color3.fromRGB(100, 200, 255)
+        else
+            StatusText.Text = "Clipboard Empty!"
+            StatusText.TextColor3 = Color3.fromRGB(255, 100, 100)
+            PlaySound(SOUNDS.Error)
+            ShakeUI(InputContainer)
+        end
+    end
+end)
+
+DiscordBtn.MouseButton1Click:Connect(function()
+    PlaySound(SOUNDS.Click) 
+    if setclipboard then
+        setclipboard(UI_CONFIG.DiscordLink)
+        Notify("Punk X", "Discord Copied!")
+    end
+end)
+
+GetKeyBtn.MouseButton1Click:Connect(function()
+    PlaySound(SOUNDS.Click)
+    if setclipboard then
+        setclipboard(KeyLib.GetKeyURL())
+        GetKeyBtn.Text = "Copied!"
+        Notify("Punk X", "Key Link Copied!")
+    end
+    task.wait(1.5)
+    GetKeyBtn.Text = "Get Key"
+end)
+
+OldUIBtn.MouseButton1Click:Connect(function()
+    PlaySound(SOUNDS.Success)
+    SaveEnvironmentPreference("OLD")
+    CloseLoader()
+    LaunchPunkX(CURRENT_KEY, Main_URL, FALLBACK_URLS.Main)
+end)
+
+NewUIBtn.MouseButton1Click:Connect(function()
+    PlaySound(SOUNDS.Success)
+    SaveEnvironmentPreference("NEW")
+    CloseLoader()
+    LaunchPunkX(CURRENT_KEY, New_URL, FALLBACK_URLS.New)
+end)
+
+BetaBtn.MouseButton1Click:Connect(function()
+    PlaySound(SOUNDS.Success)
+    SaveEnvironmentPreference("BETA")
+    CloseLoader()
+    LaunchPunkX(SECRET_DEV_KEY, Beta_URL, FALLBACK_URLS.Beta)
+end)
+
+local isChecking = false
+RedeemBtn.MouseButton1Click:Connect(function()
+    if isChecking then return end
+    isChecking = true
+    
+    StatusText.Text = "Checking..."
+    StatusText.TextColor3 = Color3.fromRGB(255, 200, 50)
+    
+    local key = KeyBox.Text:gsub("%s+", "") 
+    
+    if key == SECRET_DEV_KEY then
+        PlaySound(SOUNDS.Success)
+        StatusText.Text = "Developer Mode"
+        StatusText.TextColor3 = Color3.fromRGB(0, 200, 255)
+        if writefile then pcall(function() writefile(KEY_FILE_NAME, key) end) end
+        CURRENT_KEY = key
+        ShowLauncherMenu(true)
+        isChecking = false
+        return 
+    end
+
+    local success, valid, data = pcall(function() return KeyLib.Validate(key) end)
+    
+    if success and valid then
+        PlaySound(SOUNDS.Success)
+        if writefile then pcall(function() writefile(KEY_FILE_NAME, key) end) end
+        SetExpiryData(data)
+        Notify("Punk X", "Access Granted!", 2)
+        CURRENT_KEY = key
+        ShowLauncherMenu(false)
+    else
+        PlaySound(SOUNDS.Error)
+        StatusText.Text = (success and "Invalid Key" or "Connection Error")
+        StatusText.TextColor3 = Color3.fromRGB(255, 80, 80)
+        KeyBox.Text = "" 
+        ShakeUI(InputContainer) 
+    end
+    isChecking = false
+    RedeemBtn.Text = "Redeem"
+end)
+
+-- // AUTO-LOGIN //
+local autoLogged = false
+local saved = KeyLib.GetSavedKey()
+local env_preference = nil
+
+if isfile and isfile(ENV_FILE_NAME) then
+    -- Trim and upper-case before comparing.  An env file written with a
+    -- trailing newline matched neither branch below, so the loader fell
+    -- through to the key window and the saved environment looked
+    -- forgotten - indistinguishable from no UI on rejoin.
+    local raw_env = readfile(ENV_FILE_NAME)
+    if type(raw_env) == "string" then
+        env_preference = raw_env:gsub("%s+", ""):upper()
+    end
+end
+
+-- Which auto-login branch is about to run.  A saved key is invisible
+-- otherwise: the key window is built, then destroyed by the branch
+-- below, which looks identical to "the window never appeared".
+print("[PunkX] auto-login: saved=" .. (saved and "yes" or "no")
+    .. " env=" .. tostring(env_preference))
+
+if saved then
+    if saved == SECRET_DEV_KEY then
+        CURRENT_KEY = saved
+        if env_preference == "BETA" then LaunchPunkX(SECRET_DEV_KEY, Beta_URL, FALLBACK_URLS.Beta) ScreenGui:Destroy() return
+        elseif env_preference == "OLD" or env_preference == "STABLE" then LaunchPunkX(SECRET_DEV_KEY, Main_URL, FALLBACK_URLS.Main) ScreenGui:Destroy() return
+        elseif env_preference == "NEW" then LaunchPunkX(SECRET_DEV_KEY, New_URL, FALLBACK_URLS.New) ScreenGui:Destroy() return end
+        OpenLoader()
+        KeyBox.Text = saved
+        ShowLauncherMenu(true)
+        autoLogged = true
+    else
+        local success, valid, data = pcall(function() return KeyLib.Validate(saved, false, true) end)
+        if success and valid then 
+            CURRENT_KEY = saved
+            SetExpiryData(data)
+            if env_preference == "OLD" or env_preference == "STABLE" then LaunchPunkX(saved, Main_URL, FALLBACK_URLS.Main) ScreenGui:Destroy() return
+            elseif env_preference == "NEW" then LaunchPunkX(saved, New_URL, FALLBACK_URLS.New) ScreenGui:Destroy() return end
+            OpenLoader()
+            KeyBox.Text = saved
+            ShowLauncherMenu(false)
+            autoLogged = true
+        end
+    end
+end
+
+if not autoLogged then OpenLoader() end
+
+-- Geometry watchdog.  It never rebuilds the container (device: three fresh
+-- ScreenGuis in a row reported the same stale AbsoluteSize, and each
+-- rebuild destroys whatever the user is typing into).  It only re-places
+-- the frame.
+--
+-- When the GUI viewport and the camera disagree, the GUI space cannot be
+-- trusted, so the window is anchored top-left at a size that fits inside
+-- the smaller of the two rectangles.  That is visible whichever one is
+-- the real one.  When they agree, the normal centred layout is restored.
+--
+-- Decisive device evidence, from three runs of the same release:
+--   drawn     gui=375.38x794.46  view=375.38x747.46
+--   not drawn gui=375.38x834.46  view=375.38x747.46
+--   not drawn gui=335.38x834.46  view=375.38x747.46
+-- and drawn again wherever gui == view (754.46x375.38).  The window is
+-- 351x336 at 12,12 in every one of them, so the frame, the parent and the
+-- anchoring are not what differs - the ScreenGui's own rectangle is.
+-- 794 = 747 + the topbar; 834 = the full screen including the navigation
+-- inset.  When the client hands out the full-screen rectangle the layer
+-- is laid out for a screen the renderer is not compositing, and nothing
+-- inside it is ever drawn.
+--
+-- So the container rectangle is the thing that decides it, and the user's
+-- logs give the rule without any device constant: every session that
+-- drew had gui == view, and every session that drew nothing had
+-- gui != view (794.46 against 747.46 - the topbar inset applied twice).
+-- _punkMatchViewport therefore tries every ScreenInsets value the build
+-- supports and keeps the one closest to the camera viewport, which is
+-- the target on any screen.  Writing ScreenInsets blindly (release f)
+-- moved a working 794.46 to 834.46, which is why the original value is
+-- restored whenever no candidate measures better.
+--
+-- _punkTopLayer covers the other failure class: a ScreenGui is only
+-- ordered against its siblings, so a game HUD at an equal or higher
+-- DisplayOrder draws over the window no matter where the frame is.  It
+-- raises the order only when something actually outranks us.
+
+-- Make the container the top sibling in PlayerGui.  A ScreenGui is only
+-- ordered against its siblings, so this is the only thing that decides
+-- whether a game's HUD can draw over the window.  A tie is settled by
+-- child order, which is why the last-resort branch re-parents.
+local _punkTopOrder = nil
+
+function _punkTopLayer()
+    local own_parent = ScreenGui.Parent
+    if not own_parent then return nil end
+
+    local best = nil
+
+    for _, v in ipairs(own_parent:GetChildren()) do
+        if v ~= ScreenGui then
+            local is_gui, order = pcall(function()
+                if v:IsA("ScreenGui") then return v.DisplayOrder end
+                return nil
+            end)
+
+            if is_gui and order and (best == nil or order > best) then
+                best = order
+            end
+        end
+    end
+
+    if best == nil or best < ScreenGui.DisplayOrder then return nil end
+
+    local target = best + 1
+
+    if target > 2147483647 then
+        target = 2147483647
+        pcall(function()
+            ScreenGui.Parent = nil
+            ScreenGui.Parent = own_parent
+        end)
+    end
+
+    local changed = target ~= ScreenGui.DisplayOrder
+    pcall(function() ScreenGui.DisplayOrder = target end)
+
+    if changed and _punkTopOrder ~= target then
+        _punkTopOrder = target
+        return "display " .. tostring(target)
+            .. " (a game ScreenGui used " .. tostring(best) .. ")"
+    end
+
+    return nil
+end
+
+-- PlayerGui.CurrentScreenOrientation is what the engine is actually
+-- using; it is the readback that says whether the landscape request
+-- above took effect, so both state lines report it.
+function _punkOrientationText()
+    local value = "?"
+    pcall(function()
+        local pg = ScreenGui.Parent
+        if pg then value = tostring(pg.CurrentScreenOrientation) end
+    end)
+    return value
+end
+
+-- The window draws only when the container's rectangle is the camera's
+-- rectangle.  ScreenInsets decides it, so every value this build
+-- supports is tried and the one closest to the viewport kept; nothing
+-- is applied unless it beats the current rectangle, and the original
+-- is restored otherwise.
+local _punkInsetsTried = false
+local _punkFlips = 0
+local _punkFlipAt = 0
+local _punkApplied = nil
+
+-- Retried orientation flip.  A single flip is unreliable on this client:
+-- the window rotates (nativeResize 1220x2712 then 2712x1220) but the
+-- engine sometimes keeps the old GUI viewport, so one attempt per
+-- session looked like "works sometimes, not others".  Up to three
+-- attempts, three seconds apart, and only while the container still
+-- does not match the camera.
+function _punkWatchFlip()
+    if not resync_viewport then return end
+    if _punkFlips >= 3 then return end
+
+    local g = ScreenGui.AbsoluteSize
+    if g.X < 1 or g.Y < 1 then return end
+
+    local cam = nil
+    pcall(function()
+        local ws = game:GetService("Workspace")
+        cam = ws and ws.CurrentCamera
+    end)
+
+    if not cam then return end
+
+    local vx, vy = cam.ViewportSize.X, cam.ViewportSize.Y
+
+    if math.abs(g.X - vx) <= 2 and math.abs(g.Y - vy) <= 2 then return end
+
+    local now = os.time()
+
+    if now - _punkFlipAt < 3 then return end
+
+    _punkFlips = _punkFlips + 1
+    _punkFlipAt = now
+
+    local ok, status = pcall(resync_viewport)
+    print("[PunkX] loader: surface resync " .. tostring(_punkFlips)
+        .. " status=" .. tostring(ok and status or "call failed"))
+end
+
+function _punkMatchViewport(vx, vy)
+    if _punkInsetsTried then return nil end
+    _punkInsetsTried = true
+
+    local size = ScreenGui.AbsoluteSize
+    local best, best_name = nil, nil
+    local best_score = math.abs(size.X - vx) + math.abs(size.Y - vy)
+    local original = nil
+
+    pcall(function() original = ScreenGui.ScreenInsets end)
+
+    local function attempt(name, value)
+        if not pcall(function() ScreenGui.ScreenInsets = value end) then
+            return
+        end
+
+        local now = ScreenGui.AbsoluteSize
+        local score = math.abs(now.X - vx) + math.abs(now.Y - vy)
+
+        if score < best_score then
+            best, best_score, best_name = value, score, name
+        end
+    end
+
+    pcall(function()
+        attempt("DeviceSafeInsets", Enum.ScreenInsets.DeviceSafeInsets)
+    end)
+    pcall(function()
+        attempt("CoreUISafeInsets", Enum.ScreenInsets.CoreUISafeInsets)
+    end)
+    pcall(function()
+        attempt("TopbarSafeInsets", Enum.ScreenInsets.TopbarSafeInsets)
+    end)
+    pcall(function() attempt("None", Enum.ScreenInsets.None) end)
+
+    if best then
+        pcall(function() ScreenGui.ScreenInsets = best end)
+    elseif original ~= nil then
+        pcall(function() ScreenGui.ScreenInsets = original end)
+    end
+
+    local after = ScreenGui.AbsoluteSize
+
+    if after.X == size.X and after.Y == size.Y then
+        return nil
+    end
+
+    _punkLayoutMode = nil
+
+    return "insets " .. tostring(size.X) .. "x" .. tostring(size.Y)
+        .. " -> " .. tostring(after.X) .. "x" .. tostring(after.Y)
+        .. " (" .. tostring(best_name) .. ")"
+end
+
+function _punkApplyLayout()
+    -- Fixed layout, as the v22.2 loader had.  The auto-fit / auto-flip
+    -- experiments moved a working window and, worse, fired three flips in
+    -- one second (os.clock is CPU time here, so the spacing gate never
+    -- held) and left the client in a mixed rectangle.  Nothing in this
+    -- function writes geometry any more; OpenLoader's centred tween owns
+    -- the placement and the user can drag it.
+    do return nil, "fixed layout" end
+
+    local g = ScreenGui.AbsoluteSize
+
+    -- AbsoluteSize is only meaningful once the container has been laid
+    -- out; measuring 0x0 would size the window from zero and then lock the
+    -- mode in, so report nothing and let the next tick retry.
+    if g.X < 1 or g.Y < 1 then
+        return nil, "not laid out yet"
+    end
+
+    local vx, vy = nil, nil
+
+    pcall(function()
+        local ws = game:GetService("Workspace")
+        local cam = ws and ws.CurrentCamera
+        if cam then vx, vy = cam.ViewportSize.X, cam.ViewportSize.Y end
+    end)
+
+    if vx == nil then
+        return "scale", "no-camera"
+    end
+
+    -- Anything but an exact match is the safe layout: the container is not
+    -- the camera's rectangle, so the frame is anchored top-left inside the
+    -- smaller of the two and cannot land outside either one.
+    local width_match = math.abs(g.X - vx) <= 8
+    local height_match = math.abs(g.Y - vy) <= 8
+    local consistent = width_match and height_match
+
+    local mode = consistent and "scale" or "safe"
+
+    -- Re-place when the mode OR the two rectangles changed.  Keying on the
+    -- mode alone missed the re-layout that follows the orientation flip:
+    -- the mode stayed "safe" while the container went from 375x834 to
+    -- 834x375, so the window kept the geometry measured mid-transition
+    -- (device: frame=351x168 at=180,28).
+    local same_rect = _punkApplied ~= nil
+        and _punkApplied[1] == g.X and _punkApplied[2] == g.Y
+        and _punkApplied[3] == vx and _punkApplied[4] == vy
+
+    if _punkLayoutMode == mode and same_rect then
+        return mode, "unchanged"
+    end
+
+    _punkLayoutMode = mode
+    _punkApplied = { g.X, g.Y, vx, vy }
+
+    if consistent then
+        MainFrame.AnchorPoint = Vector2.new(0.5, 0.5)
+        MainFrame.Size = UDim2.new(0.5, 0, 0.45, 0)
+        MainFrame.Position = UDim2.new(0.5, 0, 0.5, 0)
+        return "scale", "gui=" .. tostring(g.X) .. "x" .. tostring(g.Y)
+    end
+
+    -- The window is composited only when the container's rectangle is the
+    -- camera's rectangle.  Every session that drew had gui == view (the
+    -- portrait one was 375.38x794.46 on both sides), and every session
+    -- that drew nothing had gui != view (794.46 against 747.46).  The
+    -- difference is the topbar inset applied twice.
+    --
+    -- ScreenInsets decides that rectangle, so try every value this build
+    -- supports and keep the one closest to the viewport.  The target is
+    -- the viewport itself - no topbar constant, no device number.
+    local inset = _punkMatchViewport(vx, vy)
+
+    g = ScreenGui.AbsoluteSize
+
+    -- Tier 1 failed if the rectangle still is not the viewport: no
+    -- ScreenInsets value can reach it on this client (device: the best
+    -- candidate was 375.38x834.46 against a 375.38x747.46 viewport).  The
+    -- orientation flip belongs to the watchdog, not here: it has to be
+    -- retried, because the engine does not always pick the re-layout up.
+
+    local width = math.max(220, math.min(g.X, vx) - 24)
+    local height = math.max(140, math.min(g.Y, vy) * 0.45)
+
+    -- Centred, not pinned to the corner.  After the orientation flip the
+    -- container can be larger than the render viewport (device: 834x375
+    -- against 754x375) and the layer still composites, so the window
+    -- belongs in the middle of the rectangle the player can actually see.
+    -- AnchorPoint keeps that true for any container size.
+    MainFrame.AnchorPoint = Vector2.new(0.5, 0.5)
+    MainFrame.Size = UDim2.new(0, width, 0, height)
+    MainFrame.Position = UDim2.new(0.5, 0, 0.5, 0)
+
+    return "safe", "gui=" .. tostring(g.X) .. "x" .. tostring(g.Y)
+        .. " view=" .. tostring(vx) .. "x" .. tostring(vy)
+        .. (inset and (" " .. inset) or "")
+end
+
+-- Re-place immediately when the camera viewport changes (rotation or a
+-- late surface resize) instead of waiting for the next poll.  The mode
+-- latch is cleared so the same mode name is applied again against the
+-- new rectangle.
+pcall(function()
+    local cam = game:GetService("Workspace").CurrentCamera
+    if cam then
+        cam:GetPropertyChangedSignal("ViewportSize"):Connect(function()
+            _punkLayoutMode = nil
+            _punkApplyLayout()
+        end)
+    end
+end)
+
+-- Watchdog on RunService.Heartbeat rather than task.wait: a generation
+-- that is joined instantly can leave task.wait continuations late, and a
+-- frame that is never placed looks exactly like a window that is drawn
+-- nowhere.  Heartbeat is driven by the engine's own step, and the
+-- accumulator keeps the work at once per second.
+local _punkLastTick = 0
+local _punkWatchMode = nil
+
+game:GetService("RunService").Heartbeat:Connect(function()
+    local now = os.time()
+
+    if now - _punkLastTick < 1 then return end
+    _punkLastTick = now
+
+    -- CloseLoader() destroys the container when the UI takes over, so
+    -- this is a normal end of life, not an error.
+    if ScreenGui.Parent == nil then return end
+
+    local top = _punkTopLayer()
+
+    if top then
+        print("[PunkX] loader: window layer " .. tostring(top))
+    end
+
+    -- automatic flip removed
+
+    _punkWatchFlip()
+
+    local new_mode, detail = _punkApplyLayout()
+
+    if new_mode and new_mode ~= _punkWatchMode then
+        _punkWatchMode = new_mode
+        print("[PunkX] loader: layout mode " .. tostring(new_mode)
+            .. " (" .. tostring(detail) .. ")")
+    end
+end)
+
+-- Place the window now instead of waiting for the first beat.  If the
+-- container has not been laid out yet this reports nothing and the
+-- watchdog retries a second later.
+do
+    local top = _punkTopLayer()
+
+    if top then
+        print("[PunkX] loader: window layer " .. tostring(top))
+    end
+
+    -- automatic flip removed
+
+    _punkWatchFlip()
+
+    local mode, detail = _punkApplyLayout()
+
+    if mode then
+        _punkWatchMode = mode
+        print("[PunkX] loader: layout mode " .. tostring(mode)
+            .. " (" .. tostring(detail) .. ")")
+    end
+end
+
+-- One late report, fifteen seconds in: if the window is ever still not
+-- visible after the game has settled, this line carries the whole state
+-- instead of leaving it to another round of guessing.
+task.delay(15, function()
+    if _punkApplyLayout then _punkApplyLayout() end
+    local ok, state = pcall(function()
+        local g = ScreenGui.AbsoluteSize
+        local vx, vy = -1, -1
+        pcall(function()
+            local ws = game:GetService("Workspace")
+            local cam = ws and ws.CurrentCamera
+            if cam then vx, vy = cam.ViewportSize.X, cam.ViewportSize.Y end
+        end)
+        local siblings, top_order = 0, -1
+        pcall(function()
+            local own_parent = ScreenGui.Parent
+            if not own_parent then return end
+            for _, v in ipairs(own_parent:GetChildren()) do
+                if v ~= ScreenGui and v:IsA("ScreenGui") then
+                    siblings = siblings + 1
+                    if v.DisplayOrder > top_order then top_order = v.DisplayOrder end
+                end
+            end
+        end)
+        return "parent=" .. tostring(ScreenGui.Parent and ScreenGui.Parent:GetFullName())
+            .. " enabled=" .. tostring(ScreenGui.Enabled)
+            .. " display=" .. tostring(ScreenGui.DisplayOrder)
+            .. " siblings=" .. tostring(siblings) .. "/" .. tostring(top_order)
+            .. " orient=" .. _punkOrientationText()
+            .. " gui=" .. tostring(g.X) .. "x" .. tostring(g.Y)
+            .. " view=" .. tostring(vx) .. "x" .. tostring(vy)
+            .. " frame=" .. tostring(MainFrame.AbsoluteSize.X) .. "x"
+                .. tostring(MainFrame.AbsoluteSize.Y)
+            .. " at=" .. tostring(MainFrame.AbsolutePosition.X) .. ","
+                .. tostring(MainFrame.AbsolutePosition.Y)
+            .. " visible=" .. tostring(MainFrame.Visible)
+    end)
+    print("[PunkX] loader: window state (15s) "
+        .. (ok and state or ("probe failed: " .. tostring(state))))
+end)
+
+-- One-shot state report.  If the window is ever invisible again this
+-- line names the reason instead of leaving it to guesswork: a nil parent
+-- means the container dropped it, enabled=false means the key-failure
+-- guard fired, size=0x0 means the geometry was cleared, gui/view tells
+-- whether the GUI viewport matches the renderer, and a healthy report
+-- means the frame exists but is drawn elsewhere (z-order).
+task.delay(1, function()
+    local ok, state = pcall(function()
+        -- Rebuilding the container does not help: on device three fresh
+        -- ScreenGuis in a row all reported the same stale AbsoluteSize while
+        -- the camera reported a different viewport, so the mismatch lives in
+        -- the client's GUI viewport.  The watcher below only reports it.
+
+        if MainFrame.AbsoluteSize.X == 0 or MainFrame.AbsoluteSize.Y == 0 then
+            MainFrame.Visible = true
+            ScreenGui.Enabled = true
+            -- Ask the watchdog to place it again instead of forcing a
+            -- scale size here: this frame may belong in the safe layout.
+            _punkLayoutMode = nil
+        end
+
+        local view_x, view_y = -1, -1
+        pcall(function()
+            local ws = game:GetService("Workspace")
+            local cam = ws and ws.CurrentCamera
+            if cam then
+                view_x, view_y = cam.ViewportSize.X, cam.ViewportSize.Y
+            end
+        end)
+
+        return "parent=" .. tostring(ScreenGui.Parent and ScreenGui.Parent:GetFullName())
+            .. " enabled=" .. tostring(ScreenGui.Enabled)
+            .. " display=" .. tostring(ScreenGui.DisplayOrder)
+            .. " orient=" .. _punkOrientationText()
+            .. " gui=" .. tostring(ScreenGui.AbsoluteSize.X) .. "x" .. tostring(ScreenGui.AbsoluteSize.Y)
+            .. " view=" .. tostring(view_x) .. "x" .. tostring(view_y)
+            .. " frame=" .. tostring(MainFrame.AbsoluteSize.X) .. "x" .. tostring(MainFrame.AbsoluteSize.Y)
+            .. " at=" .. tostring(MainFrame.AbsolutePosition.X) .. "," .. tostring(MainFrame.AbsolutePosition.Y)
+            .. " visible=" .. tostring(MainFrame.Visible)
+    end)
+
+    print("[PunkX] loader: window state "
+        .. (ok and state or ("probe failed: " .. tostring(state))))
+end)
+
+-- // 🛡️ SAFE ANTI-AFK (Passive Mode) //
+-- Replaces "VirtualUser" to bypass BAC-7205
+task.spawn(function()
+    if getconnections then
+        for _, conn in pairs(getconnections(LocalPlayer.Idled)) do
+            conn:Disable()
+        end
+    else
+        -- Fallback: Just sit there (safest)
+        LocalPlayer.Idled:Connect(function() end)
+    end
+end)
