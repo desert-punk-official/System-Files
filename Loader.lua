@@ -443,15 +443,64 @@ local decisionSource = "none"
 local pendingSeedKey = nil
 local pendingSeedConfirmed = false
 
-local function recordServerAnswer(confirmed, key, source)
-    if not confirmed or loaderToken == nil then return end
-    if type(__punk_key_answer) ~= "function" then return end
-    if type(gethwid) ~= "function" then return end
+-- X-133(2)+(3): an answer with no token yet is HELD and retried, never dropped.
+--
+-- device_measured: recordServerAnswer used to `return` silently when
+-- loaderToken was nil, so a confirmation that arrived before the token existed
+-- was lost.  The synchronous path seeded the cache and the background path did
+-- not, which made the extension case look broken when it was simply discarded.
+local pendingAnswer = nil   -- { valid=, key=, source=, attempts= }
+
+local function dispatchAnswer(a)
+    if not a then return false end
+    if loaderToken == nil then
+        print("[PunkX] key: answer held source=" .. tostring(a.source)
+            .. " (no token yet; will retry)")
+        return false
+    end
+    if type(__punk_key_answer) ~= "function" then
+        print("[PunkX] key: answer dropped source=" .. tostring(a.source)
+            .. " (no native answer entry point)")
+        return false
+    end
+    if type(gethwid) ~= "function" then
+        print("[PunkX] key: answer dropped source=" .. tostring(a.source)
+            .. " (no gethwid)")
+        return false
+    end
 
     local okh, h = pcall(gethwid)
-    if not okh or type(h) ~= "string" or h == "" then return end
+    if not okh or type(h) ~= "string" or h == "" then
+        print("[PunkX] key: answer dropped source=" .. tostring(a.source)
+            .. " (empty hwid)")
+        return false
+    end
 
-    pcall(__punk_key_answer, loaderToken, source or "unknown", true, key, h)
+    -- X-134: state the token condition at the moment of dispatch, so the line
+    -- pairs with the native "answer attempt" line.
+    print("[PunkX] key: answer dispatch source=" .. tostring(a.source)
+        .. " token=present valid=" .. tostring(a.valid))
+
+    pcall(__punk_key_answer, loaderToken, a.source or "unknown", a.valid, a.key, h)
+    return true
+end
+
+local function queueAnswer(valid, key, source)
+    pendingAnswer = { valid = valid, key = key, source = source, attempts = 0 }
+    dispatchAnswer(pendingAnswer)
+end
+
+-- Called after a token is obtained, so anything held is delivered now.
+local function flushPendingAnswer()
+    if pendingAnswer == nil then return end
+    if dispatchAnswer(pendingAnswer) then
+        pendingAnswer = nil
+    end
+end
+
+local function recordServerAnswer(confirmed, key, source)
+    if not confirmed or key == nil then return end
+    queueAnswer(true, key, source or "unknown")
 end
 
 local function LaunchPunkX(passedKey, targetUrl, fallbacks, serverConfirmed)
@@ -472,6 +521,12 @@ local function LaunchPunkX(passedKey, targetUrl, fallbacks, serverConfirmed)
             folderToken = cap
             loaderToken = cap
         end
+    end
+
+    -- X-133(3): a token now exists, so deliver anything that arrived before it.
+    -- This is the retry that the silent `return` used to skip.
+    if loaderToken ~= nil then
+        flushPendingAnswer()
     end
 
     -- K-3: extend the cache only when a server answer is on record.
@@ -1121,10 +1176,13 @@ if saved then
                     if okh and type(h) == "string" then hwid = h end
                 end
 
-                if type(__punk_key_answer) ~= "function" or hwid == "" then
-                    print("[PunkX] key: background revalidation skipped ("
-                        .. (type(__punk_key_answer) ~= "function"
-                            and "no native answer" or "no hwid") .. ")")
+                -- X-133(2): do NOT gate the ASK on a token.  Ask the server
+                -- regardless; only the DISPATCH needs a capability, and
+                -- queueAnswer holds the result until one exists.  Skipping the
+                -- request because the token was missing is what made the
+                -- extension case unobservable.
+                if hwid == "" then
+                    print("[PunkX] key: background revalidation skipped (no hwid)")
                     return
                 end
 
@@ -1135,13 +1193,13 @@ if saved then
                 if ok2 and valid2 then
                     -- Valid: refresh the grace window.  A key extended on the
                     -- vendor site lands here and nobody is kicked for it.
-                    pcall(__punk_key_answer, folderToken, "background", true, saved, hwid)
+                    queueAnswer(true, saved, "background")
                 elseif ok2 then
                     -- A real "invalid" answer: drop the record so the next launch
                     -- asks again.  Deliberately NOT kicking a running session - a
                     -- vendor outage is indistinguishable from a crash to the
                     -- player, and the server stays the authority next launch.
-                    pcall(__punk_key_answer, folderToken, "background", false, saved, hwid)
+                    queueAnswer(false, saved, "background")
                 else
                     -- Transport error: NO answer, so no action and no deletion.
                     -- This is the case that must never lock a user.
