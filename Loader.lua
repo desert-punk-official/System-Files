@@ -724,17 +724,30 @@ end
 -- Without that, an async path and a silent sync fallback are indistinguishable in
 -- the log (X-160, and the same class as X-156).
 local function validateTransport(options)
-    local started = os.clock
-
     local ok, response = pcall(function()
         return request(options)
     end)
 
-    local went_async = (ok and type(response) == "table" and response.Async == true)
+    -- X-160: say WHY when it is not async.  "async=0 status=200" was honest but
+    -- not diagnosable: a request that fell back is indistinguishable from one
+    -- whose reply simply lacked the flag.
+    local is_table = type(response) == "table"
+    local went_async = (ok and is_table and response.Async == true)
+
+    local why = ""
+
+    if not ok then
+        why = " raised=" .. tostring(response)
+    elseif not is_table then
+        why = " returned=" .. type(response)
+    elseif response.Async == nil then
+        why = " no-flag"
+    end
 
     print("[auth] validate async=" .. (went_async and "1" or "0")
-        .. " status=" .. tostring(ok and type(response) == "table"
-            and response.StatusCode or "error"))
+        .. " status=" .. tostring(is_table and response.StatusCode or "n/a")
+        .. " native=" .. tostring(type(_punk_http_async))
+        .. why)
 
     if not ok then
         return nil
