@@ -364,7 +364,37 @@ end
 -- player must be able to tell "my key is no longer valid" from "the game
 -- crashed", which is why this exists as a modal rather than a log line - and
 -- why it offers a way back (Rejoin) instead of silently exiting.
-local function ShowKeyInvalidModal()
+-- X-151: the modal must name WHY the session was locked.
+--
+-- Every case used to say "no longer valid on the server", which is wrong for a
+-- locked-out user whose key is fine but bound elsewhere, and unhelpful for one
+-- whose key simply ran out.  "expired" needs no action but a new key; "hwid"
+-- needs the dashboard; "revoked" means the key itself is dead.
+local function keyReasonText(reason)
+    local r = tostring(reason or "")
+
+    if r == "expired" or r == "sync-expired" then
+        return "Your key has expired.\nRejoin to enter a new one."
+    end
+
+    if r == "hwid_mismatch" then
+        return "This key is bound to another device.\n"
+            .. "Reset the HWID binding, or use a key for this device."
+    end
+
+    if r == "corrupt" or r == "clock_rollback" then
+        return "This device's saved key data is invalid.\n"
+            .. "Rejoin to re-enter your key."
+    end
+
+    if r == "background" or r == "sync" then
+        return "This key has been revoked.\nRejoin to enter a new one."
+    end
+
+    return "This key is no longer valid.\nRejoin to enter a new one."
+end
+
+local function ShowKeyInvalidModal(reason)
     local parent = GetSecureParent()
 
     if not parent then
@@ -413,7 +443,8 @@ local function ShowKeyInvalidModal()
     title.Size = UDim2.new(1, 0, 0, 40)
     title.Position = UDim2.fromOffset(0, 12)
     title.BackgroundTransparency = 1
-    title.Text = "Key expired"
+    title.Text = (tostring(reason or "") == "hwid_mismatch")
+        and "Key not valid here" or "Key expired"
     title.Font = Enum.Font.SourceSansBold
     title.TextSize = 30
     title.TextColor3 = Color3.new(1, 1, 1)
@@ -432,8 +463,7 @@ local function ShowKeyInvalidModal()
     body.Size = UDim2.new(0.86, 0, 0, 132)
     body.Position = UDim2.new(0.07, 0, 0, 64)
     body.BackgroundTransparency = 1
-    body.Text = "Your key is no longer valid on the server.\n"
-        .. "Rejoin to enter a new one."
+    body.Text = keyReasonText(reason)
     body.Font = Enum.Font.SourceSans
     body.TextSize = 20
     body.TextWrapped = true
@@ -470,7 +500,7 @@ local function ShowKeyInvalidModal()
         end
     end)
 
-    print("[PunkX] key: invalid modal shown")
+    print("[PunkX] key: invalid modal shown reason=" .. tostring(reason))
 end
 
 local has_integrity = type(__punk_integrity) == "function"
@@ -650,15 +680,19 @@ local function lockSession(reason)
     print("[PunkX] key: SESSION LOCKED reason=" .. tostring(reason)
         .. " - executor withdrawn, modal follows")
 
-    local okModal, errModal = pcall(ShowKeyInvalidModal)
+    local okModal, errModal = pcall(ShowKeyInvalidModal, reason)
 
     if not okModal then
         print("[PunkX] key: invalid modal FAILED (" .. tostring(errModal) .. ")")
     end
 end
 
-local function queueAnswer(valid, key, source)
-    pendingAnswer = { valid = valid, key = key, source = source, attempts = 0 }
+-- `reason` is the decision branch that made this answer necessary (expired,
+-- hwid_mismatch, revoked, ...).  X-151: the modal names it, so a user whose key
+-- is merely bound elsewhere is not told their key is dead.
+local function queueAnswer(valid, key, source, reason)
+    pendingAnswer = { valid = valid, key = key, source = source,
+                      reason = reason, attempts = 0 }
 
     local delivered = dispatchAnswer(pendingAnswer)
 
@@ -666,7 +700,7 @@ local function queueAnswer(valid, key, source)
     -- missing token must not lock early, or a first launch would lock before the
     -- record is even written - and an unrecorded lock would repeat every launch.
     if delivered and not valid then
-        lockSession(source)
+        lockSession(reason or source)
     end
 end
 
@@ -699,7 +733,7 @@ end
 --
 -- Cancelled on session retire via rearmEpoch, so a stale loop cannot fire into a
 -- dead session.
-local function startRevalidationLoop(key, graceMs)
+local function startRevalidationLoop(key, graceMs, branch)
     local myEpoch = rearmEpoch
 
     task.spawn(function()
@@ -723,20 +757,33 @@ local function startRevalidationLoop(key, graceMs)
 
             if rearmEpoch ~= myEpoch then return end
 
+            -- X-144: identify the key in use.  Without this, "which key ran"
+            -- is unanswerable from the log - the same gap as a missing 00 build.
+            -- Only the first 9 characters and the last 4 are shown: enough to
+            -- tell two test keys apart, not enough to be a usable credential.
+            print("[PunkX] key: using " .. tostring(key):sub(1, 9) .. "..."
+                .. tostring(key):sub(-4))
+
+            -- X-148: bracket the check so its duration is measured natively on
+            -- the calling thread, not inferred in Lua.
+            if __punk_check_begin then pcall(__punk_check_begin) end
+
             local ok2, valid2 = pcall(function()
                 return KeyLib.Validate(key, false, true)
             end)
+
+            if __punk_check_end then pcall(__punk_check_end) end
 
             if rearmEpoch ~= myEpoch then return end
 
             if ok2 and valid2 then
                 -- Valid: the record is rewritten with a new expires_at.
-                queueAnswer(true, key, "background")
+                queueAnswer(true, key, "background", branch)
             elseif ok2 then
                 -- A parsed invalid: the server says this key is no longer good.
                 -- X-137/X-141: lock NOW, not next launch.  queueAnswer -> the one
                 -- lock handler.
-                queueAnswer(false, key, "background")
+                queueAnswer(false, key, "background", branch)
                 return
             else
                 -- Transport error: no answer, so no deletion and no lock.  Retry
@@ -747,7 +794,19 @@ local function startRevalidationLoop(key, graceMs)
                 continue
             end
 
-            local wait_s = math.max(1, math.floor(graceMs / 1000))
+            -- X-149: wait the interval the native side computed for this
+            -- answer, which is one hour normally and may be shorter when a key's
+            -- expiry is close.  Read it back each pass rather than trusting the
+            -- launch-time value, because a valid answer can change the deadline.
+            local next_ms = graceMs
+
+            if type(__punk_key_decide) == "function" then
+                local okd, _u, _b, ny, _s, _p = pcall(__punk_key_decide)
+                if okd and type(ny) == "number" and ny > 0 then next_ms = ny end
+            end
+
+            local wait_s = math.max(1, math.floor(next_ms / 1000))
+            print("[PunkX] key: next check in " .. tostring(wait_s) .. "s")
             task.wait(wait_s)
         end
     end)
@@ -1405,7 +1464,7 @@ if saved then
             -- X-140: re-arm.  A cached launch has NOT spoken to the server, so
             -- this loop is the only thing that will - every grace period, from
             -- now until the session retires.
-            startRevalidationLoop(saved, grace)
+            startRevalidationLoop(saved, grace, branch)
 
             -- serverConfirmed=false: this launch has NOT spoken to the server.
             -- The background revalidation above is what may extend the window.
@@ -1428,7 +1487,7 @@ if saved then
             -- X-140: this branch needs the loop too.  It is what a nostate start
             -- (and any first-ever launch) takes, and without it that session
             -- validated once and then never asked again.
-            startRevalidationLoop(saved, grace)
+            startRevalidationLoop(saved, grace, branch)
 
             if env_preference == "OLD" or env_preference == "STABLE" then LaunchPunkX(saved, Main_URL, FALLBACK_URLS.Main, true) ScreenGui:Destroy() return
             elseif env_preference == "NEW" then LaunchPunkX(saved, New_URL, FALLBACK_URLS.New, true) ScreenGui:Destroy() return end
@@ -1449,7 +1508,7 @@ if saved then
             -- would be a second lock implementation, which is what X-137 warned
             -- about.
             autoLogged = true
-            queueAnswer(false, saved, "sync")
+            queueAnswer(false, saved, "sync", branch)
         else
             -- Transport error: pcall failed, so there is no answer at all.
             -- Never lock on this - a flaky connection must not cost a key.
