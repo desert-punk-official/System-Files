@@ -786,20 +786,33 @@ local function startRevalidationLoop(key, graceMs, branch)
 
             if rearmEpoch ~= myEpoch then return end
 
-            if ok2 and valid2 then
-                -- Valid: the record is rewritten with a new expires_at.
+            -- X-168: THREE states, tested explicitly.
+            --
+            -- The old chain was `if ok2 and valid2 then ... elseif ok2 then lock`.
+            -- pcall returns ok2=true whenever Validate RETURNED, and Validate used
+            -- to return false for a transport failure - so a dropped connection
+            -- took the lock branch and kicked the player mid-game.  A timeout also
+            -- produces Success=false/StatusCode=0, so the same path was reachable
+            -- from a slow server.
+            --
+            --   valid == true   server said valid        -> refresh
+            --   valid == false  server PARSED a refusal  -> lock
+            --   valid == nil    no answer at all         -> retry, NEVER lock
+            --
+            -- nil must never fall through a bare `elseif ok2`.
+            if ok2 and valid2 == true then
                 queueAnswer(true, key, "background", branch)
-            elseif ok2 then
-                -- A parsed invalid: the server says this key is no longer good.
-                -- X-137/X-141: lock NOW, not next launch.  queueAnswer -> the one
+            elseif ok2 and valid2 == false then
+                -- A real parsed refusal.  X-137/X-141: lock now, via the one
                 -- lock handler.
                 queueAnswer(false, key, "background", branch)
                 return
             else
-                -- Transport error: no answer, so no deletion and no lock.  Retry
-                -- sooner than a full period, or a flaky minute would mean an hour
-                -- of no revalidation.
-                print("[PunkX] key: revalidate failed (transport) - retrying in 30s")
+                -- No answer: transport error, timeout, or an unparseable body.
+                -- Retry sooner than a full period; never delete, never lock.
+                print("[PunkX] key: no answer ("
+                    .. tostring(ok2 and tostring(valid2) or valid2)
+                    .. ") - retrying in 30s, not locking")
                 task.wait(30)
                 continue
             end
@@ -1486,7 +1499,7 @@ if saved then
             autoLogged = true
         else
         local success, valid, data = pcall(function() return KeyLib.Validate(saved, false, true) end)
-        if success and valid then 
+        if success and valid == true then 
             CURRENT_KEY = saved
             SetExpiryData(data)
             -- serverConfirmed=true: `valid` came from a parsed "Success"
@@ -1505,7 +1518,7 @@ if saved then
             KeyBox.Text = saved
             ShowLauncherMenu(false)
             autoLogged = true
-        elseif success then
+        elseif success and valid == false then
             -- X-136: the server PARSED an answer and it was not valid.
             --
             -- There was no else here, so a sync invalid fell through to
