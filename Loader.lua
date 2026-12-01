@@ -366,7 +366,13 @@ end
 -- why it offers a way back (Rejoin) instead of silently exiting.
 local function ShowKeyInvalidModal()
     local parent = GetSecureParent()
-    local old = parent and parent:FindFirstChild(GUI_RANDOM_NAME)
+
+    if not parent then
+        print("[PunkX] key: invalid modal has no parent (PlayerGui missing)")
+        return
+    end
+
+    local old = parent:FindFirstChild(GUI_RANDOM_NAME)
 
     if old then old:Destroy() end
 
@@ -636,8 +642,19 @@ local function lockSession(reason)
         if ScreenGui and ScreenGui.Destroy then ScreenGui:Destroy() end
     end)
 
-    print("[PunkX] key: session locked (" .. tostring(reason) .. ")")
-    ShowKeyInvalidModal()
+    -- Print BEFORE the UI work: device_measured, a revoked key locked a session
+    -- and emitted nothing at all, because the modal construction threw on a nil
+    -- parent before it could print.  A locked session that looks like a hang is
+    -- the worst possible presentation, so the decision is logged first and the
+    -- modal is best-effort.
+    print("[PunkX] key: SESSION LOCKED reason=" .. tostring(reason)
+        .. " - executor withdrawn, modal follows")
+
+    local okModal, errModal = pcall(ShowKeyInvalidModal)
+
+    if not okModal then
+        print("[PunkX] key: invalid modal FAILED (" .. tostring(errModal) .. ")")
+    end
 end
 
 local function queueAnswer(valid, key, source)
