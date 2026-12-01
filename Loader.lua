@@ -530,9 +530,18 @@ task.spawn(function()
     local ok, result = pcall(function()
         return loadstring(source)()
     end)
+
     if ok and result then
         success, KeyLib = true, result
+    else
+        -- X-145: the failure must be printed.  This used to say "see the error
+        -- above" while pcall had swallowed it, so an Auth load failure was
+        -- indistinguishable from the Auth fetch never returning - and the only
+        -- symptom was a key window that never appeared.
+        warn("[PUNK X] Auth load failed: "
+            .. tostring(ok and "returned " .. type(result) or result))
     end
+
     authLoaded = true
 end)
 
