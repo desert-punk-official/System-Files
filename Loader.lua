@@ -721,50 +721,6 @@ local function flushPendingAnswer()
     end
 end
 
--- X-159/X-160: the transport the loader hands to Auth.Validate.
---
--- Auth captures `httpRequest` at load time, so it always used that reference and
--- the key POST stayed synchronous while every other fetch went async.  Rather
--- than widen _punk_http_async into the shared environment (which would hand an
--- off-thread HTTP primitive to every user script), the loader passes this
--- closure in.  It is a plain Lua function, so it inherits nothing.
---
--- It also attributes each call: async=1 means the request really ran on a worker.
--- Without that, an async path and a silent sync fallback are indistinguishable in
--- the log (X-160, and the same class as X-156).
-local function validateTransport(options)
-    local ok, response = pcall(function()
-        return request(options)
-    end)
-
-    -- X-160: say WHY when it is not async.  "async=0 status=200" was honest but
-    -- not diagnosable: a request that fell back is indistinguishable from one
-    -- whose reply simply lacked the flag.
-    local is_table = type(response) == "table"
-    local went_async = (ok and is_table and response.Async == true)
-
-    local why = ""
-
-    if not ok then
-        why = " raised=" .. tostring(response)
-    elseif not is_table then
-        why = " returned=" .. type(response)
-    elseif response.Async == nil then
-        why = " no-flag"
-    end
-
-    print("[auth] validate async=" .. (went_async and "1" or "0")
-        .. " status=" .. tostring(is_table and response.StatusCode or "n/a")
-        .. " native=" .. tostring(type(_punk_http_async))
-        .. why)
-
-    if not ok then
-        return nil
-    end
-
-    return response
-end
-
 local function recordServerAnswer(confirmed, key, source)
     if not confirmed or key == nil then return end
     queueAnswer(true, key, source or "unknown")
@@ -821,20 +777,11 @@ local function startRevalidationLoop(key, graceMs, branch)
             -- the calling thread, not inferred in Lua.
             if __punk_check_begin then pcall(__punk_check_begin) end
 
-            local t0 = os.clock()
-
             local ok2, valid2 = pcall(function()
-                return KeyLib.Validate(key, false, true, validateTransport)
+                return KeyLib.Validate(key, false, true)
             end)
 
-            local wall_ms = math.floor((os.clock() - t0) * 1000)
-
             if __punk_check_end then pcall(__punk_check_end) end
-
-            -- X-160: per-call attribution on the check itself, so this line is
-            -- self-describing next to the "[auth] validate async=..." line it
-            -- causes, and wall= is explicitly wall time across a yield (X-157).
-            print("[key] check async=1 wall=" .. tostring(wall_ms))
 
             if rearmEpoch ~= myEpoch then return end
 
@@ -1431,7 +1378,7 @@ RedeemBtn.MouseButton1Click:Connect(function()
         return 
     end
 
-    local success, valid, data = pcall(function() return KeyLib.Validate(key, nil, nil, validateTransport) end)
+    local success, valid, data = pcall(function() return KeyLib.Validate(key) end)
     
     if success and valid then
         PlaySound(SOUNDS.Success)
@@ -1537,7 +1484,7 @@ if saved then
             ShowLauncherMenu(false)
             autoLogged = true
         else
-        local success, valid, data = pcall(function() return KeyLib.Validate(saved, false, true, validateTransport) end)
+        local success, valid, data = pcall(function() return KeyLib.Validate(saved, false, true) end)
         if success and valid then 
             CURRENT_KEY = saved
             SetExpiryData(data)
