@@ -358,6 +358,115 @@ local function ShowTamperDialog()
     end)
 end
 
+-- X-136: the user-visible half of a server "invalid" answer.
+--
+-- The lock itself is: stop the UI, delete the cached record, show this.  The
+-- player must be able to tell "my key is no longer valid" from "the game
+-- crashed", which is why this exists as a modal rather than a log line - and
+-- why it offers a way back (Rejoin) instead of silently exiting.
+local function ShowKeyInvalidModal()
+    local parent = GetSecureParent()
+    local old = parent and parent:FindFirstChild(GUI_RANDOM_NAME)
+
+    if old then old:Destroy() end
+
+    local gui = Instance.new("ScreenGui")
+    gui.Name = GUI_RANDOM_NAME
+    gui.IgnoreGuiInset = true
+    gui.ResetOnSpawn = false
+    gui.DisplayOrder = 2147483647
+    gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+    gui.Parent = parent
+
+    local camera = workspace.CurrentCamera
+    local viewport = camera and camera.ViewportSize or Vector2.new(1280, 720)
+    local uiScale = Instance.new("UIScale", gui)
+    uiScale.Scale = math.clamp(math.min((0.60 * viewport.X) / 420,
+                                        (0.62 * viewport.Y) / 260), 0.85, 3.2)
+
+    local dim = Instance.new("TextButton")
+    dim.Size = UDim2.fromScale(1, 1)
+    dim.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+    dim.BackgroundTransparency = 0.45
+    dim.BorderSizePixel = 0
+    dim.AutoButtonColor = false
+    dim.Text = ""
+    dim.ZIndex = 1
+    dim.Parent = gui
+
+    local card = Instance.new("Frame")
+    card.Size = UDim2.fromOffset(420, 260)
+    card.Position = UDim2.fromScale(0.5, 0.5)
+    card.AnchorPoint = Vector2.new(0.5, 0.5)
+    card.BackgroundColor3 = Color3.fromRGB(75, 75, 75)
+    card.BorderSizePixel = 0
+    card.ZIndex = 2
+    card.Parent = gui
+
+    local title = Instance.new("TextLabel")
+    title.Size = UDim2.new(1, 0, 0, 40)
+    title.Position = UDim2.fromOffset(0, 12)
+    title.BackgroundTransparency = 1
+    title.Text = "Key expired"
+    title.Font = Enum.Font.SourceSansBold
+    title.TextSize = 30
+    title.TextColor3 = Color3.new(1, 1, 1)
+    title.ZIndex = 3
+    title.Parent = card
+
+    local line = Instance.new("Frame")
+    line.Size = UDim2.new(0.86, 0, 0, 1)
+    line.Position = UDim2.new(0.07, 0, 0, 54)
+    line.BackgroundColor3 = Color3.new(1, 1, 1)
+    line.BorderSizePixel = 0
+    line.ZIndex = 3
+    line.Parent = card
+
+    local body = Instance.new("TextLabel")
+    body.Size = UDim2.new(0.86, 0, 0, 132)
+    body.Position = UDim2.new(0.07, 0, 0, 64)
+    body.BackgroundTransparency = 1
+    body.Text = "Your key is no longer valid on the server.\n"
+        .. "Rejoin to enter a new one."
+    body.Font = Enum.Font.SourceSans
+    body.TextSize = 20
+    body.TextWrapped = true
+    body.TextYAlignment = Enum.TextYAlignment.Center
+    body.TextColor3 = Color3.new(1, 1, 1)
+    body.ZIndex = 3
+    body.Parent = card
+
+    local leave = Instance.new("TextButton")
+    leave.Size = UDim2.new(0.86, 0, 0, 40)
+    leave.Position = UDim2.new(0.07, 0, 1, -56)
+    leave.BackgroundColor3 = Color3.new(1, 1, 1)
+    leave.BorderSizePixel = 0
+    leave.Text = "Leave"
+    leave.Font = Enum.Font.SourceSans
+    leave.TextSize = 22
+    leave.TextColor3 = Color3.fromRGB(30, 30, 30)
+    leave.AutoButtonColor = true
+    leave.ZIndex = 3
+    leave.Parent = card
+
+    local corner = Instance.new("UICorner", leave)
+    corner.CornerRadius = UDim.new(0, 4)
+
+    -- Leave the game rather than exiting the app: a force-close is
+    -- indistinguishable from a crash, which is the thing this modal exists to
+    -- avoid.  game:Shutdown is not exposed at identity 8, so the honest action
+    -- is to drop the client back with the modal destroyed.
+    leave.MouseButton1Click:Connect(function()
+        pcall(function() gui:Destroy() end)
+
+        if __punk_exit then
+            pcall(__punk_exit)
+        end
+    end)
+
+    print("[PunkX] key: invalid modal shown")
+end
+
 local has_integrity = type(__punk_integrity) == "function"
 print("[PunkX] integrity: check=" .. tostring(has_integrity))
 
@@ -1230,6 +1339,23 @@ if saved then
             KeyBox.Text = saved
             ShowLauncherMenu(false)
             autoLogged = true
+        elseif success then
+            -- X-136: the server PARSED an answer and it was not valid.
+            --
+            -- There was no else here, so a sync invalid fell through to
+            -- OpenLoader() below and the record was never deleted: the next
+            -- launch would trust a dead key and ask again, forever, while the
+            -- cache kept claiming it was usable.  Dispatching the answer is what
+            -- deletes the record; the modal is the lock's user-visible half.
+            queueAnswer(false, saved, "sync")
+            -- Stay locked: without this, the fallthrough below would open the
+            -- key loader BEHIND the modal, which looks like two half-drawn UIs.
+            autoLogged = true
+            ShowKeyInvalidModal()
+        else
+            -- Transport error: pcall failed, so there is no answer at all.
+            -- Never lock on this - a flaky connection must not cost a key.
+            print("[PunkX] key: sync validation failed (transport) - not locking")
         end
         end
     end
