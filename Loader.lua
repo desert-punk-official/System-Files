@@ -666,6 +666,76 @@ local function recordServerAnswer(confirmed, key, source)
     queueAnswer(true, key, source or "unknown")
 end
 
+-- X-140: the re-arm.  The grace window IS the period.
+--
+-- X-132 established that one-shot was not enough: the server was asked exactly
+-- once, at launch, and never again for the life of the process, so a key revoked
+-- mid-session kept working until the player happened to rejoin.
+--
+-- This is a FUNCTION rather than a block inside the cached branch because BOTH
+-- launch paths need it.  device_measured: a nostate start takes the sync path,
+-- which had no loop at all, so it went silent after its first validation - the
+-- exact case the X-140 acceptance run would have exercised.
+--
+-- One number, one meaning: `graceMs` is both "how long a cached answer is
+-- trusted" and "how often we ask".  Do not add a second interval.
+--
+-- Cancelled on session retire via rearmEpoch, so a stale loop cannot fire into a
+-- dead session.
+local function startRevalidationLoop(key, graceMs)
+    local myEpoch = rearmEpoch
+
+    task.spawn(function()
+        -- Small settle delay so the UI is up before the first request.
+        task.wait(2)
+
+        while rearmEpoch == myEpoch do
+            -- Auth keeps its own local getHWID(); ask the executor for the same
+            -- value it sends.  An empty hwid is useless to the cache (the record
+            -- is keyed on it).
+            local hwid = ""
+            if type(gethwid) == "function" then
+                local okh, h = pcall(gethwid)
+                if okh and type(h) == "string" then hwid = h end
+            end
+
+            if hwid == "" then
+                print("[PunkX] key: revalidate skipped (no hwid)")
+                return
+            end
+
+            if rearmEpoch ~= myEpoch then return end
+
+            local ok2, valid2 = pcall(function()
+                return KeyLib.Validate(key, false, true)
+            end)
+
+            if rearmEpoch ~= myEpoch then return end
+
+            if ok2 and valid2 then
+                -- Valid: the record is rewritten with a new expires_at.
+                queueAnswer(true, key, "background")
+            elseif ok2 then
+                -- A parsed invalid: the server says this key is no longer good.
+                -- X-137/X-141: lock NOW, not next launch.  queueAnswer -> the one
+                -- lock handler.
+                queueAnswer(false, key, "background")
+                return
+            else
+                -- Transport error: no answer, so no deletion and no lock.  Retry
+                -- sooner than a full period, or a flaky minute would mean an hour
+                -- of no revalidation.
+                print("[PunkX] key: revalidate failed (transport) - retrying in 30s")
+                task.wait(30)
+                continue
+            end
+
+            local wait_s = math.max(1, math.floor(graceMs / 1000))
+            task.wait(wait_s)
+        end
+    end)
+end
+
 local function LaunchPunkX(passedKey, targetUrl, fallbacks, serverConfirmed)
     -- Unlock the executor for this session.  The loader only reaches here
     -- after Panda auth accepted a key (or the dev key), so this is the one
@@ -1315,72 +1385,10 @@ if saved then
             -- not interrupt a running session.
             CURRENT_KEY = saved
 
-            -- X-140: the re-arm.  The grace window IS the period.
-            --
-            -- X-132 established that one-shot was not enough: the server was
-            -- asked exactly once, at launch, and never again for the life of the
-            -- process.  So a key revoked mid-session kept working until the
-            -- player happened to rejoin.  This loop asks again every grace
-            -- period, and each successful answer rewrites expires_at, so the
-            -- next attempt is scheduled from the value the server just gave.
-            --
-            -- One number, one meaning: `grace` is both "how long a cached answer
-            -- is trusted" and "how often we ask".  Do not add a second interval.
-            --
-            -- Cancelled on session retire (game left / place change) via
-            -- rearmEpoch, so a stale loop cannot fire into a dead session.
-            local myEpoch = rearmEpoch
-            task.spawn(function()
-                -- Small settle delay so the UI is up before the first request.
-                task.wait(2)
-
-                while rearmEpoch == myEpoch do
-                    -- Auth keeps its own local getHWID(); ask the executor for
-                    -- the same value it sends.  An empty hwid is useless to the
-                    -- cache (the record is keyed on it).
-                    local hwid = ""
-                    if type(gethwid) == "function" then
-                        local okh, h = pcall(gethwid)
-                        if okh and type(h) == "string" then hwid = h end
-                    end
-
-                    if hwid == "" then
-                        print("[PunkX] key: revalidate skipped (no hwid)")
-                        return
-                    end
-
-                    local ok2, valid2 = pcall(function()
-                        return KeyLib.Validate(saved, false, true)
-                    end)
-
-                    if rearmEpoch ~= myEpoch then return end
-
-                    if ok2 and valid2 then
-                        -- Valid: the record is rewritten and gets a new
-                        -- expires_at.  Everything stays as it is.
-                        queueAnswer(true, saved, "background")
-                    elseif ok2 then
-                        -- A parsed invalid: the server says this key is no
-                        -- longer good.  X-137/X-141: lock NOW, not next launch.
-                        queueAnswer(false, saved, "background")
-                        return
-                    else
-                        -- Transport error: no answer, so no deletion and no
-                        -- lock.  Retry sooner than a full grace period, or a
-                        -- flaky minute would mean an hour of no revalidation.
-                        print("[PunkX] key: revalidate failed (transport) - retrying in 30s")
-                        task.wait(30)
-                        continue
-                    end
-
-                    -- Sleep one grace period, then ask again.  Read the window
-                    -- from the native side each pass so an overridden run uses
-                    -- the override for its whole life.
-                    local wait_s = math.max(1, math.floor(grace / 1000))
-                    task.wait(wait_s)
-                end
-            end)
-
+            -- X-140: re-arm.  A cached launch has NOT spoken to the server, so
+            -- this loop is the only thing that will - every grace period, from
+            -- now until the session retires.
+            startRevalidationLoop(saved, grace)
 
             -- serverConfirmed=false: this launch has NOT spoken to the server.
             -- The background revalidation above is what may extend the window.
@@ -1399,6 +1407,12 @@ if saved then
             -- response, so extending the grace window here is truthful.  If the
             -- cache refused (expired/rollback/copied) this is the path that
             -- repairs it.
+            --
+            -- X-140: this branch needs the loop too.  It is what a nostate start
+            -- (and any first-ever launch) takes, and without it that session
+            -- validated once and then never asked again.
+            startRevalidationLoop(saved, grace)
+
             if env_preference == "OLD" or env_preference == "STABLE" then LaunchPunkX(saved, Main_URL, FALLBACK_URLS.Main, true) ScreenGui:Destroy() return
             elseif env_preference == "NEW" then LaunchPunkX(saved, New_URL, FALLBACK_URLS.New, true) ScreenGui:Destroy() return end
             OpenLoader()
