@@ -529,6 +529,15 @@ _G.PUNK_X_AUTH = KeyLib
 -- never getgenv/_G, which every user script can read.
 local loaderToken = nil
 
+-- X-140: bumped whenever a session retires, so a scheduled revalidation loop
+-- from the previous session stops instead of firing into a dead one.
+local rearmEpoch = 0
+
+-- The Punk UI handle, forward-declared.  lockSession() needs to close
+-- over this exact local: a `local ScreenGui` created later would be a
+-- different variable, and the teardown would silently destroy nothing.
+local ScreenGui = nil
+
 -- X-123: where the launch decision came from ("none" | "sync"), set by
 -- the auto-login branch.  Declared here so the log line and any later
 -- claim can be attributed rather than assumed.
@@ -594,9 +603,54 @@ local function dispatchAnswer(a)
     return true
 end
 
+-- X-137 / X-141: THE lock.  One implementation, both paths.
+--
+-- The operator requirement was "when it runs out, the executor shuts down and the
+-- user is immediately kicked".  Before this, the background path deleted the
+-- record and said "locks-next-launch", so a revoked key kept working for the rest
+-- of the session - up to a full grace period, and with a re-arm in place that is
+-- by design mid-session rather than an edge case.
+--
+-- Concretely "lock" means: stop the re-arm loop, unpark nothing new (autoexec
+-- stays gated because authorized is cleared), destroy the Punk UI so no script
+-- surface remains, show the modal, and leave the game itself running - a
+-- force-close is indistinguishable from a crash, which is exactly what this modal
+-- exists to prevent.  The player rejoins to re-key.
+local lockedByAnswer = false
+
+local function lockSession(reason)
+    if lockedByAnswer then return end          -- idempotent: two paths, one lock
+
+    lockedByAnswer = true
+
+    -- Stop the re-arm loop first, so nothing re-enters while we tear down.
+    rearmEpoch = rearmEpoch + 1
+
+    -- Withdraw the executor for this session.  __punk_lock is the existing
+    -- primitive that re-gates autoexec and the in-app execute path.
+    if __punk_lock then pcall(__punk_lock) end
+
+    -- Destroy the Punk UI.  Guarded because this runs from a spawned thread and
+    -- the ScreenGui may already be gone.
+    pcall(function()
+        if ScreenGui and ScreenGui.Destroy then ScreenGui:Destroy() end
+    end)
+
+    print("[PunkX] key: session locked (" .. tostring(reason) .. ")")
+    ShowKeyInvalidModal()
+end
+
 local function queueAnswer(valid, key, source)
     pendingAnswer = { valid = valid, key = key, source = source, attempts = 0 }
-    dispatchAnswer(pendingAnswer)
+
+    local delivered = dispatchAnswer(pendingAnswer)
+
+    -- An INVALID answer locks once it is actually recorded.  Holding it for a
+    -- missing token must not lock early, or a first launch would lock before the
+    -- record is even written - and an unrecorded lock would repeat every launch.
+    if delivered and not valid then
+        lockSession(source)
+    end
 end
 
 -- Called after a token is obtained, so anything held is delivered now.
@@ -758,7 +812,7 @@ for _, v in pairs(parent:GetChildren()) do
     end
 end
 
-local ScreenGui = Instance.new("ScreenGui")
+ScreenGui = Instance.new("ScreenGui")
 ScreenGui.Name = GUI_RANDOM_NAME -- Randomized Name
 -- Properties first, parent last.  Roblox's respawn reset only spares a
 -- ScreenGui whose ResetOnSpawn is already false when it enters PlayerGui,
@@ -1261,60 +1315,72 @@ if saved then
             -- not interrupt a running session.
             CURRENT_KEY = saved
 
-            -- X-132: the background revalidation MUST be spawned BEFORE the
-            -- launch branch below.
+            -- X-140: the re-arm.  The grace window IS the period.
             --
-            -- Both branches of that branch end in `return`, and env_preference is
-            -- "NEW" on every real install, so when this spawn sat after them it
-            -- was unreachable in the configuration users actually run.  That is
-            -- why revalidate=0 appeared on every cached line all night and why
-            -- the extension case was never observed - not a slow timer, and not
-            -- something a key rebind would have fixed.
+            -- X-132 established that one-shot was not enough: the server was
+            -- asked exactly once, at launch, and never again for the life of the
+            -- process.  So a key revoked mid-session kept working until the
+            -- player happened to rejoin.  This loop asks again every grace
+            -- period, and each successful answer rewrites expires_at, so the
+            -- next attempt is scheduled from the value the server just gave.
+            --
+            -- One number, one meaning: `grace` is both "how long a cached answer
+            -- is trusted" and "how often we ask".  Do not add a second interval.
+            --
+            -- Cancelled on session retire (game left / place change) via
+            -- rearmEpoch, so a stale loop cannot fire into a dead session.
+            local myEpoch = rearmEpoch
             task.spawn(function()
-                -- Off the join path: the UI is up and the game is running, so
-                -- this costs the player nothing.
+                -- Small settle delay so the UI is up before the first request.
                 task.wait(2)
 
-                -- Auth keeps its own local getHWID(), so ask the executor for the
-                -- same value it would send.  An empty hwid is useless to the
-                -- cache (the record is keyed on it) and __punk_key_answer refuses
-                -- it rather than writing a record no other launch could verify.
-                local hwid = ""
-                if type(gethwid) == "function" then
-                    local okh, h = pcall(gethwid)
-                    if okh and type(h) == "string" then hwid = h end
-                end
+                while rearmEpoch == myEpoch do
+                    -- Auth keeps its own local getHWID(); ask the executor for
+                    -- the same value it sends.  An empty hwid is useless to the
+                    -- cache (the record is keyed on it).
+                    local hwid = ""
+                    if type(gethwid) == "function" then
+                        local okh, h = pcall(gethwid)
+                        if okh and type(h) == "string" then hwid = h end
+                    end
 
-                -- X-133(2): do NOT gate the ASK on a token.  Ask the server
-                -- regardless; only the DISPATCH needs a capability, and
-                -- queueAnswer holds the result until one exists.  Skipping the
-                -- request because the token was missing is what made the
-                -- extension case unobservable.
-                if hwid == "" then
-                    print("[PunkX] key: background revalidation skipped (no hwid)")
-                    return
-                end
+                    if hwid == "" then
+                        print("[PunkX] key: revalidate skipped (no hwid)")
+                        return
+                    end
 
-                local ok2, valid2 = pcall(function()
-                    return KeyLib.Validate(saved, false, true)
-                end)
+                    local ok2, valid2 = pcall(function()
+                        return KeyLib.Validate(saved, false, true)
+                    end)
 
-                if ok2 and valid2 then
-                    -- Valid: refresh the grace window.  A key extended on the
-                    -- vendor site lands here and nobody is kicked for it.
-                    queueAnswer(true, saved, "background")
-                elseif ok2 then
-                    -- A real "invalid" answer: drop the record so the next launch
-                    -- asks again.  Deliberately NOT kicking a running session - a
-                    -- vendor outage is indistinguishable from a crash to the
-                    -- player, and the server stays the authority next launch.
-                    queueAnswer(false, saved, "background")
-                else
-                    -- Transport error: NO answer, so no action and no deletion.
-                    -- This is the case that must never lock a user.
-                    print("[PunkX] key: background revalidation failed (transport) - no action")
+                    if rearmEpoch ~= myEpoch then return end
+
+                    if ok2 and valid2 then
+                        -- Valid: the record is rewritten and gets a new
+                        -- expires_at.  Everything stays as it is.
+                        queueAnswer(true, saved, "background")
+                    elseif ok2 then
+                        -- A parsed invalid: the server says this key is no
+                        -- longer good.  X-137/X-141: lock NOW, not next launch.
+                        queueAnswer(false, saved, "background")
+                        return
+                    else
+                        -- Transport error: no answer, so no deletion and no
+                        -- lock.  Retry sooner than a full grace period, or a
+                        -- flaky minute would mean an hour of no revalidation.
+                        print("[PunkX] key: revalidate failed (transport) - retrying in 30s")
+                        task.wait(30)
+                        continue
+                    end
+
+                    -- Sleep one grace period, then ask again.  Read the window
+                    -- from the native side each pass so an overridden run uses
+                    -- the override for its whole life.
+                    local wait_s = math.max(1, math.floor(grace / 1000))
+                    task.wait(wait_s)
                 end
             end)
+
 
             -- serverConfirmed=false: this launch has NOT spoken to the server.
             -- The background revalidation above is what may extend the window.
@@ -1347,11 +1413,12 @@ if saved then
             -- launch would trust a dead key and ask again, forever, while the
             -- cache kept claiming it was usable.  Dispatching the answer is what
             -- deletes the record; the modal is the lock's user-visible half.
-            queueAnswer(false, saved, "sync")
-            -- Stay locked: without this, the fallthrough below would open the
-            -- key loader BEHIND the modal, which looks like two half-drawn UIs.
+            -- One lock, both paths: queueAnswer -> lockSession tears down the UI
+            -- and shows the modal.  Calling ShowKeyInvalidModal here as well
+            -- would be a second lock implementation, which is what X-137 warned
+            -- about.
             autoLogged = true
-            ShowKeyInvalidModal()
+            queueAnswer(false, saved, "sync")
         else
             -- Transport error: pcall failed, so there is no answer at all.
             -- Never lock on this - a flaky connection must not cost a key.
@@ -1681,6 +1748,7 @@ end)
 -- accumulator keeps the work at once per second.
 local _punkLastTick = 0
 local _punkWatchMode = nil
+local _punkRetired = false
 
 game:GetService("RunService").Heartbeat:Connect(function()
     local now = os.time()
@@ -1690,7 +1758,17 @@ game:GetService("RunService").Heartbeat:Connect(function()
 
     -- CloseLoader() destroys the container when the UI takes over, so
     -- this is a normal end of life, not an error.
-    if ScreenGui.Parent == nil then return end
+    if ScreenGui == nil or ScreenGui.Parent == nil then
+        -- X-140(5): the session retired.  Bump the epoch so any scheduled
+        -- revalidation loop stops instead of firing into a dead session; the
+        -- next launch re-arms from whatever record exists then.
+        if not _punkRetired then
+            _punkRetired = true
+            rearmEpoch = rearmEpoch + 1
+            print("[PunkX] key: session retired, revalidation cancelled")
+        end
+        return
+    end
 
     local top = _punkTopLayer()
 
