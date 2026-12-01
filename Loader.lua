@@ -1096,51 +1096,67 @@ if saved then
             -- the join path.  A key extended on the vendor site therefore does
             -- not interrupt a running session.
             CURRENT_KEY = saved
-            -- serverConfirmed=false: this launch has NOT spoken to the server.
-            -- The background revalidation below is what may extend the window.
-            if env_preference == "OLD" or env_preference == "STABLE" then LaunchPunkX(saved, Main_URL, FALLBACK_URLS.Main, false) ScreenGui:Destroy() return
-            elseif env_preference == "NEW" then LaunchPunkX(saved, New_URL, FALLBACK_URLS.New, false) ScreenGui:Destroy() return end
-            OpenLoader()
-            KeyBox.Text = saved
-            ShowLauncherMenu(false)
-            autoLogged = true
 
+            -- X-132: the background revalidation MUST be spawned BEFORE the
+            -- launch branch below.
+            --
+            -- Both branches of that branch end in `return`, and env_preference is
+            -- "NEW" on every real install, so when this spawn sat after them it
+            -- was unreachable in the configuration users actually run.  That is
+            -- why revalidate=0 appeared on every cached line all night and why
+            -- the extension case was never observed - not a slow timer, and not
+            -- something a key rebind would have fixed.
             task.spawn(function()
-                -- Off the join path: the UI is already up and the game is
-                -- running, so this costs the player nothing.
+                -- Off the join path: the UI is up and the game is running, so
+                -- this costs the player nothing.
                 task.wait(2)
 
                 -- Auth keeps its own local getHWID(), so ask the executor for the
-                -- same value it would send to the server.  An empty hwid is
-                -- useless to the cache (the record is keyed on it), and
-                -- __punk_key_answer refuses it rather than writing a record that
-                -- no other launch could verify.
+                -- same value it would send.  An empty hwid is useless to the
+                -- cache (the record is keyed on it) and __punk_key_answer refuses
+                -- it rather than writing a record no other launch could verify.
                 local hwid = ""
                 if type(gethwid) == "function" then
                     local okh, h = pcall(gethwid)
                     if okh and type(h) == "string" then hwid = h end
                 end
 
-                local ok2, valid2, data2 = pcall(function() return KeyLib.Validate(saved, false, true) end)
-
                 if type(__punk_key_answer) ~= "function" or hwid == "" then
+                    print("[PunkX] key: background revalidation skipped ("
+                        .. (type(__punk_key_answer) ~= "function"
+                            and "no native answer" or "no hwid") .. ")")
                     return
                 end
+
+                local ok2, valid2 = pcall(function()
+                    return KeyLib.Validate(saved, false, true)
+                end)
 
                 if ok2 and valid2 then
                     -- Valid: refresh the grace window.  A key extended on the
                     -- vendor site lands here and nobody is kicked for it.
                     pcall(__punk_key_answer, folderToken, "background", true, saved, hwid)
                 elseif ok2 then
-                    -- A real "invalid" answer: drop the record so the next
-                    -- launch asks again.  Deliberately NOT kicking a running
-                    -- session - a vendor-side outage is indistinguishable from a
-                    -- crash to the player, and the server stays the authority on
-                    -- the next launch.
+                    -- A real "invalid" answer: drop the record so the next launch
+                    -- asks again.  Deliberately NOT kicking a running session - a
+                    -- vendor outage is indistinguishable from a crash to the
+                    -- player, and the server stays the authority next launch.
                     pcall(__punk_key_answer, folderToken, "background", false, saved, hwid)
+                else
+                    -- Transport error: NO answer, so no action and no deletion.
+                    -- This is the case that must never lock a user.
+                    print("[PunkX] key: background revalidation failed (transport) - no action")
                 end
-                -- ok2 == false is a transport error: no answer, so no action.
             end)
+
+            -- serverConfirmed=false: this launch has NOT spoken to the server.
+            -- The background revalidation above is what may extend the window.
+            if env_preference == "OLD" or env_preference == "STABLE" then LaunchPunkX(saved, Main_URL, FALLBACK_URLS.Main, false) ScreenGui:Destroy() return
+            elseif env_preference == "NEW" then LaunchPunkX(saved, New_URL, FALLBACK_URLS.New, false) ScreenGui:Destroy() return end
+            OpenLoader()
+            KeyBox.Text = saved
+            ShowLauncherMenu(false)
+            autoLogged = true
         else
         local success, valid, data = pcall(function() return KeyLib.Validate(saved, false, true) end)
         if success and valid then 
