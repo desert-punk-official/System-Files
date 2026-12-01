@@ -420,6 +420,11 @@ _G.PUNK_X_AUTH = KeyLib
 -- never getgenv/_G, which every user script can read.
 local loaderToken = nil
 
+-- X-123: where the launch decision came from ("none" | "sync"), set by
+-- the auto-login branch.  Declared here so the log line and any later
+-- claim can be attributed rather than assumed.
+local decisionSource = "none"
+
 -- Seeds the record ONLY when the server has actually answered.
 --
 -- device_measured: an earlier version of this seeded unconditionally inside
@@ -438,7 +443,7 @@ local loaderToken = nil
 local pendingSeedKey = nil
 local pendingSeedConfirmed = false
 
-local function recordServerAnswer(confirmed, key)
+local function recordServerAnswer(confirmed, key, source)
     if not confirmed or loaderToken == nil then return end
     if type(__punk_key_answer) ~= "function" then return end
     if type(gethwid) ~= "function" then return end
@@ -446,7 +451,7 @@ local function recordServerAnswer(confirmed, key)
     local okh, h = pcall(gethwid)
     if not okh or type(h) ~= "string" or h == "" then return end
 
-    pcall(__punk_key_answer, loaderToken, true, key, h)
+    pcall(__punk_key_answer, loaderToken, source or "unknown", true, key, h)
 end
 
 local function LaunchPunkX(passedKey, targetUrl, fallbacks, serverConfirmed)
@@ -474,8 +479,18 @@ local function LaunchPunkX(passedKey, targetUrl, fallbacks, serverConfirmed)
     -- serverConfirmed comes from the caller (a parsed "Success" this launch), or
     -- from pendingSeed* (Redeem confirmed it before the token existed).  A cached
     -- branch has neither, so it cannot extend its own window.
+    --
+    -- X-123: the source is "sync" when this launch parsed the answer before
+    -- unlocking, and "pending" when Redeem parsed it earlier (before the token
+    -- existed).  Either way the line names where the answer came from.
     if serverConfirmed or pendingSeedConfirmed then
-        recordServerAnswer(true, passedKey)
+        local origin = "sync"
+
+        if not serverConfirmed and pendingSeedConfirmed then
+            origin = "pending"
+        end
+
+        recordServerAnswer(true, passedKey, origin)
         pendingSeedKey = nil
         pendingSeedConfirmed = false
     end
@@ -1062,10 +1077,17 @@ if saved then
         local unlock, branch, grace = true, "native-missing", 3600000
 
         if type(__punk_key_decide) == "function" then
-            local ok, u, b, g = pcall(__punk_key_decide)
+            local ok, u, b, g, src = pcall(__punk_key_decide)
             if ok and type(u) == "boolean" then
                 unlock, branch = u, tostring(b)
                 if type(g) == "number" and g > 0 then grace = g end
+                decisionSource = tostring(src)
+                -- One line that states what decided this launch and what it
+                -- implies.  source=none means nothing was asked (cached);
+                -- source=sync means the next step is a server question.
+                print("[PunkX] key: branch=" .. branch
+                    .. " unlock=" .. tostring(unlock)
+                    .. " source=" .. decisionSource)
             end
         end
 
@@ -1108,14 +1130,14 @@ if saved then
                 if ok2 and valid2 then
                     -- Valid: refresh the grace window.  A key extended on the
                     -- vendor site lands here and nobody is kicked for it.
-                    pcall(__punk_key_answer, folderToken, true, saved, hwid)
+                    pcall(__punk_key_answer, folderToken, "background", true, saved, hwid)
                 elseif ok2 then
                     -- A real "invalid" answer: drop the record so the next
                     -- launch asks again.  Deliberately NOT kicking a running
                     -- session - a vendor-side outage is indistinguishable from a
                     -- crash to the player, and the server stays the authority on
                     -- the next launch.
-                    pcall(__punk_key_answer, folderToken, false, saved, hwid)
+                    pcall(__punk_key_answer, folderToken, "background", false, saved, hwid)
                 end
                 -- ok2 == false is a transport error: no answer, so no action.
             end)
