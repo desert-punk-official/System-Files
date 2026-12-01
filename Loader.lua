@@ -57,8 +57,8 @@ local WORKER_BASE  = "https://edge-9f2c.qqedge9f2c.workers.dev"
 local WORKER_TOKEN = "k=9f4c2a7e1b8d0356c4a9e2f7b1d86053"
 local KeyLogic_URL = WORKER_BASE.."/a?"..WORKER_TOKEN.."&t="..tostring(os.time())
 local Main_URL     = WORKER_BASE.."/m?"..WORKER_TOKEN.."&t="..tostring(os.time())
-local New_URL      = WORKER_BASE.."/n?"..WORKER_TOKEN.."&t="..tostring(os.time())
-local Beta_URL     = WORKER_BASE.."/b?"..WORKER_TOKEN.."&t="..tostring(os.time())
+local New_URL      = WORKER_BASE.."/n?"..WORKER_TOKEN
+local Beta_URL     = WORKER_BASE.."/b?"..WORKER_TOKEN
 
 local FALLBACK_URLS = {
     Auth = {
@@ -79,8 +79,18 @@ local FALLBACK_URLS = {
     },
 }
 
+-- A cache-buster must change on EVERY run, and os.time() does not: two
+-- relaunches in the same second produce the same value, so the device
+-- HTTP layer replays the cached body.  Measured: three deploys in a row all
+-- fetched the same stale build because every URL carried t=1796085190.
+-- os.clock() adds sub-second precision and a counter makes a collision
+-- impossible even within one launch.
+local boot_nonce = tostring(os.time()) .. "-" ..
+    tostring(math.floor((os.clock() % 1) * 1000000))
+
 local function cacheBust(url)
-    return url..(url:find("?", 1, true) and "&" or "?").."t="..tostring(os.time())
+    boot_nonce = boot_nonce .. "x"
+    return url..(url:find("?", 1, true) and "&" or "?").."t="..boot_nonce
 end
 
 -- Try each source in order and return the first non-empty body.  `pcall`
@@ -88,7 +98,12 @@ end
 -- an empty string is treated the same as a failure because loadstring(nil)
 -- and loadstring("") both hide which host failed.
 local function fetchSource(label, primary, fallbacks)
-    local urls = { primary }
+    -- The PRIMARY must be cache-busted too.  It used to be the only URL
+    -- without a buster, because New_URL carried &t=os.time() inline; once
+    -- that moved into cacheBust() the primary lost its buster entirely and
+    -- the device replayed a stale UI from its own HTTP cache while the edge
+    -- was already serving the new one.
+    local urls = { cacheBust(primary) }
 
     for _, url in ipairs(fallbacks or {}) do
         table.insert(urls, cacheBust(url))
@@ -397,12 +412,73 @@ _G.PUNK_X_AUTH = KeyLib
 
 -- // HELPER FUNCTIONS //
 
-local function LaunchPunkX(passedKey, targetUrl, fallbacks)
+-- K-1 / K-3: the folder + key-cache capability, loader scope.
+--
+-- It has to outlive LaunchPunkX: __punk_key_decide runs in the auto-login branch
+-- BEFORE the UI is launched, so a token local to LaunchPunkX would still be nil
+-- there and every decision would be refused.  Deliberately a loader-chunk local,
+-- never getgenv/_G, which every user script can read.
+local loaderToken = nil
+
+-- Seeds the record ONLY when the server has actually answered.
+--
+-- device_measured: an earlier version of this seeded unconditionally inside
+-- LaunchPunkX, which logged "server valid - record refreshed" one second BEFORE
+-- the response arrived.  Two consequences, both real:
+--   1. the log claimed a confirmation that had not happened, so the background
+--      revalidation was unobservable;
+--   2. store() stamps expires_at = now + grace, so relaunching without network
+--      would have refreshed its own grace window forever and never needed the
+--      server again - which is precisely what the window exists to prevent.
+-- Only a real answer may extend the window, so the caller must say so.
+--
+-- `pendingSeed*` carries a confirmation that happened BEFORE the token existed
+-- (the Redeem path validates the key, then shows the menu; the token is minted
+-- later by __punk_authorize).  Without it a first-ever launch could never seed.
+local pendingSeedKey = nil
+local pendingSeedConfirmed = false
+
+local function recordServerAnswer(confirmed, key)
+    if not confirmed or loaderToken == nil then return end
+    if type(__punk_key_answer) ~= "function" then return end
+    if type(gethwid) ~= "function" then return end
+
+    local okh, h = pcall(gethwid)
+    if not okh or type(h) ~= "string" or h == "" then return end
+
+    pcall(__punk_key_answer, loaderToken, true, key, h)
+end
+
+local function LaunchPunkX(passedKey, targetUrl, fallbacks, serverConfirmed)
     -- Unlock the executor for this session.  The loader only reaches here
     -- after Panda auth accepted a key (or the dev key), so this is the one
     -- moment autoexec may start running.  __punk_authorize is native; if it
     -- is missing the call is skipped rather than erroring.
-    if __punk_authorize then pcall(__punk_authorize) end
+    --
+    -- K-1: it also returns the folder-access token, which is the loader's only
+    -- way to reach PunkX/autoexec, PunkX/scripts and PunkX/rconsole (the Lua
+    -- sandbox is jailed to PunkX/workspace and must stay that way).  Keep it in
+    -- a local that the launched chunk closes over.  Never put it in getgenv or
+    -- _G: those are visible to every user script.
+    local folderToken = loaderToken
+    if __punk_authorize then
+        local ok, cap = pcall(__punk_authorize)
+        if ok and type(cap) == "string" and #cap > 0 then
+            folderToken = cap
+            loaderToken = cap
+        end
+    end
+
+    -- K-3: extend the cache only when a server answer is on record.
+    --
+    -- serverConfirmed comes from the caller (a parsed "Success" this launch), or
+    -- from pendingSeed* (Redeem confirmed it before the token existed).  A cached
+    -- branch has neither, so it cannot extend its own window.
+    if serverConfirmed or pendingSeedConfirmed then
+        recordServerAnswer(true, passedKey)
+        pendingSeedKey = nil
+        pendingSeedConfirmed = false
+    end
     if getgenv then getgenv().PUNK_X_KEY = passedKey end
     _G.PUNK_X_KEY = passedKey 
     
@@ -436,8 +512,15 @@ local function LaunchPunkX(passedKey, targetUrl, fallbacks)
             Notify("Punk X", "Syntax Error in Script")
             return
         end
-        
-        local run_success, run_err = pcall(func)
+
+        -- K-1: hand the folder token to the UI chunk as a chunk argument.
+        --
+        -- Not through getgenv()/_G: those tables are shared with every user
+        -- script, and a credential parked there is readable by anything that
+        -- runs while the chunk executes.  A vararg stays on the chunk's own
+        -- stack, and Beta keeps it in a local closure for the session.
+        local run_success, run_err = pcall(func, folderToken)
+
         if not run_success then
             warn("[PUNK X] UI execution failed: " .. tostring(run_err))
             Notify("Punk X", "Execution Failed")
@@ -915,6 +998,18 @@ RedeemBtn.MouseButton1Click:Connect(function()
         SetExpiryData(data)
         Notify("Punk X", "Access Granted!", 2)
         CURRENT_KEY = key
+
+        -- K-3: this is a confirmed server answer, and it is the only place a
+        -- FIRST-EVER launch can seed the cache.  Redeem validates and then shows
+        -- the menu without launching, so the record used to appear only on the
+        -- next launch's request - which made branch=missing the permanent state
+        -- of a healthy install.  The token does not exist yet here (it is minted
+        -- by __punk_authorize inside LaunchPunkX), so the seed is deferred to
+        -- the moment the UI actually launches, which is what sets CURRENT_KEY
+        -- and then asks for a launch.
+        pendingSeedKey = key
+        pendingSeedConfirmed = true
+
         ShowLauncherMenu(false)
     else
         PlaySound(SOUNDS.Error)
@@ -960,16 +1055,86 @@ if saved then
         ShowLauncherMenu(true)
         autoLogged = true
     else
-        local success, valid, data = pcall(function() return KeyLib.Validate(saved, false, true) end)
-        if success and valid then 
+        -- K-3: ask the native cache before spending a network round trip in the
+        -- join path (measured: p_hub = 2311 ms / 11 stalls when validation ran
+        -- inline).  The cache never decides validity - it only decides whether
+        -- the server must be asked NOW or can be asked in the background.
+        local unlock, branch, grace = true, "native-missing", 3600000
+
+        if type(__punk_key_decide) == "function" then
+            local ok, u, b, g = pcall(__punk_key_decide)
+            if ok and type(u) == "boolean" then
+                unlock, branch = u, tostring(b)
+                if type(g) == "number" and g > 0 then grace = g end
+            end
+        end
+
+        if unlock then
+            -- Cached answer is fresh: start now, and let the server catch up off
+            -- the join path.  A key extended on the vendor site therefore does
+            -- not interrupt a running session.
             CURRENT_KEY = saved
-            SetExpiryData(data)
-            if env_preference == "OLD" or env_preference == "STABLE" then LaunchPunkX(saved, Main_URL, FALLBACK_URLS.Main) ScreenGui:Destroy() return
-            elseif env_preference == "NEW" then LaunchPunkX(saved, New_URL, FALLBACK_URLS.New) ScreenGui:Destroy() return end
+            -- serverConfirmed=false: this launch has NOT spoken to the server.
+            -- The background revalidation below is what may extend the window.
+            if env_preference == "OLD" or env_preference == "STABLE" then LaunchPunkX(saved, Main_URL, FALLBACK_URLS.Main, false) ScreenGui:Destroy() return
+            elseif env_preference == "NEW" then LaunchPunkX(saved, New_URL, FALLBACK_URLS.New, false) ScreenGui:Destroy() return end
             OpenLoader()
             KeyBox.Text = saved
             ShowLauncherMenu(false)
             autoLogged = true
+
+            task.spawn(function()
+                -- Off the join path: the UI is already up and the game is
+                -- running, so this costs the player nothing.
+                task.wait(2)
+
+                -- Auth keeps its own local getHWID(), so ask the executor for the
+                -- same value it would send to the server.  An empty hwid is
+                -- useless to the cache (the record is keyed on it), and
+                -- __punk_key_answer refuses it rather than writing a record that
+                -- no other launch could verify.
+                local hwid = ""
+                if type(gethwid) == "function" then
+                    local okh, h = pcall(gethwid)
+                    if okh and type(h) == "string" then hwid = h end
+                end
+
+                local ok2, valid2, data2 = pcall(function() return KeyLib.Validate(saved, false, true) end)
+
+                if type(__punk_key_answer) ~= "function" or hwid == "" then
+                    return
+                end
+
+                if ok2 and valid2 then
+                    -- Valid: refresh the grace window.  A key extended on the
+                    -- vendor site lands here and nobody is kicked for it.
+                    pcall(__punk_key_answer, folderToken, true, saved, hwid)
+                elseif ok2 then
+                    -- A real "invalid" answer: drop the record so the next
+                    -- launch asks again.  Deliberately NOT kicking a running
+                    -- session - a vendor-side outage is indistinguishable from a
+                    -- crash to the player, and the server stays the authority on
+                    -- the next launch.
+                    pcall(__punk_key_answer, folderToken, false, saved, hwid)
+                end
+                -- ok2 == false is a transport error: no answer, so no action.
+            end)
+        else
+        local success, valid, data = pcall(function() return KeyLib.Validate(saved, false, true) end)
+        if success and valid then 
+            CURRENT_KEY = saved
+            SetExpiryData(data)
+            -- serverConfirmed=true: `valid` came from a parsed "Success"
+            -- response, so extending the grace window here is truthful.  If the
+            -- cache refused (expired/rollback/copied) this is the path that
+            -- repairs it.
+            if env_preference == "OLD" or env_preference == "STABLE" then LaunchPunkX(saved, Main_URL, FALLBACK_URLS.Main, true) ScreenGui:Destroy() return
+            elseif env_preference == "NEW" then LaunchPunkX(saved, New_URL, FALLBACK_URLS.New, true) ScreenGui:Destroy() return end
+            OpenLoader()
+            KeyBox.Text = saved
+            ShowLauncherMenu(false)
+            autoLogged = true
+        end
         end
     end
 end
