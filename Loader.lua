@@ -778,7 +778,8 @@ local function startRevalidationLoop(key, graceMs, branch)
             if __punk_check_begin then pcall(__punk_check_begin) end
 
             local ok2, valid2 = pcall(function()
-                return KeyLib.Validate(key, false, true)
+                -- X-163: the scheduler variant - safe here because the pump is live.
+                return KeyLib.Validate(key, false, true, request_wait)
             end)
 
             if __punk_check_end then pcall(__punk_check_end) end
