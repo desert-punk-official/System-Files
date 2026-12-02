@@ -749,6 +749,16 @@ local function startRevalidationLoop(key, graceMs, branch)
         -- Small settle delay so the UI is up before the first request.
         task.wait(2)
 
+        -- X-170: consecutive no-answer counter.
+        --
+        -- While X-169 was open every check ran to its 15 s deadline and then
+        -- retried at 30 s, so one user generated roughly 1,900 requests a day
+        -- instead of 24.  A broken endpoint must not spend the operator's
+        -- quota at 45 s intervals forever, so a streak of no-answer backs off
+        -- 30 / 60 / 120 / 300 s and then holds at check_interval.  The first
+        -- success resets it.
+        local consecutiveNoAnswer = 0
+
         while rearmEpoch == myEpoch do
             -- Auth keeps its own local getHWID(); ask the executor for the same
             -- value it sends.  An empty hwid is useless to the cache (the record
@@ -801,6 +811,9 @@ local function startRevalidationLoop(key, graceMs, branch)
             --
             -- nil must never fall through a bare `elseif ok2`.
             if ok2 and valid2 == true then
+                -- A real answer ends the streak, so the next failure starts
+                -- backing off from 30 s again rather than from the cap.
+                consecutiveNoAnswer = 0
                 queueAnswer(true, key, "background", branch)
             elseif ok2 and valid2 == false then
                 -- A real parsed refusal.  X-137/X-141: lock now, via the one
@@ -809,11 +822,27 @@ local function startRevalidationLoop(key, graceMs, branch)
                 return
             else
                 -- No answer: transport error, timeout, or an unparseable body.
-                -- Retry sooner than a full period; never delete, never lock.
+                -- Never delete, never lock - and do not hammer the endpoint.
+                consecutiveNoAnswer = consecutiveNoAnswer + 1
+
+                local retry_s = 30
+
+                if consecutiveNoAnswer >= 2 then retry_s = 60 end
+                if consecutiveNoAnswer >= 3 then retry_s = 120 end
+                if consecutiveNoAnswer >= 4 then retry_s = 300 end
+
+                -- Never retry faster than the normal interval, and never
+                -- slower than it either: once the streak reaches the cap the
+                -- loop is behaving like a normal period again.
+                local interval_s = math.max(1, math.floor(graceMs / 1000))
+                if retry_s > interval_s then retry_s = interval_s end
+
                 print("[PunkX] key: no answer ("
                     .. tostring(ok2 and tostring(valid2) or valid2)
-                    .. ") - retrying in 30s, not locking")
-                task.wait(30)
+                    .. ") - not locking")
+                print("[PunkX] key: retry in " .. tostring(retry_s)
+                    .. "s (no answer x" .. tostring(consecutiveNoAnswer) .. ")")
+                task.wait(retry_s)
                 continue
             end
 
