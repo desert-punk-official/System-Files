@@ -912,6 +912,14 @@ local function LaunchPunkX(passedKey, targetUrl, fallbacks, serverConfirmed)
     end
     if getgenv then getgenv().PUNK_X_KEY = passedKey end
     _G.PUNK_X_KEY = passedKey 
+
+    -- X-181: this launch is already authorized - either a parsed Success in
+    -- the sync branch, or a trusted record plus __punk_authorize.  Mark the key
+    -- so New.lua does not repeat the check.  That repeat was a second POST per
+    -- launch, and its call path used the BLOCKING transport: measured at
+    -- 9434 ms on the script thread (X-182), which lost frames.
+    if getgenv then getgenv().PUNK_X_VERIFIED_KEY = passedKey end
+    _G.PUNK_X_VERIFIED_KEY = passedKey
     
     Notify("Punk X", "Launching Script...") 
 
