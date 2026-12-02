@@ -853,7 +853,7 @@ local function startRevalidationLoop(key, graceMs, branch)
             local next_ms = graceMs
 
             if type(__punk_key_decide) == "function" then
-                local okd, _u, _b, ny, _s, _p = pcall(__punk_key_decide)
+                local okd, _u, _b, ny, _s, _p = pcall(__punk_key_decide, hwid)
                 if okd and type(ny) == "number" and ny > 0 then next_ms = ny end
             end
 
@@ -1492,8 +1492,18 @@ if saved then
         -- the server must be asked NOW or can be asked in the background.
         local unlock, branch, grace = true, "native-missing", 3600000
 
+        -- X-176: hand the native side this device's hwid so a record copied
+        -- from another phone is refused here, not trusted until the server is
+        -- asked.  A missing gethwid leaves the binding unchecked, and the
+        -- native line then says binding=absent rather than claiming a check.
+        local deviceHwid = nil
+        if type(gethwid) == "function" then
+            local okh, h = pcall(gethwid)
+            if okh and type(h) == "string" and h ~= "" then deviceHwid = h end
+        end
+
         if type(__punk_key_decide) == "function" then
-            local ok, u, b, g, src = pcall(__punk_key_decide)
+            local ok, u, b, g, src = pcall(__punk_key_decide, deviceHwid)
             if ok and type(u) == "boolean" then
                 unlock, branch = u, tostring(b)
                 if type(g) == "number" and g > 0 then grace = g end
