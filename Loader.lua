@@ -914,12 +914,14 @@ local function LaunchPunkX(passedKey, targetUrl, fallbacks, serverConfirmed)
     _G.PUNK_X_KEY = passedKey 
 
     -- X-181: this launch is already authorized - either a parsed Success in
-    -- the sync branch, or a trusted record plus __punk_authorize.  Mark the key
-    -- so New.lua does not repeat the check.  That repeat was a second POST per
-    -- launch, and its call path used the BLOCKING transport: measured at
-    -- 9434 ms on the script thread (X-182), which lost frames.
-    if getgenv then getgenv().PUNK_X_VERIFIED_KEY = passedKey end
-    _G.PUNK_X_VERIFIED_KEY = passedKey
+    -- the sync branch, or a trusted record plus __punk_authorize.  New.lua
+    -- reads that from __punk_key_decide() (unlock=1, source=none) instead of
+    -- repeating the check.
+    --
+    -- X-183: the pre-fix second POST's wall time is not in a surviving log
+    -- (the 21:38 run's log was replaced at 22:16:35), so it is not quoted
+    -- here.  That path is blocking by construction: httpRequest is synchronous
+    -- on the script thread and the call site passed no requestFn.
     
     Notify("Punk X", "Launching Script...") 
 
