@@ -1527,6 +1527,42 @@ if saved then
             ShowLauncherMenu(false)
             autoLogged = true
         else
+        -- X-171: a record whose tag does not verify is NOT this device's
+        -- record - it is the state a state.bin copied from another phone is in.
+        --
+        -- Do not run the sync validation and then unlock on a valid answer:
+        -- that opens the executor on a file that was copied here.  Lock, name
+        -- the case, and leave the record deleted (the native side deletes it
+        -- when the tag fails).  The next launch takes branch=missing and
+        -- reseeds from the server through the normal path.
+        --
+        -- __punk_authorize is never called on this path, so no token exists and
+        -- __punk_key_answer cannot rewrite the record this session - by design,
+        -- not by accident.
+        if branch == "hwid_mismatch" then
+            autoLogged = true
+            lockSession("hwid_mismatch")
+
+            -- Liveness only: the answer is logged, never applied.  This is what
+            -- separates "this file is not mine" from "this key is dead", which
+            -- is the distinction the modal exists to make.
+            task.spawn(function()
+                local okv, validv = pcall(function()
+                    return KeyLib.Validate(saved, false, true, request_wait)
+                end)
+
+                if okv and validv == true then
+                    print("[PunkX] key: liveness=alive (record was foreign; "
+                        .. "next launch reseeds)")
+                elseif okv and validv == false then
+                    print("[PunkX] key: liveness=refused (the key is dead too)")
+                else
+                    print("[PunkX] key: liveness=no-answer (record stays deleted)")
+                end
+            end)
+            return
+        end
+
         local success, valid, data = pcall(function() return KeyLib.Validate(saved, false, true) end)
         if success and valid == true then 
             CURRENT_KEY = saved
