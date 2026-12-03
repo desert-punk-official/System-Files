@@ -742,12 +742,23 @@ end
 --
 -- Cancelled on session retire via rearmEpoch, so a stale loop cannot fire into a
 -- dead session.
-local function startRevalidationLoop(key, graceMs, branch)
+local function startRevalidationLoop(key, graceMs, branch, alreadyAnswered)
     local myEpoch = rearmEpoch
 
     task.spawn(function()
-        -- Small settle delay so the UI is up before the first request.
-        task.wait(2)
+        if alreadyAnswered then
+            -- X-187: the loader just paid a sync POST for this launch.  The
+            -- first loop check would be a second POST seconds later; wait the
+            -- interval already computed instead.  A cached launch has not
+            -- spoken to the server, so it still settles and checks in 2 s.
+            local first_s = math.max(1, math.floor(graceMs / 1000))
+            print("[PunkX] key: launch answered by the server - first loop check in "
+                .. tostring(first_s) .. "s")
+            task.wait(first_s)
+        else
+            -- Small settle delay so the UI is up before the first request.
+            task.wait(2)
+        end
 
         -- X-170: consecutive no-answer counter.
         --
@@ -1595,7 +1606,10 @@ if saved then
             -- X-140: this branch needs the loop too.  It is what a nostate start
             -- (and any first-ever launch) takes, and without it that session
             -- validated once and then never asked again.
-            startRevalidationLoop(saved, grace, branch)
+            --
+            -- X-187: this launch just got a parsed Success, so the loop waits
+            -- one interval instead of firing a second POST two seconds later.
+            startRevalidationLoop(saved, grace, branch, true)
 
             if env_preference == "OLD" or env_preference == "STABLE" then LaunchPunkX(saved, Main_URL, FALLBACK_URLS.Main, true) ScreenGui:Destroy() return
             elseif env_preference == "NEW" then LaunchPunkX(saved, New_URL, FALLBACK_URLS.New, true) ScreenGui:Destroy() return end
