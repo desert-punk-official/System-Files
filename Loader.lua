@@ -394,6 +394,19 @@ local function keyReasonText(reason)
     return "This key is no longer valid.\nRejoin to enter a new one."
 end
 
+-- X-189: the modal must name the cause.  Call sites used to pass the branch
+-- directly, so a mid-session revocation (branch "cached") fell through to the
+-- generic string and "background"/"sync" were unreachable.  A specific cause
+-- passes through; anything else is a source-level refusal (revocation).
+local function answerReason(branch, source)
+    if branch == "expired" or branch == "hwid_mismatch"
+        or branch == "corrupt" or branch == "clock_rollback" then
+        return branch
+    end
+
+    return source
+end
+
 local function ShowKeyInvalidModal(reason)
     local parent = GetSecureParent()
 
@@ -605,6 +618,8 @@ local decisionSource = "none"
 -- later by __punk_authorize).  Without it a first-ever launch could never seed.
 local pendingSeedKey = nil
 local pendingSeedConfirmed = false
+-- X-188 B-lite: a null Expire_Date on the Redeem answer means 0 (permanent).
+local pendingSeedExpiresAt = nil
 
 -- X-133(2)+(3): an answer with no token yet is HELD and retried, never dropped.
 --
@@ -616,7 +631,10 @@ local pendingAnswer = nil   -- { valid=, key=, source=, attempts= }
 
 local function dispatchAnswer(a)
     if not a then return false end
-    if loaderToken == nil then
+    -- X-190: only a VALID answer needs the loader token.  A refusal deletes
+    -- trust, so it must go through even when the loader never authorized this
+    -- session (a sync refusal happens before __punk_authorize).
+    if loaderToken == nil and a.valid then
         print("[PunkX] key: answer held source=" .. tostring(a.source)
             .. " (no token yet; will retry)")
         return false
@@ -642,9 +660,16 @@ local function dispatchAnswer(a)
     -- X-134: state the token condition at the moment of dispatch, so the line
     -- pairs with the native "answer attempt" line.
     print("[PunkX] key: answer dispatch source=" .. tostring(a.source)
-        .. " token=present valid=" .. tostring(a.valid))
+        .. " token=" .. ((loaderToken ~= nil) and "present" or "absent")
+        .. " valid=" .. tostring(a.valid))
 
-    pcall(__punk_key_answer, loaderToken, a.source or "unknown", a.valid, a.key, h)
+    if a.expiresAt ~= nil then
+        pcall(__punk_key_answer, loaderToken or "", a.source or "unknown",
+            a.valid, a.key, h, a.expiresAt)
+    else
+        pcall(__punk_key_answer, loaderToken or "", a.source or "unknown",
+            a.valid, a.key, h)
+    end
     return true
 end
 
@@ -699,16 +724,17 @@ end
 -- `reason` is the decision branch that made this answer necessary (expired,
 -- hwid_mismatch, revoked, ...).  X-151: the modal names it, so a user whose key
 -- is merely bound elsewhere is not told their key is dead.
-local function queueAnswer(valid, key, source, reason)
+local function queueAnswer(valid, key, source, reason, expiresAt)
     pendingAnswer = { valid = valid, key = key, source = source,
-                      reason = reason, attempts = 0 }
+                      reason = reason, attempts = 0, expiresAt = expiresAt }
 
     local delivered = dispatchAnswer(pendingAnswer)
 
-    -- An INVALID answer locks once it is actually recorded.  Holding it for a
-    -- missing token must not lock early, or a first launch would lock before the
-    -- record is even written - and an unrecorded lock would repeat every launch.
-    if delivered and not valid then
+    -- X-190: the lock is the user-visible half and must not depend on delivery.
+    -- Delivery is a record-write concern (a valid answer needs the token); a
+    -- refusal has no token to wait for and must still lock, or the user is left
+    -- in the game with no PunkX surface at all.
+    if not valid then
         lockSession(reason or source)
     end
 end
@@ -721,9 +747,9 @@ local function flushPendingAnswer()
     end
 end
 
-local function recordServerAnswer(confirmed, key, source)
+local function recordServerAnswer(confirmed, key, source, expiresAt)
     if not confirmed or key == nil then return end
-    queueAnswer(true, key, source or "unknown")
+    queueAnswer(true, key, source or "unknown", nil, expiresAt)
 end
 
 -- X-140: the re-arm.  The grace window IS the period.
@@ -798,7 +824,7 @@ local function startRevalidationLoop(key, graceMs, branch, alreadyAnswered)
             -- the calling thread, not inferred in Lua.
             if __punk_check_begin then pcall(__punk_check_begin) end
 
-            local ok2, valid2 = pcall(function()
+            local ok2, valid2, data2 = pcall(function()
                 -- X-163: the scheduler variant - safe here because the pump is live.
                 return KeyLib.Validate(key, false, true, request_wait)
             end)
@@ -825,11 +851,21 @@ local function startRevalidationLoop(key, graceMs, branch, alreadyAnswered)
                 -- A real answer ends the streak, so the next failure starts
                 -- backing off from 30 s again rather than from the cap.
                 consecutiveNoAnswer = 0
-                queueAnswer(true, key, "background", branch)
+
+                -- X-188 B-lite: a null Expire_Date means no expiry, so pass 0
+                -- and let the record be permanent.  An expiring key keeps the
+                -- 5-argument call (one-hour lease, revocation bound unchanged).
+                local bgExpires = nil
+                if type(data2) == "table" and data2.expireDate == nil then
+                    bgExpires = 0
+                end
+
+                queueAnswer(true, key, "background", branch, bgExpires)
             elseif ok2 and valid2 == false then
                 -- A real parsed refusal.  X-137/X-141: lock now, via the one
                 -- lock handler.
-                queueAnswer(false, key, "background", branch)
+                queueAnswer(false, key, "background",
+                    answerReason(branch, "background"))
                 return
             else
                 -- No answer: transport error, timeout, or an unparseable body.
@@ -875,7 +911,8 @@ local function startRevalidationLoop(key, graceMs, branch, alreadyAnswered)
     end)
 end
 
-local function LaunchPunkX(passedKey, targetUrl, fallbacks, serverConfirmed)
+local function LaunchPunkX(passedKey, targetUrl, fallbacks, serverConfirmed,
+    answerExpiresAt)
     -- Unlock the executor for this session.  The loader only reaches here
     -- after Panda auth accepted a key (or the dev key), so this is the one
     -- moment autoexec may start running.  __punk_authorize is native; if it
@@ -912,14 +949,17 @@ local function LaunchPunkX(passedKey, targetUrl, fallbacks, serverConfirmed)
     -- existed).  Either way the line names where the answer came from.
     if serverConfirmed or pendingSeedConfirmed then
         local origin = "sync"
+        local seedExpiresAt = answerExpiresAt
 
         if not serverConfirmed and pendingSeedConfirmed then
             origin = "pending"
+            seedExpiresAt = pendingSeedExpiresAt
         end
 
-        recordServerAnswer(true, passedKey, origin)
+        recordServerAnswer(true, passedKey, origin, seedExpiresAt)
         pendingSeedKey = nil
         pendingSeedConfirmed = false
+        pendingSeedExpiresAt = nil
     end
     if getgenv then getgenv().PUNK_X_KEY = passedKey end
     _G.PUNK_X_KEY = passedKey 
@@ -1461,6 +1501,10 @@ RedeemBtn.MouseButton1Click:Connect(function()
         -- and then asks for a launch.
         pendingSeedKey = key
         pendingSeedConfirmed = true
+        pendingSeedExpiresAt = nil
+        if type(data) == "table" and data.expireDate == nil then
+            pendingSeedExpiresAt = 0
+        end
 
         ShowLauncherMenu(false)
     else
@@ -1598,6 +1642,12 @@ if saved then
         if success and valid == true then 
             CURRENT_KEY = saved
             SetExpiryData(data)
+
+            -- X-188 B-lite: null Expire_Date -> 0 (permanent record).
+            local syncExpiresAt = nil
+            if type(data) == "table" and data.expireDate == nil then
+                syncExpiresAt = 0
+            end
             -- serverConfirmed=true: `valid` came from a parsed "Success"
             -- response, so extending the grace window here is truthful.  If the
             -- cache refused (expired/rollback/copied) this is the path that
@@ -1611,8 +1661,8 @@ if saved then
             -- one interval instead of firing a second POST two seconds later.
             startRevalidationLoop(saved, grace, branch, true)
 
-            if env_preference == "OLD" or env_preference == "STABLE" then LaunchPunkX(saved, Main_URL, FALLBACK_URLS.Main, true) ScreenGui:Destroy() return
-            elseif env_preference == "NEW" then LaunchPunkX(saved, New_URL, FALLBACK_URLS.New, true) ScreenGui:Destroy() return end
+            if env_preference == "OLD" or env_preference == "STABLE" then LaunchPunkX(saved, Main_URL, FALLBACK_URLS.Main, true, syncExpiresAt) ScreenGui:Destroy() return
+            elseif env_preference == "NEW" then LaunchPunkX(saved, New_URL, FALLBACK_URLS.New, true, syncExpiresAt) ScreenGui:Destroy() return end
             OpenLoader()
             KeyBox.Text = saved
             ShowLauncherMenu(false)
@@ -1630,7 +1680,7 @@ if saved then
             -- would be a second lock implementation, which is what X-137 warned
             -- about.
             autoLogged = true
-            queueAnswer(false, saved, "sync", branch)
+            queueAnswer(false, saved, "sync", answerReason(branch, "sync"))
         else
             -- Transport error: pcall failed, so there is no answer at all.
             -- Never lock on this - a flaky connection must not cost a key.
