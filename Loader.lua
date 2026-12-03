@@ -394,6 +394,20 @@ local function keyReasonText(reason)
     return "This key is no longer valid.\nRejoin to enter a new one."
 end
 
+-- X-189: the heading must name the same cause as the body.  The old two-way
+-- expression only knew hwid_mismatch, so a revocation was headed "Key expired"
+-- above "This key has been revoked." (device screenshot, 03:16:09).
+local function keyReasonTitle(reason)
+    local r = tostring(reason or "")
+
+    if r == "hwid_mismatch" then return "Key not valid here" end
+    if r == "expired" or r == "sync-expired" then return "Key expired" end
+    if r == "corrupt" or r == "clock_rollback" then return "Key data invalid" end
+    if r == "background" or r == "sync" then return "Key revoked" end
+
+    return "Key not valid"
+end
+
 -- X-189: the modal must name the cause.  Call sites used to pass the branch
 -- directly, so a mid-session revocation (branch "cached") fell through to the
 -- generic string and "background"/"sync" were unreachable.  A specific cause
@@ -456,8 +470,7 @@ local function ShowKeyInvalidModal(reason)
     title.Size = UDim2.new(1, 0, 0, 40)
     title.Position = UDim2.fromOffset(0, 12)
     title.BackgroundTransparency = 1
-    title.Text = (tostring(reason or "") == "hwid_mismatch")
-        and "Key not valid here" or "Key expired"
+    title.Text = keyReasonTitle(reason)
     title.Font = Enum.Font.SourceSansBold
     title.TextSize = 30
     title.TextColor3 = Color3.new(1, 1, 1)
