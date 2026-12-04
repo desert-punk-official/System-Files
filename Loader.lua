@@ -48,6 +48,14 @@ local SECRET_DEV_KEY = "PUNK-X-8B29-4F1A-9C3D-7E11"
 local KEY_FILE_NAME = "Punk-X-Files/punk-x-key.txt"
 local ENV_FILE_NAME = "Punk-X-Files/punk-x-env.txt"
 
+-- X-201: Panda's Expire_Date is wall-clock time in the panel's zone.  That
+-- zone is set by the service owner, so it is a constant, not a device guess.
+-- This is what makes the string interpretable at all.
+-- DST: if the panel zone observes DST this is off by an hour for part of the
+-- year.  A one-hour error can only lengthen the wait or fall back to the
+-- interval (remaining <= 0); it can never produce a short wait.
+local PANEL_UTC_OFFSET_HOURS = 1
+
 -- URLs
 -- Worker is primary.  GitHub (raw, then jsDelivr) is a failure-only
 -- fallback: it is only contacted when the Worker answers non-2xx, returns
@@ -843,19 +851,14 @@ local function parseExpireDateMs(s)
         hour = hh, min = mi, sec = 0,
     }
 
-    -- device_measured (03:38): os.date is LOCAL (+0800) while os.time(table)
-    -- reads the fields as UTC, so this roundtrip is the offset that turns a
-    -- local civil time into an epoch.
-    --
-    -- X-199: this reads the PANEL's wall clock as the DEVICE's local time.
-    -- The string carries no zone and the response carries no server time, so
-    -- the two cannot be reconciled.  The cap is exact only when both zones
-    -- match; otherwise the instant is wrong and capWaitToExpiry falls back to
-    -- the interval.  Measured 2026-12-05 07:02:51 (+0800 device, panel UTC+1):
-    -- panel=12/05/26_00:46 is 07:46 device, parsed as 00:46 device,
-    -- parsed_in=-22611 s, cap=none, 3600 s wait.  Do not add a zone guess.
-    local offset = os.time(os.date("*t")) - os.time()
-    local epoch = os.time(t) - offset
+    -- X-201: Expire_Date is panel wall clock.  The panel's zone is a service
+    -- constant (PANEL_UTC_OFFSET_HOURS), not the device's zone.  Measured
+    -- 2026-12-05 07:02:51 (+0800 device, panel UTC+1): the old device-offset
+    -- conversion put 12/05/26_00:46 6 h 16 min in the past (parsed_in=-22611);
+    -- subtracting the panel offset puts the same string at 07:46 device.
+    -- DST: a one-hour error can only lengthen the wait or hit the interval
+    -- fallback, never shorten it.
+    local epoch = os.time(t) - PANEL_UTC_OFFSET_HOURS * 3600
 
     if type(epoch) ~= "number" then return nil end
     return epoch * 1000
@@ -1172,7 +1175,17 @@ local function SetExpiryData(data)
     local isPremium = false
     
     if data and type(data) == "table" then
-        if data.expireDate then expiryText = data.expireDate end
+        if data.expireDate then
+            -- X-201: show the parsed instant in device-local 12-hour time;
+            -- New.lua/Main.lua read PUNK_X_EXPIRY and inherit this format.
+            local expiry_ms = parseExpireDateMs(data.expireDate)
+            if expiry_ms then
+                expiryText = os.date("%b %d, %Y %I:%M %p",
+                    math.floor(expiry_ms / 1000))
+            else
+                expiryText = data.expireDate
+            end
+        end
         if data.isPremium then isPremium = data.isPremium end
         if data.Key_Information and data.Key_Information.expiresAt then expiryText = data.Key_Information.expiresAt end
     end
