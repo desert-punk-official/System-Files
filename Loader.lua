@@ -701,7 +701,40 @@ end
 -- exists to prevent.  The player rejoins to re-key.
 local lockedByAnswer = false
 
-local function lockSession(reason)
+-- X-197: a server decision about the key deletes the saved key; the absence of
+-- an answer deletes nothing (X-193 returns nil for 429/5xx).  Leave is
+-- __punk_exit -> std::_Exit(0), so nothing after the modal runs.  Without this,
+-- "Rejoin to enter a new one" was false and every rejoin repeated the lock.
+local function deleteSavedKey()
+    if type(delfile) ~= "function" then
+        print("[PunkX] key: saved key not deleted (no delfile)")
+        return
+    end
+
+    -- Current location, then the legacy one the migration path still reads.
+    for _, path in ipairs({ "Punk-X-Files/punk-x-key.txt", "punk-x-key.txt" }) do
+        local present = true
+
+        if type(isfile) == "function" then
+            local okf, v = pcall(isfile, path)
+            present = okf and v and true or false
+        end
+
+        if not present then
+            print("[PunkX] key: saved key absent (" .. path .. ")")
+        else
+            local ok, err = pcall(delfile, path)
+            if ok then
+                print("[PunkX] key: saved key deleted (" .. path .. ")")
+            else
+                print("[PunkX] key: saved key delete failed (" .. path .. "): "
+                    .. tostring(err))
+            end
+        end
+    end
+end
+
+local function lockSession(reason, serverDecision)
     if lockedByAnswer then return end          -- idempotent: two paths, one lock
 
     lockedByAnswer = true
@@ -727,6 +760,12 @@ local function lockSession(reason)
     print("[PunkX] key: SESSION LOCKED reason=" .. tostring(reason)
         .. " - executor withdrawn, modal follows")
 
+    -- X-197: before the modal, because Leave exits the process and a modal
+    -- failure must not leave a dead key on disk.
+    if serverDecision then
+        deleteSavedKey()
+    end
+
     local okModal, errModal = pcall(ShowKeyInvalidModal, reason)
 
     if not okModal then
@@ -748,7 +787,7 @@ local function queueAnswer(valid, key, source, reason, expiresAt)
     -- refusal has no token to wait for and must still lock, or the user is left
     -- in the game with no PunkX surface at all.
     if not valid then
-        lockSession(reason or source)
+        lockSession(reason or source, true)
     end
 end
 
@@ -781,7 +820,58 @@ end
 --
 -- Cancelled on session retire via rearmEpoch, so a stale loop cannot fire into a
 -- dead session.
-local function startRevalidationLoop(key, graceMs, branch, alreadyAnswered)
+-- X-196: begin
+-- Expire_Date is "MM/DD/YY_HH:MM" in local time (X-192).  The record only
+-- stores a one-hour lease, so the native pre-expiry check can never see a 24 h
+-- key's boundary; this is where the real one is read.
+local function parseExpireDateMs(s)
+    if type(s) ~= "string" then return nil end
+
+    local mm, dd, yy, hh, mi = s:match("^(%d%d)/(%d%d)/(%d%d)_(%d%d):(%d%d)$")
+    if not mm then return nil end
+
+    mm, dd, hh, mi = tonumber(mm), tonumber(dd), tonumber(hh), tonumber(mi)
+
+    -- Range-check before os.time(): it normalises 13/40 into a real date, and
+    -- a normalised nonsense value would pass the plausibility window.
+    if mm < 1 or mm > 12 or dd < 1 or dd > 31 or hh > 23 or mi > 59 then
+        return nil
+    end
+
+    local t = {
+        year = 2000 + tonumber(yy), month = mm, day = dd,
+        hour = hh, min = mi, sec = 0,
+    }
+
+    -- device_measured (03:38): os.date is LOCAL (+0800) while os.time(table)
+    -- reads the fields as UTC, so this roundtrip is the offset that turns a
+    -- local civil time into an epoch.
+    local offset = os.time(os.date("*t")) - os.time()
+    local epoch = os.time(t) - offset
+
+    if type(epoch) ~= "number" then return nil end
+    return epoch * 1000
+end
+
+local function capWaitToExpiry(wait_ms, expiry_ms)
+    if type(expiry_ms) ~= "number" then return wait_ms end
+
+    local remaining = expiry_ms - os.time() * 1000
+
+    -- Implausible values fall back to the normal interval, never to a small
+    -- number: X-149 already produced a 1.6 s storm from a short window.
+    if remaining <= 0 or remaining > 400 * 86400 * 1000 then return wait_ms end
+
+    local until_expiry = remaining - 60000
+    if until_expiry < 60000 then until_expiry = 60000 end
+
+    if until_expiry < wait_ms then return until_expiry end
+    return wait_ms
+end
+-- X-196: end
+
+local function startRevalidationLoop(key, graceMs, branch, alreadyAnswered,
+    keyExpiryMs)
     local myEpoch = rearmEpoch
 
     task.spawn(function()
@@ -790,7 +880,9 @@ local function startRevalidationLoop(key, graceMs, branch, alreadyAnswered)
             -- first loop check would be a second POST seconds later; wait the
             -- interval already computed instead.  A cached launch has not
             -- spoken to the server, so it still settles and checks in 2 s.
-            local first_s = math.max(1, math.floor(graceMs / 1000))
+            -- X-196: but never past the key's real expiry - 60 s.
+            local first_ms = capWaitToExpiry(graceMs, keyExpiryMs)
+            local first_s = math.max(1, math.floor(first_ms / 1000))
             print("[PunkX] key: launch answered by the server - first loop check in "
                 .. tostring(first_s) .. "s")
             task.wait(first_s)
@@ -865,6 +957,18 @@ local function startRevalidationLoop(key, graceMs, branch, alreadyAnswered)
                 -- backing off from 30 s again rather than from the cap.
                 consecutiveNoAnswer = 0
 
+                -- X-196: refresh the key's real expiry from this answer.  A
+                -- null field means permanent; a parse failure keeps the last
+                -- known value rather than guessing.
+                if type(data2) == "table" then
+                    if data2.expireDate == nil then
+                        keyExpiryMs = nil
+                    else
+                        keyExpiryMs = parseExpireDateMs(data2.expireDate)
+                            or keyExpiryMs
+                    end
+                end
+
                 -- X-188 B-lite: a null Expire_Date means no expiry, so pass 0
                 -- and let the record be permanent.  An expiring key keeps the
                 -- 5-argument call (one-hour lease, revocation bound unchanged).
@@ -913,11 +1017,14 @@ local function startRevalidationLoop(key, graceMs, branch, alreadyAnswered)
             local next_ms = graceMs
 
             if type(__punk_key_decide) == "function" then
-                local okd, _u, _b, ny, _s, _p = pcall(__punk_key_decide, hwid)
+                local okd, _u, _b, ny, _s, _p = pcall(__punk_key_decide, hwid, key)
                 if okd and type(ny) == "number" and ny > 0 then next_ms = ny end
             end
 
-            local wait_s = math.max(1, math.floor(next_ms / 1000))
+            -- X-196: one check 60 s before the key's real expiry, never a
+            -- short window (floor 60 s).
+            local wait_ms = capWaitToExpiry(next_ms, keyExpiryMs)
+            local wait_s = math.max(1, math.floor(wait_ms / 1000))
             print("[PunkX] key: next check in " .. tostring(wait_s) .. "s")
             task.wait(wait_s)
         end
@@ -925,7 +1032,7 @@ local function startRevalidationLoop(key, graceMs, branch, alreadyAnswered)
 end
 
 local function LaunchPunkX(passedKey, targetUrl, fallbacks, serverConfirmed,
-    answerExpiresAt)
+    answerExpiresAt, keyExpiryMs)
     -- Unlock the executor for this session.  The loader only reaches here
     -- after Panda auth accepted a key (or the dev key), so this is the one
     -- moment autoexec may start running.  __punk_authorize is native; if it
@@ -1581,7 +1688,10 @@ if saved then
         end
 
         if type(__punk_key_decide) == "function" then
-            local ok, u, b, g, src = pcall(__punk_key_decide, deviceHwid)
+            -- X-194: the record is per device; the key is what makes it this
+            -- launch's authority.  A record written for another key must
+            -- revalidate, not unlock.
+            local ok, u, b, g, src = pcall(__punk_key_decide, deviceHwid, saved)
             if ok and type(u) == "boolean" then
                 unlock, branch = u, tostring(b)
                 if type(g) == "number" and g > 0 then grace = g end
@@ -1629,7 +1739,7 @@ if saved then
         -- not by accident.
         if branch == "hwid_mismatch" then
             autoLogged = true
-            lockSession("hwid_mismatch")
+            lockSession("hwid_mismatch", true)
 
             -- Liveness only: the answer is logged, never applied.  This is what
             -- separates "this file is not mine" from "this key is dead", which
@@ -1661,6 +1771,12 @@ if saved then
             if type(data) == "table" and data.expireDate == nil then
                 syncExpiresAt = 0
             end
+
+            -- X-196: the real boundary, independent of the one-hour lease.
+            local syncKeyExpiry = nil
+            if type(data) == "table" then
+                syncKeyExpiry = parseExpireDateMs(data.expireDate)
+            end
             -- serverConfirmed=true: `valid` came from a parsed "Success"
             -- response, so extending the grace window here is truthful.  If the
             -- cache refused (expired/rollback/copied) this is the path that
@@ -1672,10 +1788,10 @@ if saved then
             --
             -- X-187: this launch just got a parsed Success, so the loop waits
             -- one interval instead of firing a second POST two seconds later.
-            startRevalidationLoop(saved, grace, branch, true)
+            startRevalidationLoop(saved, grace, branch, true, keyExpiryMs)
 
-            if env_preference == "OLD" or env_preference == "STABLE" then LaunchPunkX(saved, Main_URL, FALLBACK_URLS.Main, true, syncExpiresAt) ScreenGui:Destroy() return
-            elseif env_preference == "NEW" then LaunchPunkX(saved, New_URL, FALLBACK_URLS.New, true, syncExpiresAt) ScreenGui:Destroy() return end
+            if env_preference == "OLD" or env_preference == "STABLE" then LaunchPunkX(saved, Main_URL, FALLBACK_URLS.Main, true, syncExpiresAt, syncKeyExpiry) ScreenGui:Destroy() return
+            elseif env_preference == "NEW" then LaunchPunkX(saved, New_URL, FALLBACK_URLS.New, true, syncExpiresAt, syncKeyExpiry) ScreenGui:Destroy() return end
             OpenLoader()
             KeyBox.Text = saved
             ShowLauncherMenu(false)
