@@ -846,6 +846,14 @@ local function parseExpireDateMs(s)
     -- device_measured (03:38): os.date is LOCAL (+0800) while os.time(table)
     -- reads the fields as UTC, so this roundtrip is the offset that turns a
     -- local civil time into an epoch.
+    --
+    -- X-199: this reads the PANEL's wall clock as the DEVICE's local time.
+    -- The string carries no zone and the response carries no server time, so
+    -- the two cannot be reconciled.  The cap is exact only when both zones
+    -- match; otherwise the instant is wrong and capWaitToExpiry falls back to
+    -- the interval.  Measured 2026-12-05 07:02:51 (+0800 device, panel UTC+1):
+    -- panel=12/05/26_00:46 is 07:46 device, parsed as 00:46 device,
+    -- parsed_in=-22611 s, cap=none, 3600 s wait.  Do not add a zone guess.
     local offset = os.time(os.date("*t")) - os.time()
     local epoch = os.time(t) - offset
 
@@ -869,6 +877,24 @@ local function capWaitToExpiry(wait_ms, expiry_ms)
     return wait_ms
 end
 -- X-196: end
+
+-- X-199: one line per parsed Expire_Date.  parsed_in is signed seconds from
+-- now: a negative value is the measured wrong-zone case, where the panel wall
+-- clock was read as device-local and landed in the past.  cap is the wait
+-- actually chosen when it is shorter than the interval, else "none".
+local function logExpiryLine(raw, expiry_ms, interval_ms)
+    local parsed_in = "nil"
+    local cap_s = "none"
+    if type(expiry_ms) == "number" then
+        parsed_in = tostring(math.floor((expiry_ms - os.time() * 1000) / 1000))
+        local capped = capWaitToExpiry(interval_ms, expiry_ms)
+        if capped < interval_ms then
+            cap_s = tostring(math.max(1, math.floor(capped / 1000)))
+        end
+    end
+    print("[PunkX] key: expiry panel=" .. tostring(raw)
+        .. " parsed_in=" .. parsed_in .. " cap=" .. cap_s)
+end
 
 local function startRevalidationLoop(key, graceMs, branch, alreadyAnswered,
     keyExpiryMs)
@@ -964,8 +990,9 @@ local function startRevalidationLoop(key, graceMs, branch, alreadyAnswered,
                     if data2.expireDate == nil then
                         keyExpiryMs = nil
                     else
-                        keyExpiryMs = parseExpireDateMs(data2.expireDate)
-                            or keyExpiryMs
+                        local parsedExpiry = parseExpireDateMs(data2.expireDate)
+                        logExpiryLine(data2.expireDate, parsedExpiry, graceMs)
+                        keyExpiryMs = parsedExpiry or keyExpiryMs
                     end
                 end
 
@@ -1774,8 +1801,9 @@ if saved then
 
             -- X-196: the real boundary, independent of the one-hour lease.
             local syncKeyExpiry = nil
-            if type(data) == "table" then
+            if type(data) == "table" and data.expireDate ~= nil then
                 syncKeyExpiry = parseExpireDateMs(data.expireDate)
+                logExpiryLine(data.expireDate, syncKeyExpiry, grace)
             end
             -- serverConfirmed=true: `valid` came from a parsed "Success"
             -- response, so extending the grace window here is truthful.  If the
@@ -1788,7 +1816,10 @@ if saved then
             --
             -- X-187: this launch just got a parsed Success, so the loop waits
             -- one interval instead of firing a second POST two seconds later.
-            startRevalidationLoop(saved, grace, branch, true, keyExpiryMs)
+            -- X-199: hand the value parsed from this answer to the loop; the
+            -- previous argument was an unset global, so the first wait was
+            -- never capped even when the parse succeeded.
+            startRevalidationLoop(saved, grace, branch, true, syncKeyExpiry)
 
             if env_preference == "OLD" or env_preference == "STABLE" then LaunchPunkX(saved, Main_URL, FALLBACK_URLS.Main, true, syncExpiresAt, syncKeyExpiry) ScreenGui:Destroy() return
             elseif env_preference == "NEW" then LaunchPunkX(saved, New_URL, FALLBACK_URLS.New, true, syncExpiresAt, syncKeyExpiry) ScreenGui:Destroy() return end
