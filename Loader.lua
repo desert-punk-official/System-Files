@@ -1201,13 +1201,27 @@ local function LaunchPunkX(passedKey, targetUrl, fallbacks, serverConfirmed,
             return
         end
 
+        -- X-209b: same-realm rebuild entry point for the guard.  This is the
+        -- chunk already compiled from the payload fetched this launch, so a
+        -- rebuild never touches the network.  The closure keeps folderToken.
+        if getgenv then
+            getgenv().PUNK_X_UI_REBUILD = function()
+                return pcall(func, folderToken)
+            end
+        end
+
         -- K-1: hand the folder token to the UI chunk as a chunk argument.
         --
         -- Not through getgenv()/_G: those tables are shared with every user
         -- script, and a credential parked there is readable by anything that
         -- runs while the chunk executes.  A vararg stays on the chunk's own
         -- stack, and Beta keeps it in a local closure for the session.
-        local run_success, run_err = pcall(func, folderToken)
+        local run_success, run_err = xpcall(func, function(err)
+            local tb = debug.traceback(tostring(err), 2)
+            print("[PunkX][ui] build error: " .. tostring(err))
+            print(tb)
+            return err
+        end, folderToken)
 
         if not run_success then
             warn("[PUNK X] UI execution failed: " .. tostring(run_err))
