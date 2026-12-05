@@ -1046,7 +1046,7 @@ local function startRevalidationLoop(key, graceMs, branch, alreadyAnswered,
 
                 -- X-188 B-lite: a null Expire_Date means no expiry, so pass 0
                 -- and let the record be permanent.  An expiring key keeps the
-                -- 5-argument call (one-hour lease, revocation bound unchanged).
+                -- 5-argument call (15-minute lease, revocation bound unchanged).
                 local bgExpires = nil
                 if type(data2) == "table" and data2.expireDate == nil then
                     bgExpires = 0
@@ -1086,9 +1086,10 @@ local function startRevalidationLoop(key, graceMs, branch, alreadyAnswered,
             end
 
             -- X-149: wait the interval the native side computed for this
-            -- answer, which is one hour normally and may be shorter when a key's
-            -- expiry is close.  Read it back each pass rather than trusting the
-            -- launch-time value, because a valid answer can change the deadline.
+            -- answer, which is 15 minutes normally and may be shorter when a
+            -- key's expiry is close.  Read it back each pass rather than trusting
+            -- the launch-time value, because a valid answer can change the
+            -- deadline.
             local next_ms = graceMs
 
             if type(__punk_key_decide) == "function" then
@@ -1831,7 +1832,7 @@ if saved then
         -- join path (measured: p_hub = 2311 ms / 11 stalls when validation ran
         -- inline).  The cache never decides validity - it only decides whether
         -- the server must be asked NOW or can be asked in the background.
-        local unlock, branch, grace = true, "native-missing", 3600000
+        local unlock, branch, grace = true, "native-missing", 900000
 
         -- X-176: hand the native side this device's hwid so a record copied
         -- from another phone is refused here, not trusted until the server is
