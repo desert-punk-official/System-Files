@@ -47,6 +47,8 @@ local LocalPlayer = Players.LocalPlayer
 local SECRET_DEV_KEY = "PUNK-X-8B29-4F1A-9C3D-7E11" 
 local KEY_FILE_NAME = "Punk-X-Files/punk-x-key.txt"
 local ENV_FILE_NAME = "Punk-X-Files/punk-x-env.txt"
+local EXPIRY_FILE_NAME = "Punk-X-Files/expiry.txt"
+local EXPIRY_FILE_LEGACY = "punk-x-expiry.txt"
 
 -- X-201: Panda's Expire_Date is wall-clock time in the panel's zone.  That
 -- zone is set by the service owner, so it is a constant, not a device guess.
@@ -740,6 +742,29 @@ local function deleteSavedKey()
             end
         end
     end
+
+    -- X-202: the saved expiry is part of the credential's state.  A refusal
+    -- clears it with the key; a no-answer never reaches here.
+    for _, path in ipairs({ EXPIRY_FILE_NAME, EXPIRY_FILE_LEGACY }) do
+        local present = true
+
+        if type(isfile) == "function" then
+            local okf, v = pcall(isfile, path)
+            present = okf and v and true or false
+        end
+
+        if not present then
+            print("[PunkX] key: saved expiry absent (" .. path .. ")")
+        else
+            local ok, err = pcall(delfile, path)
+            if ok then
+                print("[PunkX] key: saved expiry deleted (" .. path .. ")")
+            else
+                print("[PunkX] key: saved expiry delete failed (" .. path .. "): "
+                    .. tostring(err))
+            end
+        end
+    end
 end
 
 local function lockSession(reason, serverDecision)
@@ -1190,6 +1215,12 @@ local function SetExpiryData(data)
         if data.Key_Information and data.Key_Information.expiresAt then expiryText = data.Key_Information.expiresAt end
     end
     
+    -- X-202: persist the display string so a cached launch (no server answer)
+    -- can show the same date instead of the UI's static default.
+    if type(writefile) == "function" then
+        pcall(writefile, EXPIRY_FILE_NAME, expiryText)
+    end
+
     if getgenv then 
         getgenv().PUNK_X_EXPIRY = expiryText
         getgenv().PUNK_X_PREMIUM = isPremium 
@@ -1199,6 +1230,29 @@ local function SetExpiryData(data)
     
     if isPremium then
         Notify("Punk X", "🌟 Premium Active!")
+    end
+end
+
+-- X-202: every launch after the first is cached, so there is no server answer
+-- to fill the expiry field.  Restore the last displayed string from disk before
+-- either UI is built.  A value already set in this session wins; a first-ever
+-- launch with no file leaves the global nil and the UI keeps its default.
+local function LoadExpiryFromDisk()
+    if getgenv and getgenv().PUNK_X_EXPIRY then return end
+    if _G.PUNK_X_EXPIRY then return end
+    if type(readfile) ~= "function" then return end
+
+    for _, path in ipairs({ EXPIRY_FILE_NAME, EXPIRY_FILE_LEGACY }) do
+        local ok, text = pcall(readfile, path)
+        if ok and type(text) == "string" then
+            text = text:gsub("%s+$", "")
+            if text ~= "" then
+                if getgenv then getgenv().PUNK_X_EXPIRY = text end
+                _G.PUNK_X_EXPIRY = text
+                print("[PunkX] key: expiry text restored from " .. path)
+                return
+            end
+        end
     end
 end
 
@@ -1679,6 +1733,9 @@ RedeemBtn.MouseButton1Click:Connect(function()
 end)
 
 -- // AUTO-LOGIN //
+-- X-202: restore the last displayed expiry before the UI is built; a sync
+-- answer later in this path overwrites it and rewrites the file.
+LoadExpiryFromDisk()
 local autoLogged = false
 local saved = KeyLib.GetSavedKey()
 local env_preference = nil
