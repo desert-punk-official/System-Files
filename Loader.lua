@@ -49,6 +49,7 @@ local KEY_FILE_NAME = "Punk-X-Files/punk-x-key.txt"
 local ENV_FILE_NAME = "Punk-X-Files/punk-x-env.txt"
 local EXPIRY_FILE_NAME = "Punk-X-Files/expiry.txt"
 local EXPIRY_FILE_LEGACY = "punk-x-expiry.txt"
+local TIER_FILE_NAME = "Punk-X-Files/tier.txt"
 
 -- X-201: Panda's Expire_Date is wall-clock time in the panel's zone.  That
 -- zone is set by the service owner, so it is a constant, not a device guess.
@@ -765,6 +766,25 @@ local function deleteSavedKey()
             end
         end
     end
+
+    -- X-203: the tier badge is part of the same saved state.
+    local tier_present = true
+    if type(isfile) == "function" then
+        local okf, v = pcall(isfile, TIER_FILE_NAME)
+        tier_present = okf and v and true or false
+    end
+
+    if not tier_present then
+        print("[PunkX] key: saved tier absent (" .. TIER_FILE_NAME .. ")")
+    else
+        local ok, err = pcall(delfile, TIER_FILE_NAME)
+        if ok then
+            print("[PunkX] key: saved tier deleted (" .. TIER_FILE_NAME .. ")")
+        else
+            print("[PunkX] key: saved tier delete failed (" .. TIER_FILE_NAME .. "): "
+                .. tostring(err))
+        end
+    end
 end
 
 local function lockSession(reason, serverDecision)
@@ -1215,10 +1235,11 @@ local function SetExpiryData(data)
         if data.Key_Information and data.Key_Information.expiresAt then expiryText = data.Key_Information.expiresAt end
     end
     
-    -- X-202: persist the display string so a cached launch (no server answer)
-    -- can show the same date instead of the UI's static default.
+    -- X-202/X-203: persist the display state so a cached launch (no server
+    -- answer) can show the same date and tier instead of the UI defaults.
     if type(writefile) == "function" then
         pcall(writefile, EXPIRY_FILE_NAME, expiryText)
+        pcall(writefile, TIER_FILE_NAME, isPremium and "premium" or "free")
     end
 
     if getgenv then 
@@ -1233,25 +1254,43 @@ local function SetExpiryData(data)
     end
 end
 
--- X-202: every launch after the first is cached, so there is no server answer
--- to fill the expiry field.  Restore the last displayed string from disk before
--- either UI is built.  A value already set in this session wins; a first-ever
--- launch with no file leaves the global nil and the UI keeps its default.
-local function LoadExpiryFromDisk()
-    if getgenv and getgenv().PUNK_X_EXPIRY then return end
-    if _G.PUNK_X_EXPIRY then return end
+-- X-202/X-203: every launch after the first is cached, so there is no server
+-- answer to fill the display state.  Restore the last expiry text and tier from
+-- disk before either UI is built.  A value already set in this session wins; a
+-- first-ever launch with no file leaves the globals nil and the UI keeps its
+-- default.
+local function LoadSavedDisplay()
+    if not (getgenv and getgenv().PUNK_X_EXPIRY) and not _G.PUNK_X_EXPIRY then
+        if type(readfile) == "function" then
+            for _, path in ipairs({ EXPIRY_FILE_NAME, EXPIRY_FILE_LEGACY }) do
+                local ok, text = pcall(readfile, path)
+                if ok and type(text) == "string" then
+                    text = text:gsub("%s+$", "")
+                    if text ~= "" then
+                        if getgenv then getgenv().PUNK_X_EXPIRY = text end
+                        _G.PUNK_X_EXPIRY = text
+                        print("[PunkX] key: expiry text restored from " .. path)
+                        break
+                    end
+                end
+            end
+        end
+    end
+
+    -- X-203: false is a valid restored value, so test for nil, not truthiness.
+    if getgenv and getgenv().PUNK_X_PREMIUM ~= nil then return end
+    if _G.PUNK_X_PREMIUM ~= nil then return end
     if type(readfile) ~= "function" then return end
 
-    for _, path in ipairs({ EXPIRY_FILE_NAME, EXPIRY_FILE_LEGACY }) do
-        local ok, text = pcall(readfile, path)
-        if ok and type(text) == "string" then
-            text = text:gsub("%s+$", "")
-            if text ~= "" then
-                if getgenv then getgenv().PUNK_X_EXPIRY = text end
-                _G.PUNK_X_EXPIRY = text
-                print("[PunkX] key: expiry text restored from " .. path)
-                return
-            end
+    local ok, text = pcall(readfile, TIER_FILE_NAME)
+    if ok and type(text) == "string" then
+        text = text:gsub("%s+$", ""):lower()
+        if text == "premium" or text == "free" then
+            local premium = (text == "premium")
+            if getgenv then getgenv().PUNK_X_PREMIUM = premium end
+            _G.PUNK_X_PREMIUM = premium
+            print("[PunkX] key: tier restored from " .. TIER_FILE_NAME
+                .. " (" .. text .. ")")
         end
     end
 end
@@ -1270,8 +1309,28 @@ local parent = GetSecureParent()
 -- meant to go.  A GUI parented to a container that does not render is the
 -- failure mode that produces no error anywhere (build d249221 parented to
 -- CoreGui and drew nothing).
+--
+-- X-204: GetSecureParent() can return nil.  The old code printed nil and then
+-- called parent:GetChildren(), which threw; if that throw is inside the
+-- executor's pcall, the result is a rejoin with no UI and no error.  Wait
+-- briefly for the container; if it never appears, say so and stop instead of
+-- dereferencing nil.
+if not parent then
+    local waited = 0
+    while not parent and waited < 10 do
+        print("[PunkX] loader: key window parent nil, retry after "
+            .. tostring(waited) .. "s")
+        task.wait(0.25)
+        waited = waited + 0.25
+        parent = GetSecureParent()
+    end
+end
 print("[PunkX] loader: key window parent = "
     .. tostring(parent and parent:GetFullName()))
+if not parent then
+    print("[PunkX] loader: key window parent never appeared")
+    do return end
+end
 for _, v in pairs(parent:GetChildren()) do
     -- Name matching alone missed the executor UI: its ScreenGui is named
     -- with a random hex string, so after a rejoin or a place change the
@@ -1733,9 +1792,9 @@ RedeemBtn.MouseButton1Click:Connect(function()
 end)
 
 -- // AUTO-LOGIN //
--- X-202: restore the last displayed expiry before the UI is built; a sync
--- answer later in this path overwrites it and rewrites the file.
-LoadExpiryFromDisk()
+-- X-202/X-203: restore the last expiry text and tier before the UI is built; a
+-- sync answer later in this path overwrites them and rewrites the files.
+LoadSavedDisplay()
 local autoLogged = false
 local saved = KeyLib.GetSavedKey()
 local env_preference = nil
