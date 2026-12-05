@@ -1254,6 +1254,30 @@ local function LaunchPunkX(passedKey, targetUrl, fallbacks, serverConfirmed,
             pg = player and player:FindFirstChild("PlayerGui")
         end)
 
+        -- X-215: place=0 means the join handshake has not published the place
+        -- yet; building there is the 419x1043 loading UI.  Wait for a real
+        -- place and loaded state before the diag/viewport gate.
+        local place_waited = 0
+
+        if game.PlaceId == 0 or not game:IsLoaded() then
+            print("[PunkX][ui] waiting for place (place="
+                .. tostring(game.PlaceId) .. ")")
+
+            while (game.PlaceId == 0 or not game:IsLoaded())
+                and place_waited < 10 do
+                task.wait(0.25)
+                place_waited = place_waited + 0.25
+            end
+
+            if game.PlaceId ~= 0 and game:IsLoaded() then
+                print("[PunkX][ui] place ready " .. tostring(game.PlaceId)
+                    .. " after " .. string.format("%.2f", place_waited) .. "s")
+            else
+                print("[PunkX][ui] place still " .. tostring(game.PlaceId)
+                    .. " after " .. string.format("%.2f", place_waited) .. "s")
+            end
+        end
+
         print("[PunkX][ui] diag screen=" .. fmtv(screen)
             .. " ori=" .. tostring(ori)
             .. " view=" .. fmtv(view)
