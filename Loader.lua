@@ -1409,7 +1409,6 @@ local function LaunchPunkX(passedKey, targetUrl, fallbacks, serverConfirmed,
                     .. " screen " .. fmtv(screen))
             end
         end
-        end
 
         -- K-1: hand the folder token to the UI chunk as a chunk argument.
         --
