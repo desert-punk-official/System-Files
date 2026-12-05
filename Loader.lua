@@ -1233,6 +1233,17 @@ local function LaunchPunkX(passedKey, targetUrl, fallbacks, serverConfirmed,
             return math.abs(ar - br) / br <= 0.15
         end
 
+        local function cam_ok(v, n)
+            if not v or not n or n.X <= 0 or n.Y <= 0 then
+                return false
+            end
+
+            local va = v.X / v.Y
+            local na = n.X / n.Y
+
+            return math.abs(va - na) / na <= 0.15
+        end
+
         local screen, ori, cam, view, pg = nil, nil, nil, nil, nil
 
         pcall(function()
@@ -1275,6 +1286,116 @@ local function LaunchPunkX(passedKey, targetUrl, fallbacks, serverConfirmed,
             end
 
             return nil
+        end
+
+        -- X-217: the only rebuild entry for the guard.  It runs the same gate
+        -- (native place, stable native screen, camera agreement), then the UI
+        -- chunk and a fresh guard.  No direct chunk call from the guard.
+        local function ui_gate()
+            local p = native_place()
+            local waited = 0
+
+            while p == 0 and waited < 10 do
+                task.wait(0.25)
+                waited = waited + 0.25
+                p = native_place()
+            end
+
+            local s = native_screen()
+            local stable = false
+            local prev = s
+            local sw = 0
+
+            while sw < 8 do
+                task.wait(1)
+                sw = sw + 1
+
+                local n = native_screen()
+
+                if n and prev and n.X == prev.X and n.Y == prev.Y then
+                    stable = true
+                    s = n
+                    break
+                end
+
+                prev = n or prev
+                s = n or s
+            end
+
+            if p == 0 or not stable or not s then
+                print("[PunkX][ui] native screen still " .. fmtv(s))
+                return false
+            end
+
+            local cam2 = nil
+            local v = nil
+
+            pcall(function()
+                cam2 = game:GetService("Workspace").CurrentCamera
+            end)
+            if cam2 then
+                pcall(function()
+                    v = cam2.ViewportSize
+                end)
+            end
+
+            local cw = 0
+
+            while not cam_ok(v, s) and cw < 8 do
+                print("[PunkX][ui] camera still " .. fmtv(v)
+                    .. " native " .. fmtv(s))
+
+                task.wait(0.25)
+                cw = cw + 0.25
+
+                pcall(function()
+                    cam2 = game:GetService("Workspace").CurrentCamera
+                end)
+                if cam2 then
+                    pcall(function()
+                        v = cam2.ViewportSize
+                    end)
+                end
+            end
+
+            if not cam_ok(v, s) then
+                print("[PunkX][ui] camera still " .. fmtv(v)
+                    .. " native " .. fmtv(s))
+                return false
+            end
+
+            print("[PunkX][ui] native place " .. tostring(p)
+                .. " screen " .. fmtv(s))
+            return true
+        end
+
+        local function run_rebuild_payload()
+            if not ui_gate() then
+                return false
+            end
+
+            local ok, err = xpcall(func, function(e)
+                print("[PunkX][ui] build error: " .. tostring(e))
+                print(debug.traceback(tostring(e), 2))
+                return e
+            end, folderToken)
+
+            if ok and getgenv
+                and type(getgenv().__PUNK_START_GUARD) == "function" then
+                pcall(getgenv().__PUNK_START_GUARD)
+            end
+
+            return ok
+        end
+
+        if getgenv then
+            getgenv().__punk_rebuild_ui = function()
+                return run_rebuild_payload()
+            end
+
+            getgenv().PUNK_X_UI_REBUILD = function()
+                return pcall(func, folderToken)
+            end
         end
 
         -- X-216: the native place and surface size are authoritative in a
@@ -1325,6 +1446,33 @@ local function LaunchPunkX(passedKey, targetUrl, fallbacks, serverConfirmed,
             print("[PunkX][ui] native screen still " .. fmtv(native_s))
         else
             print("[PunkX][ui] native screen still nil")
+        end
+
+        if native_ready then
+            local cw = 0
+
+            while not cam_ok(view, native_s) and cw < 8 do
+                print("[PunkX][ui] camera still " .. fmtv(view)
+                    .. " native " .. fmtv(native_s))
+
+                task.wait(0.25)
+                cw = cw + 0.25
+
+                pcall(function()
+                    cam = game:GetService("Workspace").CurrentCamera
+                end)
+                if cam then
+                    pcall(function()
+                        view = cam.ViewportSize
+                    end)
+                end
+            end
+
+            if not cam_ok(view, native_s) then
+                print("[PunkX][ui] camera still " .. fmtv(view)
+                    .. " native " .. fmtv(native_s))
+                native_ready = false
+            end
         end
 
         print("[PunkX][ui] diag screen=" .. fmtv(screen)
@@ -1408,6 +1556,12 @@ local function LaunchPunkX(passedKey, targetUrl, fallbacks, serverConfirmed,
                 print("[PunkX][ui] viewport still " .. fmtv(view)
                     .. " screen " .. fmtv(screen))
             end
+        end
+
+        if not native_ready then
+            print("[PunkX][ui] camera still " .. fmtv(view)
+                .. " native " .. fmtv(native_s) .. "; not building")
+            return
         end
 
         -- K-1: hand the folder token to the UI chunk as a chunk argument.
