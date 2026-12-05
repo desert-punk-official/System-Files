@@ -1263,31 +1263,75 @@ local function LaunchPunkX(passedKey, targetUrl, fallbacks, serverConfirmed,
             .. " loaded=" .. tostring(game:IsLoaded())
             .. " sincrejoin=" .. string.format("%.2f", os.clock() - loaderStart))
 
-        local waited = 0
+        if not screen then
+            -- X-214: GetScreenResolution is unavailable here.  Do not compare;
+            -- defer on camera stability: two equal ViewportSize samples 1 s
+            -- apart.  Never build on a single early sample.
+            local stable = false
+            local stable_waited = 0
+            local prev = view
 
-        while not aspect_ok(view, screen) and waited < 8 do
-            task.wait(0.25)
-            waited = waited + 0.25
+            while stable_waited < 8 do
+                task.wait(1)
+                stable_waited = stable_waited + 1
 
-            pcall(function()
-                cam = game:GetService("Workspace").CurrentCamera
-            end)
-            if cam then
                 pcall(function()
-                    view = cam.ViewportSize
+                    cam = game:GetService("Workspace").CurrentCamera
+                end)
+
+                local next_view = nil
+
+                if cam then
+                    pcall(function()
+                        next_view = cam.ViewportSize
+                    end)
+                end
+
+                if next_view then
+                    view = next_view
+                end
+
+                if prev and view and prev.X == view.X and prev.Y == view.Y then
+                    stable = true
+                    break
+                end
+
+                prev = view
+            end
+
+            if stable then
+                print("[PunkX][ui] viewport stable " .. fmtv(view))
+            else
+                print("[PunkX][ui] viewport still " .. fmtv(view)
+                    .. " (screen unavailable)")
+            end
+        else
+            local waited = 0
+
+            while not aspect_ok(view, screen) and waited < 8 do
+                task.wait(0.25)
+                waited = waited + 0.25
+
+                pcall(function()
+                    cam = game:GetService("Workspace").CurrentCamera
+                end)
+                if cam then
+                    pcall(function()
+                        view = cam.ViewportSize
+                    end)
+                end
+                pcall(function()
+                    screen = game:GetService("GuiService"):GetScreenResolution()
                 end)
             end
-            pcall(function()
-                screen = game:GetService("GuiService"):GetScreenResolution()
-            end)
-        end
 
-        if aspect_ok(view, screen) then
-            print("[PunkX][ui] viewport settled after "
-                .. string.format("%.1f", waited) .. "s")
-        else
-            print("[PunkX][ui] viewport still " .. fmtv(view)
-                .. " screen " .. fmtv(screen))
+            if aspect_ok(view, screen) then
+                print("[PunkX][ui] viewport settled after "
+                    .. string.format("%.1f", waited) .. "s")
+            else
+                print("[PunkX][ui] viewport still " .. fmtv(view)
+                    .. " screen " .. fmtv(screen))
+            end
         end
 
         -- K-1: hand the folder token to the UI chunk as a chunk argument.
