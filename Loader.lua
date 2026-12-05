@@ -3,6 +3,7 @@
 -- Deployment stamp.  Every deployed file prints this tag, so one log
 -- line answers "is the file I uploaded the file that ran?".
 print("[PunkX] release 2026-11-19t loader")
+local loaderStart = os.clock()
 
 -- ⚠️ CRITICAL: Wait for game to fully load
 -- No pre-build wait.  on_game_loaded already means the game is loaded,
@@ -1208,6 +1209,85 @@ local function LaunchPunkX(passedKey, targetUrl, fallbacks, serverConfirmed,
             getgenv().PUNK_X_UI_REBUILD = function()
                 return pcall(func, folderToken)
             end
+        end
+
+        -- X-213: the loading viewport can be portrait while the screen is
+        -- landscape.  Log the diagnostic, then defer the build until the
+        -- camera aspect matches the screen aspect (0.25 s steps, 8 s cap).
+        local function fmtv(v)
+            if not v then
+                return "nil"
+            end
+
+            return tostring(v.X) .. "x" .. tostring(v.Y)
+        end
+
+        local function aspect_ok(a, b)
+            if not a or not b or b.X <= 0 or b.Y <= 0 then
+                return false
+            end
+
+            local ar = a.X / a.Y
+            local br = b.X / b.Y
+
+            return math.abs(ar - br) / br <= 0.15
+        end
+
+        local screen, ori, cam, view, pg = nil, nil, nil, nil, nil
+
+        pcall(function()
+            screen = game:GetService("GuiService"):GetScreenResolution()
+        end)
+        pcall(function()
+            ori = game:GetService("GuiService").ScreenOrientation
+        end)
+        pcall(function()
+            cam = game:GetService("Workspace").CurrentCamera
+        end)
+        if cam then
+            pcall(function()
+                view = cam.ViewportSize
+            end)
+        end
+        pcall(function()
+            local player = game:GetService("Players").LocalPlayer
+            pg = player and player:FindFirstChild("PlayerGui")
+        end)
+
+        print("[PunkX][ui] diag screen=" .. fmtv(screen)
+            .. " ori=" .. tostring(ori)
+            .. " view=" .. fmtv(view)
+            .. " cam=" .. tostring(cam)
+            .. " pg=" .. tostring(pg)
+            .. " place=" .. tostring(game.PlaceId)
+            .. " loaded=" .. tostring(game:IsLoaded())
+            .. " sincrejoin=" .. string.format("%.2f", os.clock() - loaderStart))
+
+        local waited = 0
+
+        while not aspect_ok(view, screen) and waited < 8 do
+            task.wait(0.25)
+            waited = waited + 0.25
+
+            pcall(function()
+                cam = game:GetService("Workspace").CurrentCamera
+            end)
+            if cam then
+                pcall(function()
+                    view = cam.ViewportSize
+                end)
+            end
+            pcall(function()
+                screen = game:GetService("GuiService"):GetScreenResolution()
+            end)
+        end
+
+        if aspect_ok(view, screen) then
+            print("[PunkX][ui] viewport settled after "
+                .. string.format("%.1f", waited) .. "s")
+        else
+            print("[PunkX][ui] viewport still " .. fmtv(view)
+                .. " screen " .. fmtv(screen))
         end
 
         -- K-1: hand the folder token to the UI chunk as a chunk argument.
