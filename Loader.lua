@@ -1254,79 +1254,6 @@ local function LaunchPunkX(passedKey, targetUrl, fallbacks, serverConfirmed,
             pg = player and player:FindFirstChild("PlayerGui")
         end)
 
-        local function native_place()
-            if type(__punk_place_id) == "function" then
-                local ok, value = pcall(__punk_place_id)
-                if ok and type(value) == "number" then
-                    return value
-                end
-            end
-
-            return game.PlaceId or 0
-        end
-
-        local function native_screen()
-            if type(__punk_screen_size) == "function" then
-                local ok, w, h = pcall(__punk_screen_size)
-                if ok and type(w) == "number" and type(h) == "number"
-                    and w > 0 and h > 0 then
-                    return { X = w, Y = h }
-                end
-            end
-
-            return nil
-        end
-
-        -- X-216: the native place and surface size are authoritative in a
-        -- same-VM transition; game.PlaceId and the Lua camera can still report
-        -- the old realm.  Gate on the native place, then two equal native
-        -- screen samples 1 s apart (8 s cap).
-        local native_p = native_place()
-        local native_waited = 0
-
-        if native_p == 0 then
-            print("[PunkX][ui] waiting for native place (place=0)")
-
-            while native_p == 0 and native_waited < 10 do
-                task.wait(0.25)
-                native_waited = native_waited + 0.25
-                native_p = native_place()
-            end
-        end
-
-        local native_s = native_screen()
-        local native_stable = false
-        local native_s_waited = 0
-        local native_prev = native_s
-
-        while native_s_waited < 8 do
-            task.wait(1)
-            native_s_waited = native_s_waited + 1
-
-            local s = native_screen()
-
-            if s and native_prev and s.X == native_prev.X
-                and s.Y == native_prev.Y then
-                native_stable = true
-                native_s = s
-                break
-            end
-
-            native_prev = s or native_prev
-            native_s = s or native_s
-        end
-
-        local native_ready = native_p ~= 0 and native_stable and native_s ~= nil
-
-        if native_ready then
-            print("[PunkX][ui] native place " .. tostring(native_p)
-                .. " screen " .. fmtv(native_s))
-        elseif native_s then
-            print("[PunkX][ui] native screen still " .. fmtv(native_s))
-        else
-            print("[PunkX][ui] native screen still nil")
-        end
-
         print("[PunkX][ui] diag screen=" .. fmtv(screen)
             .. " ori=" .. tostring(ori)
             .. " view=" .. fmtv(view)
@@ -1336,78 +1263,31 @@ local function LaunchPunkX(passedKey, targetUrl, fallbacks, serverConfirmed,
             .. " loaded=" .. tostring(game:IsLoaded())
             .. " sincrejoin=" .. string.format("%.2f", os.clock() - loaderStart))
 
-        if native_ready then
-            print("[PunkX][ui] viewport secondary view=" .. fmtv(view)
-                .. " screen=" .. fmtv(screen))
-        elseif not screen then
-            -- X-214: GetScreenResolution is unavailable here.  Do not compare;
-            -- defer on camera stability: two equal ViewportSize samples 1 s
-            -- apart.  Never build on a single early sample.
-            local stable = false
-            local stable_waited = 0
-            local prev = view
+        local waited = 0
 
-            while stable_waited < 8 do
-                task.wait(1)
-                stable_waited = stable_waited + 1
+        while not aspect_ok(view, screen) and waited < 8 do
+            task.wait(0.25)
+            waited = waited + 0.25
 
+            pcall(function()
+                cam = game:GetService("Workspace").CurrentCamera
+            end)
+            if cam then
                 pcall(function()
-                    cam = game:GetService("Workspace").CurrentCamera
+                    view = cam.ViewportSize
                 end)
-
-                local next_view = nil
-
-                if cam then
-                    pcall(function()
-                        next_view = cam.ViewportSize
-                    end)
-                end
-
-                if next_view then
-                    view = next_view
-                end
-
-                if prev and view and prev.X == view.X and prev.Y == view.Y then
-                    stable = true
-                    break
-                end
-
-                prev = view
             end
+            pcall(function()
+                screen = game:GetService("GuiService"):GetScreenResolution()
+            end)
+        end
 
-            if stable then
-                print("[PunkX][ui] viewport stable " .. fmtv(view))
-            else
-                print("[PunkX][ui] viewport still " .. fmtv(view)
-                    .. " (screen unavailable)")
-            end
+        if aspect_ok(view, screen) then
+            print("[PunkX][ui] viewport settled after "
+                .. string.format("%.1f", waited) .. "s")
         else
-            local waited = 0
-
-            while not aspect_ok(view, screen) and waited < 8 do
-                task.wait(0.25)
-                waited = waited + 0.25
-
-                pcall(function()
-                    cam = game:GetService("Workspace").CurrentCamera
-                end)
-                if cam then
-                    pcall(function()
-                        view = cam.ViewportSize
-                    end)
-                end
-                pcall(function()
-                    screen = game:GetService("GuiService"):GetScreenResolution()
-                end)
-            end
-
-            if aspect_ok(view, screen) then
-                print("[PunkX][ui] viewport settled after "
-                    .. string.format("%.1f", waited) .. "s")
-            else
-                print("[PunkX][ui] viewport still " .. fmtv(view)
-                    .. " screen " .. fmtv(screen))
-            end
+            print("[PunkX][ui] viewport still " .. fmtv(view)
+                .. " screen " .. fmtv(screen))
         end
 
         -- K-1: hand the folder token to the UI chunk as a chunk argument.
