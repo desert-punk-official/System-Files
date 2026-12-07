@@ -1290,6 +1290,27 @@ local function LaunchPunkX(passedKey, targetUrl, fallbacks, serverConfirmed,
                 .. " screen " .. fmtv(screen))
         end
 
+        -- R-161: isolate loader-vs-UI.  /sdcard/PunkX/noui runs everything up to
+        -- this point - fetch, auth, key, the loader chunk itself - and then does
+        -- NOT execute the UI chunk.  This is the only arm that separates "the
+        -- loader is the oversubscriber" from "the UI chunk is", because every
+        -- earlier comparison had both present or both absent.
+        --
+        -- The native marker reader exists because the Lua filesystem library
+        -- rejects absolute paths, so the chunk cannot probe /sdcard itself.
+        local __noui = false
+
+        if type(__punk_marker) == "function" then
+            local okm, present = pcall(__punk_marker, "noui")
+            __noui = okm and present == true
+        end
+
+        if __noui then
+            print("[PunkX][ui] suppressed by /sdcard/PunkX/noui (diagnostic); "
+                .. "loader is running, UI chunk will not execute")
+            return
+        end
+
         -- K-1: hand the folder token to the UI chunk as a chunk argument.
         --
         -- Not through getgenv()/_G: those tables are shared with every user
