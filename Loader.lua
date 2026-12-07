@@ -1290,6 +1290,34 @@ local function LaunchPunkX(passedKey, targetUrl, fallbacks, serverConfirmed,
                 .. " screen " .. fmtv(screen))
         end
 
+        -- R-164: do not build the UI on a place that has not finished loading.
+        --
+        -- Measured on device (02:55:28-02:55:50): the chunk ran with
+        -- loaded=false / sincrejoin=0.67, and build_ms was 6239 ms instead of the
+        -- usual 1200-1400 ms.  The extra seconds are New.lua's bounded waitc
+        -- loops (up to 10 s each) blocking on children that did not exist yet,
+        -- all of it on the step thread.  In that same window:
+        --   guard_us=1856 us, guard_max_us=3326   <- our own loop, same thread
+        --   "Infinite yield possible on
+        --    Players.Terminatedbuzz.PlayerGui:WaitForChild("Main")"
+        -- i.e. the game's own Comm script was waiting for the UI we had not
+        -- finished building.  That is the freeze the operator reports.
+        --
+        -- Gating on IsLoaded costs nothing when the place is already loaded (the
+        -- normal case) and avoids holding the step thread for seconds when it is
+        -- not.  This is a wait, not a skip: the build still happens.
+        do
+            local load_waited = 0
+
+            while not game:IsLoaded() and load_waited < 10 do
+                task.wait(0.25)
+                load_waited = load_waited + 0.25
+            end
+
+            print("[PunkX][ui] load gate: IsLoaded=" .. tostring(game:IsLoaded())
+                .. " waited=" .. string.format("%.2f", load_waited) .. "s")
+        end
+
         -- R-161: isolate loader-vs-UI.  /sdcard/PunkX/noui runs everything up to
         -- this point - fetch, auth, key, the loader chunk itself - and then does
         -- NOT execute the UI chunk.  This is the only arm that separates "the
